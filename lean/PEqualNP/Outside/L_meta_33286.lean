@@ -3106,7 +3106,7 @@ def anySub (d : Bool) (l : ℕ) (v : List W) : ℕ → (List W → Bool) → Boo
   (fun w t ih c h => Bool.rec (motive := fun _ => Bool) (Bool.rec (motive := fun _ => Bool) false (ih c h) (Nat.beq (Nat.lor c (cov d l t)) l)) true
     (st (Nat.lor c (sp d l w.s)) fun c => ih c fun r => h (w :: r))) v
 def sumc (v : List W) : ℕ := List.rec (motive := fun _ => ℕ) 0 (fun w _ ih => Nat.add w.c ih) v
-def MM : ℕ := 71
+def MM : ℕ := 57
 def hb (H x : ℕ) : Bool := Nat.beq (Nat.land (Nat.shiftRight H (Nat.mod x MM)) 1) 1
 def pairsC (H : ℕ) (h : X → X → Bool) (xs : List X) : Bool :=
   List.rec (motive := fun _ => Bool) false (fun a r ih => Bool.rec (motive := fun _ => Bool) ih true
@@ -4991,6 +4991,78 @@ lemma consGrade {z l} {R : List (ℕ × ℕ)} (h : HasGrade 1 (z,l)) (tail : ∀
   rcases List.mem_cons.mp he with rfl | ht
   · exact h
   · exact tail _ ht
+namespace Shift
+def mix (c l r : Nat) := l ^^^ ((l ^^^ r) &&& c)
+lemma mix_bit (c l r i : Nat) : (mix c l r).testBit i = (if c.testBit i then r.testBit i else l.testBit i) := by
+  simp only [mix,Nat.testBit_xor,Nat.testBit_and]
+  cases c.testBit i <;> cases l.testBit i <;> cases r.testBit i <;> decide
+def tree (m : Nat) : List Nat → Nat → Nat → Nat
+  | [],v,x => if x.testBit (v % 128) then m else 0
+  | c :: cs,v,x => mix c (tree m cs v x) (tree m cs (v >>> (7 * 2^cs.length)) x)
+lemma tree_hom (m : Nat) (f : Nat → Nat → Nat) (b : Bool → Bool → Bool)
+    (hf : ∀ x y j, (f x y).testBit j = b (x.testBit j) (y.testBit j))
+    (hz : b false false = false) (cs : List Nat) (v x y : Nat) :
+    tree m cs v (f x y) = f (tree m cs v x) (tree m cs v y) := by
+  induction cs generalizing v with
+  | nil =>
+    apply Nat.eq_of_testBit_eq; intro i
+    simp only [tree,hf]
+    cases x.testBit (v % 128) <;> cases y.testBit (v % 128) <;>
+      cases hb : b _ _ <;> simp_all <;> cases m.testBit i <;> simp_all
+  | cons c cs ih =>
+    apply Nat.eq_of_testBit_eq; intro i
+    simp only [tree,mix_bit,ih,hf]
+    cases c.testBit i <;> rfl
+def coord (m : Nat) (cs : List Nat) (v : Nat) := tree m (cs.map (fun i => rawP.getD i 0)) v
+lemma coord_xor (m : Nat) (cs : List Nat) (v a b : Nat) :
+    coord m cs v (a ^^^ b) = coord m cs v a ^^^ coord m cs v b :=
+  tree_hom _ _ _ Nat.testBit_xor rfl _ _ _ _
+lemma coord_op (m : Nat) (cs : List Nat) (v : Nat) (d : Bool) (a b : Nat) :
+    coord m cs v (op d a b) = op d (coord m cs v a) (coord m cs v b) :=
+  tree_hom _ _ (fun x y => bif d then x || y else x && y) (op_bit d) (by cases d <;> rfl) _ _ _ _
+def Inputs (z : Nat) := 0 :: mz z :: rawP.map (fun w => w &&& mz z)
+lemma inputs_iff {z w} : w ∈ Inputs z ↔ w ∈ C (mz z) (WZ [] z) := by
+  simp [Inputs,C,WZ,rawL,List.mem_map,eq_comm]
+def flow (p : Nat → Nat) (src dst : Nat) :=
+  (p (mz src) == mz dst) && (p (tz src) == tz dst) && (Inputs src).all (fun w => (Inputs dst).contains (p w))
+lemma feed {p src dst} (h : flow p src dst = true) : p (mz src) = mz dst ∧ p (tz src) = tz dst ∧
+    ∀ w ∈ C (mz src) (WZ [] src), p w ∈ C (mz dst) (WZ [] dst) := by
+  simp only [flow,Bool.and_eq_true,beq_iff_eq,List.all_eq_true,List.contains_iff_mem] at h
+  exact ⟨h.1.1,h.1.2,fun w hw => inputs_iff.mp (h.2 w (inputs_iff.mpr hw))⟩
+lemma liftSol {p : Nat → Nat} {m t q S} (nx : ∀ a, p (a ^^^ m) = p a ^^^ p m)
+    (opx : ∀ (d : Bool) a b, p (op d a b) = op d (p a) (p b)) (h : Sol Z0 m t q S) :
+    ∀ (B : Set Nat), (∀ a ∈ S, p a ∈ B) → Sol Z0 (p m) (p t) q B := by
+  induction h with
+  | done ht => intro B hb; exact .done (hb _ ht)
+  | un ha _ ih =>
+    intro B hb; apply Sol.un (hb _ ha); apply ih
+    intro x hx; rcases hx with rfl | h; exact Or.inl (nx _); exact Or.inr (hb _ h)
+  | bi ha hb _ _ ih =>
+    intro B hh; apply Sol.bi (hh _ ha) (hh _ hb) (al0 ..); apply ih
+    intro x hx; rcases hx with rfl | h; exact Or.inl (opx _ _ _); exact Or.inr (hh _ h)
+lemma liftSteps {p : Nat → Nat} {m t q u S} (nx : ∀ a, p (a ^^^ m) = p a ^^^ p m)
+    (opx : ∀ (d : Bool) a b, p (op d a b) = op d (p a) (p b)) (h : Steps m t q u S) :
+    ∀ (B : Set Nat), (∀ a ∈ S, p a ∈ B) → Steps (p m) (p t) q u B := by
+  induction h with
+  | done ht => intro B hb; exact .done (hb _ ht)
+  | un ha _ ih =>
+    intro B hb; apply Steps.un (hb _ ha); apply ih
+    intro x hx; rcases hx with rfl | h; exact Or.inl (nx _); exact Or.inr (hb _ h)
+  | bi ha hb _ ih =>
+    intro B hh; apply Steps.bi (hh _ ha) (hh _ hb); apply ih
+    intro x hx; rcases hx with rfl | h; exact Or.inl (opx _ _ _); exact Or.inr (hh _ h)
+lemma floorTree {s a h cs v} (pass : flow (coord (mz a) cs v) s a = true) (prev : Imp [] a h) : Imp [] s h := by
+  obtain ⟨hm,ht,hw⟩ := feed pass
+  intro q hq run
+  have h := liftSol (fun x => coord_xor (mz a) cs v x _) (coord_op (mz a) cs v) run _ hw
+  rw [hm,ht] at h; exact prev q hq h
+lemma gradeTree {s a h cs v} (pass : flow (coord (mz a) cs v) s a = true) (prev : HasGrade 1 (a,h)) : HasGrade 1 (s,h) := by
+  obtain ⟨hm,ht,hw⟩ := feed pass
+  intro q u hu hq run
+  have h := liftSteps (fun x => coord_xor (mz a) cs v x _) (coord_op (mz a) cs v) run _ hw
+  rw [hm,ht] at h; exact prev q u hu hq h
+end Shift
+
 def P5 : List (ℕ × ℕ) := []
 def G5 : List (ℕ × ℕ) := []
 lemma P5ok : ∀ e ∈ P5, Imp [] e.1 e.2 := by simp [P5]
@@ -5042,15 +5114,12 @@ lemma g_14 : HasGrade 1 (14,8) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_21 : Imp [] 21 7 :=
-  imp_okE (e := (21,7)) (Q := pr P5 21) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow21 : Shift.flow (Shift.coord (mz 7) [3,4,5,6,7] 0xecdab16cc9a306e8d2a14c892204e4ca912c48a102e0c2810c082000) 21 7 = true := by decide +kernel
+lemma p_21 : Imp [] 21 7 := Shift.floorTree flow21 p_7
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_21 : HasGrade 1 (21,7) :=
-  checkedGrade (before := G5) (e := (21,7)) p_21
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_21 : HasGrade 1 (21,7) := Shift.gradeTree flow21 g_7
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -5074,15 +5143,12 @@ lemma g_22 : HasGrade 1 (22,7) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_28 : Imp [] 28 7 :=
-  imp_okE (e := (28,7)) (Q := pr P5 28) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow28 : Shift.flow (Shift.coord (mz 22) [0,3,5,6,7] 0xe78f962e387860a70e942a306840668d9226285820260c9022204800) 28 22 = true := by decide +kernel
+lemma p_28 : Imp [] 28 7 := Shift.floorTree flow28 p_22
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_28 : HasGrade 1 (28,7) :=
-  checkedGrade (before := G5) (e := (28,7)) p_28
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_28 : HasGrade 1 (28,7) := Shift.gradeTree flow28 g_22
 
 
 
@@ -5090,27 +5156,21 @@ lemma g_28 : HasGrade 1 (28,7) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_37 : Imp [] 37 7 :=
-  imp_okE (e := (37,7)) (Q := pr P5 37) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow37 : Shift.flow (Shift.coord (mz 7) [3,4,5,6,7] 0xdcba70ecc9a306d8b260cc892204d4aa50ac48a102d0a2408c082000) 37 7 = true := by decide +kernel
+lemma p_37 : Imp [] 37 7 := Shift.floorTree flow37 p_7
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_37 : HasGrade 1 (37,7) :=
-  checkedGrade (before := G5) (e := (37,7)) p_37
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_37 : HasGrade 1 (37,7) := Shift.gradeTree flow37 g_7
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_38 : Imp [] 38 7 :=
-  imp_okE (e := (38,7)) (Q := pr P5 38) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow38 : Shift.flow (Shift.coord (mz 22) [0,3,5,6,7] 0xdab668dca96285d2a6489c286081d8b260cc892204d0a2408c082000) 38 22 = true := by decide +kernel
+lemma p_38 : Imp [] 38 7 := Shift.floorTree flow38 p_22
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_38 : HasGrade 1 (38,7) :=
-  checkedGrade (before := G5) (e := (38,7)) p_38
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_38 : HasGrade 1 (38,7) := Shift.gradeTree flow38 g_22
 
 
 
@@ -5122,15 +5182,12 @@ lemma g_38 : HasGrade 1 (38,7) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_44 : Imp [] 44 7 :=
-  imp_okE (e := (44,7)) (Q := pr P5 44) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow44 : Shift.flow (Shift.coord (mz 22) [0,3,5,6,7] 0xd78f562d387460970e5429306440568d5225285420160c5021204400) 44 22 = true := by decide +kernel
+lemma p_44 : Imp [] 44 7 := Shift.floorTree flow44 p_22
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_44 : HasGrade 1 (44,7) :=
-  checkedGrade (before := G5) (e := (44,7)) p_44
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_44 : HasGrade 1 (44,7) := Shift.gradeTree flow44 g_22
 
 
 
@@ -5174,15 +5231,12 @@ lemma g_69 : HasGrade 1 (69,7) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_70 : Imp [] 70 8 :=
-  imp_okE (e := (70,8)) (Q := pr P5 70) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow70 : Shift.flow (Shift.coord (mz 13) [1,4,5,6,7] 0xbb72cd83a70c989b324c81a30488ab528d02a508908b120c00a10080) 70 13 = true := by decide +kernel
+lemma p_70 : Imp [] 70 8 := Shift.floorTree flow70 p_13
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_70 : HasGrade 1 (70,8) :=
-  checkedGrade (before := G5) (e := (70,8)) p_70
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_70 : HasGrade 1 (70,8) := Shift.gradeTree flow70 g_13
 
 
 
@@ -5214,15 +5268,12 @@ lemma g_76 : HasGrade 1 (76,8) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_84 : Imp [] 84 7 :=
-  imp_okE (e := (84,7)) (Q := pr P5 84) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow84 : Shift.flow (Shift.coord (mz 52) [0,1,3,6,7] 0xaf58b96ab50a94a748992a3408908f183868b1028487081828300080) 84 52 = true := by decide +kernel
+lemma p_84 : Imp [] 84 7 := Shift.floorTree flow84 p_52
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_84 : HasGrade 1 (84,7) :=
-  checkedGrade (before := G5) (e := (84,7)) p_84
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_84 : HasGrade 1 (84,7) := Shift.gradeTree flow84 g_52
 
 
 
@@ -5238,15 +5289,12 @@ lemma g_84 : HasGrade 1 (84,7) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_100 : Imp [] 100 7 :=
-  imp_okE (e := (100,7)) (Q := pr P5 100) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow100 : Shift.flow (Shift.coord (mz 52) [0,1,3,6,7] 0x9f3878e9b3068c972858a93204888f183868b1028487081828300080) 100 52 = true := by decide +kernel
+lemma p_100 : Imp [] 100 7 := Shift.floorTree flow100 p_52
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_100 : HasGrade 1 (100,7) :=
-  checkedGrade (before := G5) (e := (100,7)) p_100
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_100 : HasGrade 1 (100,7) := Shift.gradeTree flow100 g_52
 
 
 
@@ -5294,15 +5342,12 @@ lemma g_134 : HasGrade 1 (134,8) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_140 : Imp [] 140 7 :=
-  imp_okE (e := (140,7)) (Q := pr P5 140) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow140 : Shift.flow (Shift.coord (mz 52) [0,1,3,6,7] 0x76e95aa72e14a8366858a326048866c91a262c10a026481822240080) 140 52 = true := by decide +kernel
+lemma p_140 : Imp [] 140 7 := Shift.floorTree flow140 p_52
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_140 : HasGrade 1 (140,7) :=
-  checkedGrade (before := G5) (e := (140,7)) p_140
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_140 : HasGrade 1 (140,7) := Shift.gradeTree flow140 g_52
 
 
 
@@ -5314,15 +5359,12 @@ lemma g_140 : HasGrade 1 (140,7) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_148 : Imp [] 148 7 :=
-  imp_okE (e := (148,7)) (Q := pr P5 148) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow148 : Shift.flow (Shift.coord (mz 7) [3,4,5,6,7] 0x6ed93a62e5838666c91a226481826ad12a42a5028462c10a02240080) 148 7 = true := by decide +kernel
+lemma p_148 : Imp [] 148 7 := Shift.floorTree flow148 p_7
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_148 : HasGrade 1 (148,7) :=
-  checkedGrade (before := G5) (e := (148,7)) p_148
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_148 : HasGrade 1 (148,7) := Shift.gradeTree flow148 g_7
 
 
 
@@ -5338,15 +5380,12 @@ lemma g_148 : HasGrade 1 (148,7) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_164 : Imp [] 164 7 :=
-  imp_okE (e := (164,7)) (Q := pr P5 164) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow164 : Shift.flow (Shift.coord (mz 7) [3,4,5,6,7] 0x5eb93a61e3838656a91a216281825ab12a41a3028452a10a01220080) 164 7 = true := by decide +kernel
+lemma p_164 : Imp [] 164 7 := Shift.floorTree flow164 p_7
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_164 : HasGrade 1 (164,7) :=
-  checkedGrade (before := G5) (e := (164,7)) p_164
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_164 : HasGrade 1 (164,7) := Shift.gradeTree flow164 g_7
 
 
 
@@ -5366,15 +5405,12 @@ lemma g_164 : HasGrade 1 (164,7) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_196 : Imp [] 196 7 :=
-  imp_okE (e := (196,7)) (Q := pr P5 196) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow196 : Shift.flow (Shift.coord (mz 52) [0,1,3,6,7] 0x3e7878e3a7068c366858a32604882e583862a5028426481822240080) 196 52 = true := by decide +kernel
+lemma p_196 : Imp [] 196 7 := Shift.floorTree flow196 p_52
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_196 : HasGrade 1 (196,7) :=
-  checkedGrade (before := G5) (e := (196,7)) p_196
-    (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma g_196 : HasGrade 1 (196,7) := Shift.gradeTree flow196 g_52
 
 
 
@@ -5479,15 +5515,12 @@ lemma g_20 : HasGrade 1 (20,10) :=
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma p_36 : Imp [] 36 10 :=
-  imp_okE (e := (36,10)) (Q := pr P3 36) (Or.inl rfl) (by decide +kernel)
-    (fun e he => P3ok e (List.mem_of_mem_filter he))
+lemma flow36 : Shift.flow (Shift.coord (mz 20) [0,1,3,5,6,7] 0xdebe78fce9e387d6ae58bc68e183dab668dca96285d2a6489c286081dcba70ecc9a306d4aa50ac48a102d8b260cc892204d0a2408c082000) 36 20 = true := by decide +kernel
+lemma p_36 : Imp [] 36 10 := Shift.floorTree flow36 p_20
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma g_36 : HasGrade 1 (36,10) :=
-  checkedGrade (before := G3) (e := (36,10)) p_36
-    (fun e he => by simpa [gradedRow] using G3ok e he) (by decide +kernel)
+lemma g_36 : HasGrade 1 (36,10) := Shift.gradeTree flow36 g_20
 
 
 
@@ -5589,16 +5622,18 @@ set_option maxHeartbeats 0 in
 lemma gx8213 : HasGrade 1 (8213,6) := checkedGrade (before := G5) (e := (8213,6)) px8213 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8229 : Imp [] 8229 6 := imp_okE (e := (8229,6)) (Q := pr P5 8229) (Or.inl rfl) (by decide +kernel) (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow8229 : Shift.flow (Shift.coord (mz 8213) [1,5,6,7] 0xd4aa50ac48a102d8b260cc892204) 8229 8213 = true := by decide +kernel
+lemma px8229 : Imp [] 8229 6 := Shift.floorTree flow8229 px8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8229 : HasGrade 1 (8229,6) := checkedGrade (before := G5) (e := (8229,6)) px8229 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma gx8229 : HasGrade 1 (8229,6) := Shift.gradeTree flow8229 gx8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8244 : Imp [] 8244 6 := imp_okE (e := (8244,6)) (Q := pr P5 8244) (Or.inl rfl) (by decide +kernel) (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow8244 : Shift.flow (Shift.coord (mz 8213) [1,5,6,7] 0xcb15285c911204c70d183c509102) 8244 8213 = true := by decide +kernel
+lemma px8244 : Imp [] 8244 6 := Shift.floorTree flow8244 px8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8244 : HasGrade 1 (8244,6) := checkedGrade (before := G5) (e := (8244,6)) px8244 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma gx8244 : HasGrade 1 (8244,6) := Shift.gradeTree flow8244 gx8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma px8261 : Imp [] 8261 6 := imp_okE (e := (8261,6)) (Q := pr P5 8261) (Or.inl rfl) (by decide +kernel) (fun e he => P5ok e (List.mem_of_mem_filter he))
@@ -5607,46 +5642,53 @@ set_option maxHeartbeats 0 in
 lemma gx8261 : HasGrade 1 (8261,6) := checkedGrade (before := G5) (e := (8261,6)) px8261 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8262 : Imp [] 8262 5 := imp_okE (e := (8262,5)) (Q := pr P5 8262) (Or.inl rfl) (by decide +kernel) (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow8262 : Shift.flow (Shift.coord (mz 8199) [4,5,6,7] 0xba76e1c9a3660caa56a148a16204) 8262 8199 = true := by decide +kernel
+lemma px8262 : Imp [] 8262 5 := Shift.floorTree flow8262 px8199
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8262 : HasGrade 1 (8262,5) := checkedGrade (before := G5) (e := (8262,5)) px8262 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma gx8262 : HasGrade 1 (8262,5) := Shift.gradeTree flow8262 gx8199
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8276 : Imp [] 8276 6 := imp_okE (e := (8276,6)) (Q := pr P5 8276) (Or.inl rfl) (by decide +kernel) (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow8276 : Shift.flow (Shift.coord (mz 8213) [1,5,6,7] 0xa64e912860e102aa56a148a16204) 8276 8213 = true := by decide +kernel
+lemma px8276 : Imp [] 8276 6 := Shift.floorTree flow8276 px8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8276 : HasGrade 1 (8276,6) := checkedGrade (before := G5) (e := (8276,6)) px8276 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma gx8276 : HasGrade 1 (8276,6) := Shift.gradeTree flow8276 gx8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8292 : Imp [] 8292 6 := imp_okE (e := (8292,6)) (Q := pr P5 8292) (Or.inl rfl) (by decide +kernel) (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow8292 : Shift.flow (Shift.coord (mz 8213) [1,5,6,7] 0x962e50a860e1029a3660c8a16204) 8292 8213 = true := by decide +kernel
+lemma px8292 : Imp [] 8292 6 := Shift.floorTree flow8292 px8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8292 : HasGrade 1 (8292,6) := checkedGrade (before := G5) (e := (8292,6)) px8292 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma gx8292 : HasGrade 1 (8292,6) := Shift.gradeTree flow8292 gx8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8325 : Imp [] 8325 6 := imp_okE (e := (8325,6)) (Q := pr P5 8325) (Or.inl rfl) (by decide +kernel) (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow8325 : Shift.flow (Shift.coord (mz 8213) [1,5,6,7] 0x74a8d0a648890278b0e0c6890a04) 8325 8213 = true := by decide +kernel
+lemma px8325 : Imp [] 8325 6 := Shift.floorTree flow8325 px8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8325 : HasGrade 1 (8325,6) := checkedGrade (before := G5) (e := (8325,6)) px8325 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma gx8325 : HasGrade 1 (8325,6) := Shift.gradeTree flow8325 gx8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8340 : Imp [] 8340 6 := imp_okE (e := (8340,6)) (Q := pr P5 8340) (Or.inl rfl) (by decide +kernel) (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow8340 : Shift.flow (Shift.coord (mz 8213) [1,5,6,7] 0x6a552856851204664d1836449102) 8340 8213 = true := by decide +kernel
+lemma px8340 : Imp [] 8340 6 := Shift.floorTree flow8340 px8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8340 : HasGrade 1 (8340,6) := checkedGrade (before := G5) (e := (8340,6)) px8340 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma gx8340 : HasGrade 1 (8340,6) := Shift.gradeTree flow8340 gx8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8356 : Imp [] 8356 6 := imp_okE (e := (8356,6)) (Q := pr P5 8356) (Or.inl rfl) (by decide +kernel) (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow8356 : Shift.flow (Shift.coord (mz 8213) [1,5,6,7] 0x5a352855831204562d1835429102) 8356 8213 = true := by decide +kernel
+lemma px8356 : Imp [] 8356 6 := Shift.floorTree flow8356 px8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8356 : HasGrade 1 (8356,6) := checkedGrade (before := G5) (e := (8356,6)) px8356 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma gx8356 : HasGrade 1 (8356,6) := Shift.gradeTree flow8356 gx8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8388 : Imp [] 8388 6 := imp_okE (e := (8388,6)) (Q := pr P5 8388) (Or.inl rfl) (by decide +kernel) (fun e he => P5ok e (List.mem_of_mem_filter he))
+lemma flow8388 : Shift.flow (Shift.coord (mz 8213) [1,5,6,7] 0x362cd0a260c9023a34e0c2a14a04) 8388 8213 = true := by decide +kernel
+lemma px8388 : Imp [] 8388 6 := Shift.floorTree flow8388 px8213
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8388 : HasGrade 1 (8388,6) := checkedGrade (before := G5) (e := (8388,6)) px8388 (fun e he => by simpa [gradedRow] using G5ok e he) (by decide +kernel)
+lemma gx8388 : HasGrade 1 (8388,6) := Shift.gradeTree flow8388 gx8213
 def X2 : List (ℕ × ℕ) := [(8199, 5), (8213, 6), (8229, 6), (8244, 6), (8261, 6), (8262, 5), (8276, 6), (8292, 6), (8325, 6), (8340, 6), (8356, 6), (8388, 6)] ++ P5
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
@@ -5675,22 +5717,25 @@ set_option maxHeartbeats 0 in
 lemma gx8212 : HasGrade 1 (8212,9) := checkedGrade (before := Y2) (e := (8212,9)) px8212 (fun e he => by simpa [gradedRow] using Y2ok e he) (by decide +kernel)
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8228 : Imp [] 8228 9 := imp_okE (e := (8228,9)) (Q := pr X2 8228) (Or.inl rfl) (by decide +kernel) (fun e he => X2ok e (List.mem_of_mem_filter he))
+lemma flow8228 : Shift.flow (Shift.coord (mz 8212) [0,1,5,6,7] 0xd6ae58bc68e183dab668dca96285d4aa50ac48a102d8b260cc892204) 8228 8212 = true := by decide +kernel
+lemma px8228 : Imp [] 8228 9 := Shift.floorTree flow8228 px8212
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8228 : HasGrade 1 (8228,9) := checkedGrade (before := Y2) (e := (8228,9)) px8228 (fun e he => by simpa [gradedRow] using Y2ok e he) (by decide +kernel)
+lemma gx8228 : HasGrade 1 (8228,9) := Shift.gradeTree flow8228 gx8212
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8260 : Imp [] 8260 9 := imp_okE (e := (8260,9)) (Q := pr X2 8260) (Or.inl rfl) (by decide +kernel) (fun e he => X2ok e (List.mem_of_mem_filter he))
+lemma flow8260 : Shift.flow (Shift.coord (mz 8197) [1,4,5,6,7] 0xb66ed1a962e50aa64e912860e102ba76e1c9a3660caa56a148a16204) 8260 8197 = true := by decide +kernel
+lemma px8260 : Imp [] 8260 9 := Shift.floorTree flow8260 px8197
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8260 : HasGrade 1 (8260,9) := checkedGrade (before := Y2) (e := (8260,9)) px8260 (fun e he => by simpa [gradedRow] using Y2ok e he) (by decide +kernel)
+lemma gx8260 : HasGrade 1 (8260,9) := Shift.gradeTree flow8260 gx8197
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma px8324 : Imp [] 8324 9 := imp_okE (e := (8324,9)) (Q := pr X2 8324) (Or.inl rfl) (by decide +kernel) (fun e he => X2ok e (List.mem_of_mem_filter he))
+lemma flow8324 : Shift.flow (Shift.coord (mz 8212) [0,1,5,6,7] 0x76acd8b668c9837ab4e8d6a94a8574a8d0a648890278b0e0c6890a04) 8324 8212 = true := by decide +kernel
+lemma px8324 : Imp [] 8324 9 := Shift.floorTree flow8324 px8212
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-lemma gx8324 : HasGrade 1 (8324,9) := checkedGrade (before := Y2) (e := (8324,9)) px8324 (fun e he => by simpa [gradedRow] using Y2ok e he) (by decide +kernel)
+lemma gx8324 : HasGrade 1 (8324,9) := Shift.gradeTree flow8324 gx8212
 def X1 : List (ℕ × ℕ) := [(8197, 9), (8198, 6), (8212, 9), (8228, 9), (8260, 9), (8324, 9)] ++ X2
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
@@ -5922,6 +5967,53 @@ def p27 : Nat := p17 ||| p1
 def p28 : Nat := p15 ||| p1
 def p29 : Nat := p16 ||| p1
 def p30 : Nat := p16 ||| p6
+def p31 : Nat := p8 ||| p0
+def p32 : Nat := p12 ||| p1
+def p33 : Nat := p26 ||| p1
+def p34 : Nat := p16 ||| p5
+def p35 : Nat := p12 ||| p5
+def p36 : Nat := p9 ||| p7
+def p37 : Nat := p9 ||| p5
+def p38 : Nat := p15 ||| p5
+def p39 : Nat := p9 ||| p6
+def p40 : Nat := p14 ||| p6
+def p41 : Nat := p24 ||| p5
+def p42 : Nat := p23 ||| p1
+def p43 : Nat := p36 ||| p5
+def p44 : Nat := p35 ||| p1
+def p45 : Nat := p25 ||| p1
+def p46 : Nat := p22 ||| p1
+def p47 : Nat := p19 ||| p1
+def p48 : Nat := p20 ||| p1
+def p49 : Nat := p9 ||| p0
+def p50 : Nat := p49 ||| p1
+def p51 : Nat := p37 ||| p1
+def p52 : Nat := p23 ||| p5
+def p53 : Nat := p52 ||| p1
+def p54 : Nat := p34 ||| p1
+def p55 : Nat := p31 ||| p5
+def p56 : Nat := p13 ||| p5
+def p57 : Nat := p9 ||| p1
+def p58 : Nat := p14 ||| p1
+def p59 : Nat := p38 ||| p1
+def p60 : Nat := p24 ||| p6
+def p61 : Nat := p25 ||| p5
+def p62 : Nat := p31 ||| p1
+def p63 : Nat := p23 ||| p7
+def p64 : Nat := p39 ||| p1
+def p65 : Nat := p30 ||| p1
+def p66 : Nat := p36 ||| p1
+def p67 : Nat := p31 ||| p7
+def p68 : Nat := p23 ||| p6
+def p69 : Nat := p68 ||| p1
+def p70 : Nat := p14 ||| p5
+def p71 : Nat := p24 ||| p1
+def p72 : Nat := p49 ||| p7
+def p73 : Nat := p49 ||| p5
+def p74 : Nat := p31 ||| p6
+def p75 : Nat := p74 ||| p5
+def p76 : Nat := p70 ||| p1
+def p77 : Nat := p56 ||| p1
 def sh0 : Nat × Nat × Nat × Nat := (0x20000000000000000000000000000000,0x0,0x20000000000000000000000000000000,0x0)
 def sh1 : Nat × Nat × Nat × Nat := (0x80000000000000000000000000000,0x0,0x80000000000000000000000000000,0x0)
 def sh2 : Nat × Nat × Nat × Nat := (0x100000004210840000000000000040000000,0x0,0x100000004210840000000000000040000000,0x3)
@@ -5950,8 +6042,9 @@ def sh24 : Nat × Nat × Nat × Nat := (0x20000000000000000,0x0,0x20000000000000
 def sh25 : Nat × Nat × Nat × Nat := (0x100000000000000000000,0x0,0x100000000000000000000,0x0)
 def sh26 : Nat × Nat × Nat × Nat := (0x800000000000000000000000,0x0,0x800000000000000000000000,0x0)
 def sh27 : Nat × Nat × Nat × Nat := (0x0,0x0,0x0,0x0)
-def wb : IndexTree WRec := (.node (.node (.node (.node (.node (.leaf (p2,sh0)) (.leaf (p16,sh16))) (.node (.leaf (p0,sh8)) (.leaf (p24,sh24)))) (.node (.node (.leaf (p7,sh4)) (.leaf (p20,sh20))) (.node (.leaf (p1,sh12)) (.leaf (p28,sh27))))) (.node (.node (.node (.leaf (p5,sh2)) (.leaf (p18,sh18))) (.node (.leaf (p8,sh10)) (.leaf (p26,sh26)))) (.node (.node (.leaf (p10,sh6)) (.leaf (p22,sh22))) (.node (.leaf (p14,sh14)) (.leaf (p30,sh27)))))) (.node (.node (.node (.node (.leaf (p4,sh1)) (.leaf (p17,sh17))) (.node (.leaf (p12,sh9)) (.leaf (p25,sh25)))) (.node (.node (.leaf (p9,sh5)) (.leaf (p21,sh21))) (.node (.leaf (p13,sh13)) (.leaf (p29,sh27))))) (.node (.node (.node (.leaf (p6,sh3)) (.leaf (p19,sh19))) (.node (.leaf (p3,sh11)) (.leaf (p27,sh27)))) (.node (.node (.leaf (p11,sh7)) (.leaf (p23,sh23))) (.leaf (p15,sh15))))))
-def zb : IndexTree Nat := (.node (.node (.node (.node (.node (.node (.leaf 0x1294a5194e7294a739ca7394a32846318c611) (.leaf 0x1194a509ca5184a7394e729c652842318c231)) (.node (.leaf 0x11946519ca318ca539ce5294a53842308c631) (.leaf 0x128c63194a5194a31946328c6128461084611))) (.node (.node (.leaf 0x128c6509ca528ce328ca5194652846108c231) (.leaf 0x1294a719c631846328c6518c6318c2108c211)) (.node (.leaf 0x128c65094a528ca328c6518c631846108c211) (.leaf 0x1294a51a463084a318ca31942328c21084231)))) (.node (.node (.node (.leaf 0x128ca5194a7294a529467394a32846118c611) (.leaf 0x129ca719ca318465394a518c6318c2308c211)) (.node (.leaf 0x118ca51946518c6529467394a32842118c611) (.leaf 0x129463094e518ca5294a318c2118463084211))) (.node (.node (.leaf 0x1294e729c6518c6529467394a328c2118c611) (.leaf 0x1394a529ca5194a31946328c6128c61084611)) (.leaf 0x1394a719ca528ca328c6518c6318c6108c211)))) (.node (.node (.node (.node (.leaf 0x1394a71a4a528ce328ca51946528c6108c231) (.leaf 0x1294a729c6318c632946528ca328c2108c611)) (.node (.leaf 0x128ca509ca728ce528ca729c652846118c231) (.leaf 0x11946319ca308ca529ce32946338423084631))) (.node (.node (.leaf 0x1294a5094e728ca7394a7294631846318c211) (.leaf 0x1294a3094e718ca7294a52942118463184211)) (.node (.leaf 0x1194a5094a518467394a7294631842318c211) (.leaf 0x119463194a308c6529ca328c6128423084611)))) (.node (.node (.node (.leaf 0x1294a3194e7194a729ca53946128463184611) (.leaf 0x128c6309ca518ce318ca31942328461084231)) (.node (.leaf 0x129465094e528ca5394a518c631846308c211) (.leaf 0x1294e519c650846518c652942118c21184211))) (.node (.node (.leaf 0x12946509ce528ce5394e5194652846308c231) (.leaf 0x118c6319c6308ca3194a32946338421084631)) (.leaf 0x118ca509c65184a528ca729c652842118c231))))) (.node (.node (.node (.node (.node (.leaf 0x128c6519ca5294e3294a5294a53846108c631) (.leaf 0x1194a3194a508c6729ca53946128423184611)) (.node (.leaf 0x129ce529ca508c6729ca53946128c23184611) (.leaf 0x1294a529c6308c631946328c6128c21084611))) (.node (.node (.leaf 0x128c65194a5294a32946528ca32846108c611) (.leaf 0x118ca5094651846528c67294631842118c211)) (.node (.leaf 0x118c651946318c632946528ca32842108c611) (.leaf 0x1194a3094a508467294a52942118423184211)))) (.node (.node (.node (.leaf 0x129465194e5294a539ca528ca32846308c611) (.leaf 0x129463194e5194a529ca328c6128463084611)) (.node (.leaf 0x1394e529ca7194a5194653946128c61184611) (.leaf 0x129ca519ca308465294a318c2118c23084211))) (.node (.node (.leaf 0x118ca519c6518ca5294a739ca53842118c631) (.leaf 0x118ca319c6508ca5194a539c6338421184631)) (.leaf 0x11946509ca3184a5394e5194652842308c231)))) (.node (.node (.node (.node (.leaf 0x1394a729ca5294a32946528ca328c6108c611) (.leaf 0x119465094a318465394a518c631842308c211)) (.node (.leaf 0x139ca529ce5194a529ca328c6128c63084611) (.leaf 0x1394a519ca518ca318c6318c2118c61084211))) (.node (.node (.leaf 0x129ca729ca318c6539ca528ca328c2308c611) (.leaf 0x1294e719c651846528c672946318c2118c211)) (.leaf 0x118c6519c6318ca3294a5294a53842108c631))) (.node (.node (.node (.leaf 0x1194a5194a518c6739ca7394a32842318c611) (.leaf 0x118c6509c63184a328ca5194652842108c231)) (.node (.leaf 0x119465194a318c6539ca528ca32842308c611) (.leaf 0x1294e529c6508c65194653946128c21184611))) (.node (.node (.leaf 0x128ca5094a728ca528c67294631846118c211) (.leaf 0x1294a52a46308ca3194a32946338c21084631)) (.leaf 0x128ca3194a7194a5194653946128461184611))))))
+def sh28 : Nat × Nat × Nat × Nat := (0x4000000000000,0x0,0x4000000000000,0x0)
+def wb : IndexTree WRec := (.node (.node (.node (.node (.node (.node (.node (.leaf (p2,sh0)) (.leaf (p65,sh27))) (.leaf (p32,sh27))) (.node (.leaf (p16,sh16)) (.leaf (p48,sh27)))) (.node (.node (.node (.leaf (p0,sh8)) (.leaf (p72,sh27))) (.leaf (p40,sh27))) (.node (.leaf (p24,sh24)) (.leaf (p58,sh27))))) (.node (.node (.node (.node (.leaf (p7,sh4)) (.leaf (p69,sh27))) (.leaf (p36,sh27))) (.node (.leaf (p20,sh20)) (.leaf (p54,sh27)))) (.node (.node (.node (.leaf (p1,sh12)) (.leaf (p77,sh27))) (.leaf (p44,sh27))) (.node (.leaf (p28,sh27)) (.leaf (p61,sh27)))))) (.node (.node (.node (.node (.node (.leaf (p5,sh2)) (.leaf (p67,sh27))) (.leaf (p34,sh27))) (.node (.leaf (p18,sh18)) (.leaf (p51,sh27)))) (.node (.node (.node (.leaf (p8,sh10)) (.leaf (p75,sh27))) (.leaf (p42,sh27))) (.node (.leaf (p26,sh26)) (.leaf (p59,sh27))))) (.node (.node (.node (.node (.leaf (p10,sh6)) (.leaf (p70,sh27))) (.leaf (p38,sh27))) (.node (.leaf (p22,sh22)) (.leaf (p56,sh27)))) (.node (.node (.leaf (p14,sh14)) (.leaf (p46,sh27))) (.node (.leaf (p30,sh27)) (.leaf (p63,sh27))))))) (.node (.node (.node (.node (.node (.node (.leaf (p4,sh1)) (.leaf (p66,sh27))) (.leaf (p33,sh27))) (.node (.leaf (p17,sh17)) (.leaf (p50,sh27)))) (.node (.node (.node (.leaf (p12,sh9)) (.leaf (p73,sh27))) (.leaf (p41,sh27))) (.node (.leaf (p25,sh25)) (.leaf (p52,sh27))))) (.node (.node (.node (.node (.leaf (p9,sh5)) (.leaf (p68,sh27))) (.leaf (p37,sh27))) (.node (.leaf (p21,sh21)) (.leaf (p55,sh27)))) (.node (.node (.leaf (p13,sh13)) (.leaf (p45,sh27))) (.node (.leaf (p29,sh27)) (.leaf (p62,sh27)))))) (.node (.node (.node (.node (.node (.leaf (p6,sh3)) (.leaf (p49,sh27))) (.leaf (p35,sh27))) (.node (.leaf (p19,sh19)) (.leaf (p53,sh27)))) (.node (.node (.node (.leaf (p3,sh11)) (.leaf (p76,sh27))) (.leaf (p43,sh27))) (.node (.leaf (p27,sh27)) (.leaf (p60,sh27))))) (.node (.node (.node (.node (.leaf (p11,sh7)) (.leaf (p71,sh27))) (.leaf (p39,sh27))) (.node (.leaf (p23,sh23)) (.leaf (p57,sh27)))) (.node (.node (.leaf (p15,sh15)) (.leaf (p47,sh27))) (.node (.leaf (p31,sh28)) (.leaf (p64,sh27))))))))
+def zb : IndexTree Nat := (.node (.node (.node (.node (.node (.node (.node (.leaf 0x1294a5194e7294a739ca7394a32846318c611) (.leaf 0x128ca3094a718ca518c652942118461184211)) (.leaf 0x1194a509ca5184a7394e729c652842318c231)) (.node (.node (.leaf 0x11946519ca318ca539ce5294a53842308c631) (.leaf 0x1394a729ca5294a32946528ca318c6108c611)) (.leaf 0x128c63194a5194a31946328c6128461084611))) (.node (.node (.node (.leaf 0x128c6509ca528ce328ca5194652846108c231) (.leaf 0x119463094a308465294a318c2118423084211)) (.leaf 0x1294a719c631846328c6518c6318c2108c211)) (.node (.leaf 0x128c65094a528ca328c6518c631846108c211) (.leaf 0x1294a51a463084a318ca31942328c21084231)))) (.node (.node (.node (.node (.leaf 0x128ca5194a7294a529467394a32846118c611) (.leaf 0x129ca51a4a3084a5294e31942328c23084231)) (.leaf 0x129ca719ca318465394a518c6318c2308c211)) (.node (.leaf 0x118ca51946518c6529467394a32842118c611) (.leaf 0x129463094e518ca5294a318c2118463084211))) (.node (.node (.node (.leaf 0x1294e729c6518c6529467394a328c2118c611) (.leaf 0x128ca5194a7294a529467394a31846118c611)) (.leaf 0x1394a529ca5194a31946328c6128c61084611)) (.node (.leaf 0x1394a719ca528ca328c6518c6318c6108c211) (.leaf 0x118ca309c65084a518ca529c2328421184231))))) (.node (.node (.node (.node (.node (.leaf 0x1394a71a4a528ce328ca51946528c6108c231) (.leaf 0x118c65094631846328c6518c631842108c211)) (.leaf 0x1294a729c6318c632946528ca328c2108c611)) (.node (.node (.leaf 0x128ca509ca728ce528ca729c652846118c231) (.leaf 0x12946309ce518ce5294e31942328463084231)) (.leaf 0x11946319ca308ca529ce32946338423084631))) (.node (.node (.node (.leaf 0x1294a5094e728ca7394a7294631846318c211) (.leaf 0x129ce519ca508467294a52942118c23184211)) (.leaf 0x1294a3094e718ca7294a52942118463184211)) (.node (.leaf 0x1194a5094a518467394a7294631842318c211) (.leaf 0x119463194a308c6529ca328c6128423084611)))) (.node (.node (.node (.node (.leaf 0x1294a3194e7194a729ca53946128463184611) (.leaf 0x1194a309ca5084a7294e529c2328423184231)) (.leaf 0x128c6309ca518ce318ca31942328461084231)) (.node (.leaf 0x129465094e528ca5394a518c631846308c211) (.leaf 0x1294e519c650846518c652942118c21184211))) (.node (.node (.node (.leaf 0x12946509ce528ce5394e5194652846308c231) (.leaf 0x118ca3094650846518c652942118421184211)) (.leaf 0x118c6319c6308ca3194a32946338421084631)) (.node (.leaf 0x118ca509c65184a528ca729c652842118c231) (.leaf 0x1394e519ca718ca518c652942118c61184211)))))) (.node (.node (.node (.node (.node (.node (.leaf 0x128c6519ca5294e3294a5294a53846108c631) (.leaf 0x139ca519ce518ca5294a318c2118c63084211)) (.leaf 0x1194a3194a508c6729ca53946128423184611)) (.node (.node (.leaf 0x129ce529ca508c6729ca53946128c23184611) (.leaf 0x1294a71a463184a328ca51946528c2108c231)) (.leaf 0x1294a529c6308c631946328c6128c21084611))) (.node (.node (.node (.leaf 0x128c65194a5294a32946528ca32846108c611) (.leaf 0x118c6309c63084a318ca31942328421084231)) (.leaf 0x118ca5094651846528c67294631842118c211)) (.node (.leaf 0x118c651946318c632946528ca32842108c611) (.leaf 0x1194a3094a508467294a52942118423184211)))) (.node (.node (.node (.node (.leaf 0x129465194e5294a539ca528ca32846308c611) (.leaf 0x128c63094a518ca318c6318c2118461084211)) (.leaf 0x129463194e5194a529ca328c6128463084611)) (.node (.leaf 0x1394e529ca7194a5194653946128c61184611) (.leaf 0x129ca519ca308465294a318c2118c23084211))) (.node (.node (.node (.leaf 0x118ca519c6518ca5294a739ca53842118c631) (.leaf 0x118c6519c6318ca1294a5294a53842108c631)) (.leaf 0x118ca319c6508ca5194a539c6338421184631)) (.node (.leaf 0x11946509ca3184a5394e5194652842308c231) (.leaf 0x118ca31946508c65194653946128421184611))))) (.node (.node (.node (.node (.node (.leaf 0x1394a729ca5294a32946528ca328c6108c611) (.leaf 0x118c631946308c631946328c6128421084611)) (.leaf 0x119465094a318465394a518c631842308c211)) (.node (.node (.leaf 0x139ca529ce5194a529ca328c6128c63084611) (.leaf 0x1294e51a465084a518ca529c2328c21184231)) (.leaf 0x1394a519ca518ca318c6318c2118c61084211))) (.node (.node (.node (.leaf 0x129ca729ca318c6539ca528ca328c2308c611) (.leaf 0x129465194e5294a539ca528ca31846308c611)) (.leaf 0x1294e719c651846528c672946318c2118c211)) (.node (.leaf 0x118c6519c6318ca3294a5294a53842108c631) (.leaf 0x11946309ca3084a5294e31942328423084231)))) (.node (.node (.node (.node (.leaf 0x1194a5194a518c6739ca7394a32842318c611) (.leaf 0x1294a519c630846318c6318c2118c21084211)) (.leaf 0x118c6509c63184a328ca5194652842108c231)) (.node (.leaf 0x119465194a318c6539ca528ca32842308c611) (.leaf 0x1294e529c6508c65194653946128c21184611))) (.node (.node (.node (.leaf 0x128ca5094a728ca528c67294631846118c211) (.leaf 0x128c6319ca5194e3194a32946338461084631)) (.leaf 0x1294a52a46308ca3194a32946338c21084631)) (.node (.leaf 0x128ca3194a7194a5194653946128461184611) (.leaf 0x129ca529ca308c6529ca328c6128c23084611)))))))
 def wsFrom : Nat → Nat → Words
   | 0, _ => []
   | j+1, c => indexTree wb (c &&& 511) :: wsFrom j (c >>> 9)
@@ -5968,255 +6061,277 @@ lemma appendItems {a b : List Key} (ha : Items a) (hb : Items b) : Items (a ++ b
   rcases List.mem_append.mp hw with hw | hw
   · exact ha w hw
   · exact hb w hw
-def pg0 : List Nat := [0xb050101e0209820180690cb57,0x280803078080200702357,0xb0500c1202040581807917357,0xb050101a0901020180190c357,0x50100602088200200810b57]
+def pg0 : List Nat := [0xb05010060204058020691eb57,0x5828080301020183480bb58,0x5828080301060182d827b5a,0xb050101e0209820180690cb57,0x280803078080200702357,0x5814080301020840c820b5a,0xb02810060204058181591cb57,0xb0500c1202040581807917357,0x50100611098202e0c81fb57,0xb050101a0901020180190c357,0x50100602088200200810b57,0x581006020d07c300c822357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg0Ok : Items (pg0.map expandKey) := certifiedKeys (by decide +kernel)
-def pg1 : List Nat := [0x14080f01020320c70ab57]
+def pg1 : List Nat := [0x5814080301068180080d357,0x5828080301020184480fb5a,0xb05040060d01020300c919b57,0xb05010061104058180691eb57,0x5014081001808180080b357,0xb050400609010201800918357,0x14080f01020320c70ab57,0x5828080301020184c80f358]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg1Ok : Items (pg1.map expandKey) := certifiedKeys (by decide +kernel)
-def pg2 : List Nat := [0x2810060f0104c100c811357,0x142003010201807702b57,0xb050101202040581806917357,0x5814080301050180080a357,0x50400609010201801804b57,0x2c14040184c0012708357,0x58140609010201807804b57,0x50101e020a020180180a357,0x5838060d010201807804357]
+def pg2 : List Nat := [0x2810060f0104c100c811357,0x142003010201807702b57,0x5828200301020182f80bb5a,0xb050101202040581806917357,0xb0501006020d0200207911b57,0x5814080301050180080a357,0x5828080301020022d80fb5a,0x50400609010201801804b57,0x2c14040184c0012708357,0xb050100609010200012917357,0x58140609010201807804b57,0x50101e020a020180180a357,0x5838060d010201807804357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg2Ok : Items (pg2.map expandKey) := certifiedKeys (by decide +kernel)
-def pg4 : List Nat := [0xb0200c1a02088201815914b57,0xb05040060209820180690cb57,0x58140809010201806804b57,0x581408030a020181280a357,0x58101c0d010201806804357,0x2810060f01020180080fb57]
+def pg3 : List Nat := [0x5828060211820180780db5a,0x581408030d020181280d357,0xb028101c03010201812911b57,0x5828080301060182a812b5a,0xb0501006020a020020790cb57]
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+lemma pg3Ok : Items (pg3.map expandKey) := certifiedKeys (by decide +kernel)
+def pg4 : List Nat := [0xb0200c1a02088201815914b57,0xa028100602098201801911b57,0x58280803010ac100c812358,0xb05040060209820180690cb57,0x5014080f01020320c81f357,0xb0501006110a020180790cb57,0x5828060209820184781935a,0xb020380602040641815913357,0x58140809010201806804b57,0x581408030a020181280a357,0x58101c0d010201806804357,0x2810060f01020180080fb57,0xb02810060d0104c100c914357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg4Ok : Items (pg4.map expandKey) := certifiedKeys (by decide +kernel)
-def pg5 : List Nat := [0x5014200301020180780b357,0x5828080f01060320c816357,0xb050101e0901020181290cb57]
+def pg5 : List Nat := [0x5014200301020180780b357,0xb050140803010501800914b57,0x582808030110c180081535a,0xb0200c1a020405c1815920357,0xb050400602098201815911b57,0xa02810060f0104c100c914357,0x5828080f01060320c816357,0x5828080211820180680db5a,0xb050101e0901020181290cb57,0x58280803010201831815358]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg5Ok : Items (pg5.map expandKey) := certifiedKeys (by decide +kernel)
-def pg6 : List Nat := [0x582808020a0202a0680f357,0x28080f010200206702357,0x5010060208820020680a357,0x140803010200200703357]
+def pg6 : List Nat := [0x582806020985c300c81fb57,0x582808020a0202a0680f357,0xb05010060f010202a0790c357,0xb050101c0f01020320c919b57,0x28080f010200206702357,0x160a0200c1e02040581807a21b57,0x5010060208820020680a357,0x5828082401808180080b35a,0x140803010200200703357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg6Ok : Items (pg6.map expandKey) := certifiedKeys (by decide +kernel)
-def pg7 : List Nat := [0x2808030885c2c0c708b57,0x5828080307808001280a357,0x58380609010201815804357]
+def pg7 : List Nat := [0x5810061a0a020181580f357,0x501006110a0202e0c81bb57,0xb0501408030a0201812914b57,0xa02040060204058180191d357,0x5810480313808100c828358,0xb02810060204058180791d357,0x2808030885c2c0c708b57,0x5828080307808001280a357,0xb0203806020a0201815913b57,0x5828080301094180080d35a,0x58380609010201815804357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg7Ok : Items (pg7.map expandKey) := certifiedKeys (by decide +kernel)
-def pg8 : List Nat := [0x581408020a020180680a357]
+def pg8 : List Nat := [0x501006020885c1800810b57,0xa02040060f010202c0c918b57,0x5010060213020180180a35a,0xb0501006020b858180691eb57,0x581408020a020180680a357,0xb0500c1a0209820300c91c357,0x581408030d04c100c812357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg8Ok : Items (pg8.map expandKey) := certifiedKeys (by decide +kernel)
-def pg9 : List Nat := [0x58281c0f04808100c80e357,0xb05038060901044100c914357,0x5828200301060320c816357,0x50140803010200200815357,0xb05040060901020181290cb57,0xb02038060d01020180190c357,0x14080301020181c70235a]
+def pg9 : List Nat := [0x58281c0f04808100c80e357,0xb05038060901044100c914357,0x5828200301060320c816357,0x50140803010200200815357,0xb050101a09010201800913357,0x58280803010200220804b5a,0xb05040060901020181290cb57,0x5828080312820181280d35a,0xb02038060d01020180190c357,0x14080301020181c70235a]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg9Ok : Items (pg9.map expandKey) := certifiedKeys (by decide +kernel)
-def pg10 : List Nat := [0x2c1404018440012703b57,0xb050380609010202e0c919b57,0x501006110405c1812810b57,0x58280803010600200812b57]
+def pg10 : List Nat := [0x58140803010d8100c815b5a,0x2c1404018440012703b57,0x5828480301020180780b35a,0x5828080f0107c320c81f357,0x5828060901020183880435a,0xb050380609010202e0c919b57,0xa02038060f01020180190c357,0x501006110405c1812810b57,0x58280803010f01800816b5a,0x58280803010600200812b57,0x160a028100602040581807a24357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg10Ok : Items (pg10.map expandKey) := certifiedKeys (by decide +kernel)
-def pg11 : List Nat := [0xb050380609010201812913b57,0xb050100609088202c0c918b57,0x2810060f010201815807b57,0xb050101c0301020020091a357,0x582808030104c020080bb57]
+def pg11 : List Nat := [0xb0501408020a0201806914b57,0xb050380609010201812913b57,0x5828080309850180080db57,0xb050100609088202c0c918b57,0x2810060f010201815807b57,0xb050101c0301020020091a357,0x5828080311050100c81135a,0x581408030107c300c820b57,0x582808030104c020080bb57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg11Ok : Items (pg11.map expandKey) := certifiedKeys (by decide +kernel)
-def pg12 : List Nat := [0x582808030884c180080bb57,0x2810060f01020181280a357,0x5828080f010202a06807b57,0x50102003078081800804b57]
+def pg12 : List Nat := [0x5828080301088180080bb5a,0xb050102003010202a0690c357,0x160a020400602040581806a21b57,0x58140803010206a0c82535a,0x582808030884c180080bb57,0xb02038060204058181591db57,0x2810060f01020181280a357,0x5828080f010202a06807b57,0x50102003078081800804b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg12Ok : Items (pg12.map expandKey) := certifiedKeys (by decide +kernel)
-def pg13 : List Nat := [0x5828080309820021280bb57,0x582808020a0200e0680db57,0x2c1409010200e06700b57]
+def pg13 : List Nat := [0x5828080309820021280bb57,0x582808020a0200e0680db57,0x58280803010201840804b5a,0x2c1409010200e06700b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg13Ok : Items (pg13.map expandKey) := certifiedKeys (by decide +kernel)
-def pg14 : List Nat := [0x50101e0204064180180fb57,0x58280803048080200804b57,0x140803010200212703b57,0x280810018080200702b57]
+def pg14 : List Nat := [0x160a020380602040581806a24b57,0x5828080311020181280bb5a,0x50101e0204064180180fb57,0x5828061a09820180780eb57,0x160a0200c1a02088201807a21357,0x58280803048080200804b57,0x582808031284c100c81235a,0x58280803010d4180082335a,0xb02810060d010201812914b57,0x5828080301020184180b358,0xb050101e02040601806918357,0xb05010200306808180090c357,0x140803010200212703b57,0xb05010041404064181591e357,0x5814080301064180080fb57,0x280810018080200702b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg14Ok : Items (pg14.map expandKey) := certifiedKeys (by decide +kernel)
-def pg15 : List Nat := [0x5828060209820020780bb57,0x50140803010200206807b57,0x5810060d010202a07804357,0x28100602040601801812b57]
+def pg15 : List Nat := [0xa02810060f010201812914b57,0x58104803010201837825b58,0x5828060209820020780bb57,0xb050100602040640207918357,0x581408030d050100c815b57,0xa0200c1e0209820180190cb57,0x50140803010200206807b57,0x5828080309820182180eb5a,0x582808030107c0200815357,0x5810060d010202a07804357,0x160a0200c1a020405c1807a22b57,0x582806130a020180780db57,0x28100602040601801812b57,0xb028101c0301050100c914357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg15Ok : Items (pg15.map expandKey) := certifiedKeys (by decide +kernel)
-def pg16 : List Nat := [0x5040060f010201807804b57,0x2810060209820180180bb57,0x2810060f01020300c816357,0x5828061109820180780bb57,0x5828060209860320c817b57]
+def pg16 : List Nat := [0x5040060f010201807804b57,0x2810060209820180180bb57,0x2810060f01020300c816357,0xb050101e0901068100c914357,0x5828061109820180780bb57,0x5828200301020520c81fb5a,0xb0501006020b8641815920357,0x5828060209860320c817b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg16Ok : Items (pg16.map expandKey) := certifiedKeys (by decide +kernel)
-def pg17 : List Nat := [0xa0200c1a02088202e0c91b357,0x5014080301020021280d357,0x5010200f01050100c811357,0x582808130a020180680db57,0x5828080301068020080d357,0xb05010061104058181591cb57]
+def pg17 : List Nat := [0x5828080301108180082935a,0xa0200c1a02088202e0c91b357,0x160a0200c1a02098201801a21357,0x5014080301020021280d357,0x160a02038060f010201812a21357,0x5828080301020940c829b58,0x5010200f01050100c811357,0x582808130a020180680db57,0x5828080301068020080d357,0xb05010061104058181591cb57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg17Ok : Items (pg17.map expandKey) := certifiedKeys (by decide +kernel)
-def pg18 : List Nat := [0x28102003010201800812b57,0x282003010200207702b57,0x5828080301050020080a357,0xb0501006090105c2c0c918b57,0x58280609010200207804b57,0x5010200f010201806804b57,0xb050101c03010441800911b57,0x2c1c0d04808100c701357]
+def pg18 : List Nat := [0x28102003010201800812b57,0x282003010200207702b57,0x5828080301050020080a357,0xb050400602040601806918357,0xb050100602040602a06913357,0xb0501006090105c2c0c918b57,0xb028100609010201800918357,0xb02038060d010201800913357,0x58280609010200207804b57,0x5010200f010201806804b57,0x5828080301020900c820b58,0xb050101c03010441800911b57,0xb05040060d01020180790c357,0x2c1c0d04808100c701357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg18Ok : Items (pg18.map expandKey) := certifiedKeys (by decide +kernel)
-def pg19 : List Nat := [0x28100609010201801804b57,0xb050101c03010200212911b57,0x5828080308850180080a357,0x582808030d020021280d357]
+def pg19 : List Nat := [0xb050101c030105c180091a357,0xb050101e0901020181590c357,0x160a0200c1202088201815a21357,0xb05040060204060181591a357,0x28100609010201801804b57,0x581408020a020320c81bb57,0xb050101c03010200212911b57,0x5828200301020760c81635a,0xb050100602098202a06913b57,0x5828080308850180080a357,0x58280803098d8100c828b5a,0x582808030d020021280d357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg19Ok : Items (pg19.map expandKey) := certifiedKeys (by decide +kernel)
-def pg20 : List Nat := [0xb050101c03088201812911b57,0x58280809010200206804b57,0x582808030a020021280a357,0x5010060f01020020080fb57,0xb05010200d01020180690c357]
+def pg20 : List Nat := [0xb050101c03088201812911b57,0xb05040060901068100c914357,0x58280809010200206804b57,0x582808030a020021280a357,0x281006020407c1801815357,0x5010060f01020020080fb57,0x501006020885c300c81fb57,0x160a0200c12020405c1815a22b57,0xb05010200d01020180690c357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg20Ok : Items (pg20.map expandKey) := certifiedKeys (by decide +kernel)
-def pg22 : List Nat := [0x2810200306808100c80e357,0xb050380602088201807911b57,0x58280803098200012819357,0x58140803010581800810b57]
+def pg21 : List Nat := [0xb02810060209820180690cb57,0xb05010060d0884c100c914357,0xb05010060d0104c1800913b57,0xb050100414040641807917357,0xa020380602088202e0c91ab57,0x2810060f010203e0c81f357,0x5828080312850100c815b5a]
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+lemma pg21Ok : Items (pg21.map expandKey) := certifiedKeys (by decide +kernel)
+def pg22 : List Nat := [0xb028100602098201815911b57,0x2810200306808100c80e357,0xb050380602088201807911b57,0xb05010060d010200200920357,0x58280803098200012819357,0x58140803010581800810b57,0x281006020d020180180d357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg22Ok : Items (pg22.map expandKey) := certifiedKeys (by decide +kernel)
-def pg23 : List Nat := [0x281006020a020180180a357,0x5828080e01808001280eb57,0x2c1404018680012710357]
+def pg23 : List Nat := [0xb05010060204058020791d357,0x58280803138081800807b5a,0x2810060f01068100c815b57,0xb0200c1a0204058181591e357,0xb050101e020a0201815914b57,0x281006020a020180180a357,0xb05010060d098201812913b57,0xb0503806020405c180791a357,0x5828080e01808001280eb57,0xb0501006020b8641807918357,0x5828080301064182a80fb5a,0xb05040060901020181590c357,0x2c1404018680012710357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg23Ok : Items (pg23.map expandKey) := certifiedKeys (by decide +kernel)
-def pg24 : List Nat := [0x582808020a020020680a357,0x2c1404018500012706b57]
+def pg24 : List Nat := [0x582808020a020020680a357,0x2c1404018500012706b57,0x5814080301020182e810b5a,0xb05010061104058180791d357,0xb0501006020b858181591cb57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg24Ok : Items (pg24.map expandKey) := certifiedKeys (by decide +kernel)
-def pg25 : List Nat := [0x582808110a020180680a357,0x58281c03010200e06804357]
+def pg25 : List Nat := [0x5828080f0108c100c81135a,0x501006020885c320c81bb57,0xb0500c1a02098201807913b57,0x582808110a020180680a357,0x58281c03010200e06804357,0xb0500c0413040601806917357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg25Ok : Items (pg25.map expandKey) := certifiedKeys (by decide +kernel)
-def pg26 : List Nat := [0xb02810060901020181290cb57]
+def pg26 : List Nat := [0x5814080301060320c816357,0xb050101a02040601806913357,0xb02810060901020181290cb57,0xa0281006020a0201801914b57,0xb0500c041304060181591db57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg26Ok : Items (pg26.map expandKey) := certifiedKeys (by decide +kernel)
-def pg27 : List Nat := [0xb050100602088202a06914b57,0x140803010200206702357]
+def pg27 : List Nat := [0xb050100602088202a06914b57,0xb050101e0204058180691eb57,0x140803010200206702357,0xb050101a02098201806913b57,0x5010480301020180180b35a]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg27Ok : Items (pg27.map expandKey) := certifiedKeys (by decide +kernel)
-def pg28 : List Nat := [0x58101a09010201815804357,0xb02038060f01020181590c357,0x5010060f01020021280a357]
+def pg28 : List Nat := [0x160a0203806020a0201801a21357,0x58140803010200012810b57,0x58101a09010201815804357,0xb02038060f01020181590c357,0xb050380609010202c0c91c357,0xb0501006020405c2a06920357,0x5010060f01020021280a357,0x582808130a020320c817b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg28Ok : Items (pg28.map expandKey) := certifiedKeys (by decide +kernel)
-def pg29 : List Nat := [0x2810060f010202c0c81bb57,0xb05010060d010441800914b57,0x5010200f01020320c816357,0x5010060208820020780bb57,0x280803010440200703b57]
+def pg29 : List Nat := [0xa0200c1e02040601801918357,0xa028102003010201812911b57,0x2810060f010202c0c81bb57,0x582808031b020181280f35a,0xb05010060d010441800914b57,0x5828080f01020182d80fb5a,0x5010200f01020320c816357,0x5010060208820020780bb57,0x280803010440200703b57,0xb050102003010681800911b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg29Ok : Items (pg29.map expandKey) := certifiedKeys (by decide +kernel)
-def pg30 : List Nat := [0xb05010060d010200212914b57,0xb050101a0901044100c914357,0xb05010200301050180090cb57,0x58141c0304808100c80e357,0x5828080301064020080fb57]
+def pg30 : List Nat := [0xb05010060d010200212914b57,0xb050101a0901044100c914357,0xb05010200301050180090cb57,0x58141c0304808100c80e357,0x5828080301064020080fb57,0xb05010060d0105c1800920357,0xb050101e020a020180790cb57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg30Ok : Items (pg30.map expandKey) := certifiedKeys (by decide +kernel)
-def pg31 : List Nat := [0xb0501006020b858180791d357,0xb050101a09010202e0c919b57,0xb05010060d088201812914b57,0x280803088200212703b57]
+def pg31 : List Nat := [0x5828080301020920c825358,0x160a0200c1a02040601801a22b57,0xb02810060d010202c0c91b357,0xb0501006020b858180791d357,0xb050101a09010202e0c919b57,0x581408030107c320c81f357,0xb05010060d088201812914b57,0x280803088200212703b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg31Ok : Items (pg31.map expandKey) := certifiedKeys (by decide +kernel)
-def pg32 : List Nat := [0x28200f04808100c701b57,0x58281c03048081800804357,0xb050101a09010201812913b57,0xb050101c0301020020690c357]
+def pg32 : List Nat := [0x28200f04808100c701b57,0xb050101c03010501800913b57,0xb0501020030a020181290cb57,0x58281c03048081800804357,0xb050101a09010201812913b57,0xa02040060f010201800918357,0xb050101c0301020020690c357,0xa02810060f010202c0c91b357,0xb050101c0308850100c914357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg32Ok : Items (pg32.map expandKey) := certifiedKeys (by decide +kernel)
-def pg33 : List Nat := [0x58140803010202a06807b57,0x5010061109820180180bb57,0xb050380602040641807913357,0x2810060f010201807804b57]
+def pg33 : List Nat := [0x58140803010202a06807b57,0x5010061109820180180bb57,0xb0504006020d0201807911b57,0xb050380602040641807913357,0x5814080301020520c81fb5a,0x160a0200c1a02040581807a24b57,0x2810060f010201807804b57,0x5828080301114180080fb5a,0x5010060211020180180bb5a]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg33Ok : Items (pg33.map expandKey) := certifiedKeys (by decide +kernel)
-def pg34 : List Nat := [0xb050100609010200200918357,0x5828080306808001280f357,0x5828080f010200e06804b57,0xb050100602088200e0690cb57,0x50102003010200200812b57,0x5828200d04808100c80e357]
+def pg34 : List Nat := [0xa0200c04110405c180691eb57,0xb050100609010200200918357,0x160a02038060f010202c0ca23b57,0x5828080306808001280f357,0xb050101c030a0201812913b57,0x58280803010206e0780b35a,0x5828080f010200e06804b57,0xb0504006020a020180790cb57,0xb050100602088200e0690cb57,0x50102003010200200812b57,0x5828200d04808100c80e357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg34Ok : Items (pg34.map expandKey) := certifiedKeys (by decide +kernel)
-def pg35 : List Nat := [0xb0501006020405c0e06918357,0x2810060204064180180fb57,0xb050101a02088201806914b57,0xb050100602088202a07911b57,0x140803010200207702b57]
+def pg35 : List Nat := [0xb0501006020405c0e06918357,0xb028100602040601806918357,0x582808030a020182f80db5a,0xb050101e02040641815920357,0xa02040060d01020180190c357,0x2810060204064180180fb57,0xb050101a02088201806914b57,0x58140803068081800807b57,0x58280803010e41800810b5a,0xb050100602088202a07911b57,0x140803010200207702b57,0x5828080301020022f80bb5a,0xb028101c03010202c0c91ab57,0x28102003010203e0c820b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg35Ok : Items (pg35.map expandKey) := certifiedKeys (by decide +kernel)
-def pg36 : List Nat := [0x5828081001808001280bb57,0xb0503806020a0201807913b57,0x2c080d010202a06709357]
+def pg36 : List Nat := [0xb0501006020405c2a0791a357,0x5828081001808001280bb57,0x50140803078081800807b57,0x5828080308820182f80bb5a,0xb0503806020a0201807913b57,0xa0200c1e020d0201801914b57,0xb0501020020a020180690cb57,0x582808110a020320c81bb57,0x5828080f01020780c81bb5a,0x582808020a0641800816b57,0x2c080d010202a06709357,0x58280803010f81800812b5a,0xb050101a020405c1806920357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg36Ok : Items (pg36.map expandKey) := certifiedKeys (by decide +kernel)
-def pg38 : List Nat := [0x5014080301020020780b357,0x58282003010200e06804b57,0x58281c09010201806804357,0x2c1c03010202a07707357,0x2810200301050100c811357]
+def pg37 : List Nat := [0x5828080301020184b80eb58,0x581006020d0202a0680f357,0xb05010060209820020690cb57,0x5828080f09850100c811357,0xb050101e09010202c0c918b57]
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 0 in
+lemma pg37Ok : Items (pg37.map expandKey) := certifiedKeys (by decide +kernel)
+def pg38 : List Nat := [0xb05010061109820180690cb57,0xb050101c020a0201806913b57,0x5014080301020020780b357,0x58280803010ec1800827b5a,0x58280803010580200810b57,0x58282003010200e06804b57,0x160a0200c1202040581815a24b57,0xb050100602118201820926b58,0x58281c09010201806804357,0x5828081a0a020180680f357,0x2c1c03010202a07707357,0x2810200301050100c811357,0x58280814040641812816b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg38Ok : Items (pg38.map expandKey) := certifiedKeys (by decide +kernel)
-def pg39 : List Nat := [0x28102003010201806804b57,0xb02038060d01044100c914357,0x58282003010202a0780b357,0xa020380602088201801911b57]
+def pg39 : List Nat := [0x5828082704808100c80e35a,0xb050100611098201815911b57,0x5814080e01808180080b357,0x28102003010201806804b57,0xb02038060d01044100c914357,0x58282003010202a0780b357,0x5814080314008100c80e35a,0x5814080301020183080a35a,0xa020380602088201801911b57,0x58280803088581800810b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg39Ok : Items (pg39.map expandKey) := certifiedKeys (by decide +kernel)
-def pg40 : List Nat := [0xa02040060f01020181290cb57,0x501006110a020180180a357]
+def pg40 : List Nat := [0x2810200301020181580b357,0xa02040060f01020181290cb57,0x501006110a020180180a357,0x5814080301020183d81535a,0xb02038060d010202e0c919b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg40Ok : Items (pg40.map expandKey) := certifiedKeys (by decide +kernel)
-def pg41 : List Nat := [0x2810200301020181280bb57,0x5828080f048081800804b57,0xb05010060901044180090cb57,0x58282003010601800812b57,0xb02038060d010201812913b57,0x5814080d010201806807b57]
+def pg41 : List Nat := [0x2810200301020181280bb57,0x5828080f048081800804b57,0xb05038060204058180791db57,0xa02810200301050100c914357,0xb05010060901044180090cb57,0x58282003010601800812b57,0x5828200309850100c811357,0x5828080314008180080435a,0xb02038060d010201812913b57,0x5814080d010201806807b57,0xb050400609010202c0c918b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg41Ok : Items (pg41.map expandKey) := certifiedKeys (by decide +kernel)
-def pg42 : List Nat := [0xb050101e02040641807918357,0x5014080f010201806807b57,0x58280803010600012819357,0x582820030104c180080bb57,0xb05010060901020021290cb57]
+def pg42 : List Nat := [0xb05010060d0105c300c919b57,0xb050101e02040641807918357,0x5014080f010201806807b57,0x160a02040060d010201812a21357,0x5828080301020182c80db58,0x58280803010600012819357,0x582820030104c180080bb57,0xb0501006090105c1800918357,0x5828060209820181d80bb5a,0xa0200c1e0204058180191eb57,0xb05010060901020021290cb57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg42Ok : Items (pg42.map expandKey) := certifiedKeys (by decide +kernel)
-def pg43 : List Nat := [0x58141c0301020180780b357,0x28100602040581801810b57,0xb05010060908820181290cb57,0xb05038060901020180190c357]
+def pg43 : List Nat := [0x5828080309898100c81135a,0xb050101c0301020001291db57,0x58141c0301020180780b357,0x28100602040581801810b57,0xb05010060908820181290cb57,0xb05038060901020180190c357,0x582808030d0200012823357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg43Ok : Items (pg43.map expandKey) := certifiedKeys (by decide +kernel)
-def pg44 : List Nat := [0xa0200c1202088202e0c918b57,0x582808030a0200012816b57,0x5828200309820181280bb57]
+def pg44 : List Nat := [0xa0200c1202088202e0c918b57,0x582808030a0200012816b57,0xb0281006020a0201815914b57,0x160a0200c1a02040581801a27357,0x5828200309820181280bb57,0x50100627010201801807b5a]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg44Ok : Items (pg44.map expandKey) := certifiedKeys (by decide +kernel)
-def pg45 : List Nat := [0x58282003048081800804b57,0x5828080f01050180080a357,0x58280803088200012810b57,0x58281e09010201807804b57,0xb0500c120208820180790cb57,0x58280602098200e0680db57]
+def pg45 : List Nat := [0x58282003048081800804b57,0x581006020d0202a0780eb57,0x5828060901020181d804b5a,0x5828080f01050180080a357,0x58280803088200012810b57,0x58281e09010201807804b57,0xb0500c120208820180790cb57,0x5828062801020180780435a,0x58280602098200e0680db57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg45Ok : Items (pg45.map expandKey) := certifiedKeys (by decide +kernel)
-def pg46 : List Nat := [0x5828080304808001280db57,0x5828080d010200e06804357,0x58280602098202a0780eb57]
+def pg46 : List Nat := [0x5828080304808001280db57,0x5828080d010200e06804357,0xb050100602040582a0691e357,0x581408030108c100c81135a,0x160a028100609010202c0ca23b57,0xb050400602040641807918357,0x5814060209820300c81fb57,0xb0500c12020405c1807918357,0x58280602098202a0780eb57,0xb050100602040642a07913357,0xa02810060204058180191cb57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg46Ok : Items (pg46.map expandKey) := certifiedKeys (by decide +kernel)
-def pg47 : List Nat := [0x5828080f0a020181280a357,0xb05010120208820180690cb57,0x2c140401808001b703b5a]
+def pg47 : List Nat := [0x582808030107c0012823357,0x5828080f0a020181280a357,0xb05010120208820180690cb57,0xb0501408030104c1800911b57,0x58100627010201837826358,0x2c140401808001b703b5a]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg47Ok : Items (pg47.map expandKey) := certifiedKeys (by decide +kernel)
-def pg48 : List Nat := [0x582808020a060320c817b57,0xb05010060d088202c0c91b357,0x140803078081800702357,0x58280602098601800819357]
+def pg48 : List Nat := [0x582808020a060320c817b57,0x58101c0313808100c80e35a,0x160a020380602040581801a24357,0xb02810060204058180691eb57,0xb05010060d088202c0c91b357,0xb0501012020405c1806918357,0x140803078081800702357,0x58280602098601800819357,0x5828080d01020182080435a]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg48Ok : Items (pg48.map expandKey) := certifiedKeys (by decide +kernel)
-def pg49 : List Nat := [0x5010060f010200207804b57,0x58280609010202a07804357,0x5040060f0104c100c811357,0xb050101a09010202c0c91c357,0x14080f04808100c701b57,0x14200301020300c709b57]
+def pg49 : List Nat := [0xb050101c020a020320c91c357,0x582808030f0081800804b5a,0x5010060f010200207804b57,0x58280609010202a07804357,0x5040060f0104c100c811357,0xb050101a09010202c0c91c357,0x5810061a09820181580eb57,0xb050140803098201812911b57,0x14080f04808100c701b57,0x14200301020300c709b57,0xb0501006020a0202a07913b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg49Ok : Items (pg49.map expandKey) := certifiedKeys (by decide +kernel)
-def pg50 : List Nat := [0x1420030104c100c705b57,0x2810200301020320c816357,0x58280613040601812819357,0xa04018080200600357,0xa0200c1a02088201801914b57]
+def pg50 : List Nat := [0x1420030104c100c705b57,0x2810200301020320c816357,0x58280613040601812819357,0xa04018080200600357,0xa0200c04110405c181591cb57,0xa0200c1a02088201801914b57,0xa0204006020d0201801911b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg50Ok : Items (pg50.map expandKey) := certifiedKeys (by decide +kernel)
-def pg51 : List Nat := [0x58282009010201806804b57,0x58280809010202a06804357,0x58280803068080200807b57,0x5814080d04808100c80e357]
+def pg51 : List Nat := [0x58282009010201806804b57,0x58280809010202a06804357,0xa0204006020a020180190cb57,0xb050101c030105c320c919b57,0xb05010060d01020020790c357,0xb05040060d0104c100c914357,0x5828080309820181b80bb5a,0x58280803068080200807b57,0xb0281006020a020180790cb57,0xb050100613040641812917357,0x5814080d04808100c80e357,0xb050100602040600206918357,0xb050140602098201807911b57,0x5828080301098180080a35a,0xa02040060f01068100c914357,0x160a028100602040581806a27357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg51Ok : Items (pg51.map expandKey) := certifiedKeys (by decide +kernel)
-def pg52 : List Nat := [0x5014080f04808100c80e357]
+def pg52 : List Nat := [0xb050101c03088202c0c91ab57,0x5014080f04808100c80e357,0x582808030105c0012810b57,0x5014200301020300c820b57,0x5810060d010201837807b5a,0xb050380609010201800913357,0x5828080301020183a80a35a,0x58280803010201833810b58,0x2810200301068100c812357,0x581006020d07c1800823357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg52Ok : Items (pg52.map expandKey) := certifiedKeys (by decide +kernel)
-def pg53 : List Nat := [0x14200304808100c701b57,0x501420030104c100c812357,0x280a04018080200705357,0x14080f01050100c706357,0x5828080d048081800804357,0xb050100602040580e06917357]
+def pg53 : List Nat := [0xb02040060d01020181590c357,0xb0500c0413040641807917357,0x14200304808100c701b57,0x501420030104c100c812357,0x5828080301020183280d358,0x280a04018080200705357,0x14080f01050100c706357,0x5828080d048081800804357,0xb050101c0307808180090c357,0xb050100602040580e06917357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg53Ok : Items (pg53.map expandKey) := certifiedKeys (by decide +kernel)
-def pg54 : List Nat := [0x14080f010201806702357]
+def pg54 : List Nat := [0x14080f010201806702357,0xb05010060d01020001291e357,0xa02040060f01020181590c357,0xb050101a0204058180691e357,0xb05040060204058180791d357,0x5810061a0407c1812823357,0xb050100602040582a0791db57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg54Ok : Items (pg54.map expandKey) := certifiedKeys (by decide +kernel)
-def pg55 : List Nat := [0x58140803010200e06804b57,0x5828080e01808020080b357,0x50102003010200206804b57]
+def pg55 : List Nat := [0x58140803010200e06804b57,0x582820030d04c100c812357,0x5828081e010201806804b5a,0xb05010060d0105c2c0c91b357,0x5828080e01808020080b357,0x50102003010200206804b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg55Ok : Items (pg55.map expandKey) := certifiedKeys (by decide +kernel)
-def pg56 : List Nat := [0x58140803010202a0780b357,0x5014080f01050100c815b57,0x2810060d010201801807b57,0x5014200304808100c80e357]
+def pg56 : List Nat := [0x58140803010202a0780b357,0x5014080f01050100c815b57,0x2810060d010201801807b57,0x160a0200c1202040581801a21b57,0x5828080308820183080a35a,0x58101c0301020183780b35a,0x5014200304808100c80e357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg56Ok : Items (pg56.map expandKey) := certifiedKeys (by decide +kernel)
-def pg57 : List Nat := [0x2c0a04018080012703b57,0xa0200c04110405c180791d357,0x5828080d010200206807b57,0xb020380602088201815911b57,0x5828080f01064180080fb57,0x1408030f008100c701b5a,0x5010200301020021280bb57,0x58281a09010201807804357]
+def pg57 : List Nat := [0x2c0a04018080012703b57,0xa0200c04110405c180791d357,0x5828080d010200206807b57,0xb020380602088201815911b57,0x5828080f01064180080fb57,0x1408030f008100c701b5a,0x5010200301020021280bb57,0x5828080213020180680a35a,0x58140803010201820804b5a,0x58281a09010201807804357,0xb05038060f01020180790c357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg57Ok : Items (pg57.map expandKey) := certifiedKeys (by decide +kernel)
-def pg58 : List Nat := [0x58140803010601800812b57,0x5814080309850100c811357]
+def pg58 : List Nat := [0x58140803010601800812b57,0x5814080309850100c811357,0x582820030107c300c820b57,0xb028100609010202c0c918b57,0xb02038060d010202c0c91c357,0xb050101c0f01050100c914357,0xb05010060f0104c180090cb57,0x582808030a020181b80a35a,0xb0203806020405c181591a357,0xb0501006020d0200206914b57,0x5828080f0d050100c815b57,0x28102003010202c0c81fb57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg58Ok : Items (pg58.map expandKey) := certifiedKeys (by decide +kernel)
-def pg59 : List Nat := [0xb050101c030105c2c0c91ab57,0x58281c0301020020780b357,0x581408030104c180080bb57]
+def pg59 : List Nat := [0xb050101c030105c2c0c91ab57,0xb028101c0301020180091a357,0x58281c0301020020780b357,0xb0501006020b8601806918357,0x581408030104c180080bb57,0xb0200c1a02040601815913357,0xb050101c0f01020180690c357,0x160a020380602088201806a21357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg59Ok : Items (pg59.map expandKey) := certifiedKeys (by decide +kernel)
-def pg60 : List Nat := [0x58101c03010202a06804357,0x58280a0401808001280d357,0x50100611040581801810b57,0x28101c0301020180180b357]
+def pg60 : List Nat := [0x58101c03010202a06804357,0xb0501006020b860181591a357,0x160a0203806020405c1806a22b57,0x501408030f008100c80e35a,0xb050100609010581800917357,0x58280a0401808001280d357,0x50100611040581801810b57,0xb05010060f09820181290cb57,0xb0200c1a02098201815913b57,0x28101c0301020180180b357]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg60Ok : Items (pg60.map expandKey) := certifiedKeys (by decide +kernel)
-def pg61 : List Nat := [0x28101c0307808100c80e357,0x5814080309820181280bb57,0xa028102003010202c0c91ab57]
+def pg61 : List Nat := [0x5828080323020181280eb5a,0xb050101e09010201800918357,0x5828480304808100c80e35a,0x5014080301020181c807b5a,0x28101c0307808100c80e357,0x5814080309820181280bb57,0x5828080301020183f807b5a,0xa028102003010202c0c91ab57,0x5828061a09820300c822357,0xb0501006110a0201815914b57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg61Ok : Items (pg61.map expandKey) := certifiedKeys (by decide +kernel)
-def pg62 : List Nat := [0x50101e09010201801804b57,0x582806130a020300c817b57,0xa0200c120208820180190cb57,0x50400602040601801812b57,0x140810018081800702b57,0x14080301020181d702b5a,0x58140803048081800804b57,0x58101c03068081800804357]
+def pg62 : List Nat := [0x50101e09010201801804b57,0x582806130a020300c817b57,0xa0200c120208820180190cb57,0x50400602040601801812b57,0x58280803010640012816b57,0x140810018081800702b57,0x14080301020181d702b5a,0x58100627010201815807b5a,0x58140803048081800804b57,0x58101c03068081800804357,0xb0500c1e0209820180790cb57]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg62Ok : Items (pg62.map expandKey) := certifiedKeys (by decide +kernel)
-def pg63 : List Nat := [0x5040060209820180180bb57,0x5040060f01020300c816357,0x5814060209820180780bb57]
+def pg63 : List Nat := [0x5828061109820300c81fb57,0x5040060209820180180bb57,0x5040060f01020300c816357,0xa020400602040641801918357,0x5828080301020700680435a,0x5814060209820180780bb57,0xb028100602040641807918357,0x582808030888c100c81135a,0x581408030107c1800815357,0x582808030108c180080db5a]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg63Ok : Items (pg63.map expandKey) := certifiedKeys (by decide +kernel)
-def pages : List (List Key) := [(pg0.map expandKey),(pg1.map expandKey),(pg2.map expandKey),[],(pg4.map expandKey),(pg5.map expandKey),(pg6.map expandKey),(pg7.map expandKey),(pg8.map expandKey),(pg9.map expandKey),(pg10.map expandKey),(pg11.map expandKey),(pg12.map expandKey),(pg13.map expandKey),(pg14.map expandKey),(pg15.map expandKey),(pg16.map expandKey),(pg17.map expandKey),(pg18.map expandKey),(pg19.map expandKey),(pg20.map expandKey),[],(pg22.map expandKey),(pg23.map expandKey),(pg24.map expandKey),(pg25.map expandKey),(pg26.map expandKey),(pg27.map expandKey),(pg28.map expandKey),(pg29.map expandKey),(pg30.map expandKey),(pg31.map expandKey),(pg32.map expandKey),(pg33.map expandKey),(pg34.map expandKey),(pg35.map expandKey),(pg36.map expandKey),[],(pg38.map expandKey),(pg39.map expandKey),(pg40.map expandKey),(pg41.map expandKey),(pg42.map expandKey),(pg43.map expandKey),(pg44.map expandKey),(pg45.map expandKey),(pg46.map expandKey),(pg47.map expandKey),(pg48.map expandKey),(pg49.map expandKey),(pg50.map expandKey),(pg51.map expandKey),(pg52.map expandKey),(pg53.map expandKey),(pg54.map expandKey),(pg55.map expandKey),(pg56.map expandKey),(pg57.map expandKey),(pg58.map expandKey),(pg59.map expandKey),(pg60.map expandKey),(pg61.map expandKey),(pg62.map expandKey),(pg63.map expandKey)]
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-lemma pagesOk : Pages pages := pageCons pg0Ok (pageCons pg1Ok (pageCons pg2Ok (pageCons emptyItems (pageCons pg4Ok (pageCons pg5Ok (pageCons pg6Ok (pageCons pg7Ok (pageCons pg8Ok (pageCons pg9Ok (pageCons pg10Ok (pageCons pg11Ok (pageCons pg12Ok (pageCons pg13Ok (pageCons pg14Ok (pageCons pg15Ok (pageCons pg16Ok (pageCons pg17Ok (pageCons pg18Ok (pageCons pg19Ok (pageCons pg20Ok (pageCons emptyItems (pageCons pg22Ok (pageCons pg23Ok (pageCons pg24Ok (pageCons pg25Ok (pageCons pg26Ok (pageCons pg27Ok (pageCons pg28Ok (pageCons pg29Ok (pageCons pg30Ok (pageCons pg31Ok (pageCons pg32Ok (pageCons pg33Ok (pageCons pg34Ok (pageCons pg35Ok (pageCons pg36Ok (pageCons emptyItems (pageCons pg38Ok (pageCons pg39Ok (pageCons pg40Ok (pageCons pg41Ok (pageCons pg42Ok (pageCons pg43Ok (pageCons pg44Ok (pageCons pg45Ok (pageCons pg46Ok (pageCons pg47Ok (pageCons pg48Ok (pageCons pg49Ok (pageCons pg50Ok (pageCons pg51Ok (pageCons pg52Ok (pageCons pg53Ok (pageCons pg54Ok (pageCons pg55Ok (pageCons pg56Ok (pageCons pg57Ok (pageCons pg58Ok (pageCons pg59Ok (pageCons pg60Ok (pageCons pg61Ok (pageCons pg62Ok (pageCons pg63Ok (emptyPages))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-def cachedHit : Oracle := fun l m g K key => l == rl && m == rm0 && g == rg && K == 13 && (pages.getD (memoIndex key) []).contains key
+def pageTree : IndexTree (List Key) := (.node (.node (.node (.node (.node (.node (.leaf (pg0.map expandKey)) (.leaf (pg32.map expandKey))) (.node (.leaf (pg16.map expandKey)) (.leaf (pg48.map expandKey)))) (.node (.node (.leaf (pg8.map expandKey)) (.leaf (pg40.map expandKey))) (.node (.leaf (pg24.map expandKey)) (.leaf (pg56.map expandKey))))) (.node (.node (.node (.leaf (pg4.map expandKey)) (.leaf (pg36.map expandKey))) (.node (.leaf (pg20.map expandKey)) (.leaf (pg52.map expandKey)))) (.node (.node (.leaf (pg12.map expandKey)) (.leaf (pg44.map expandKey))) (.node (.leaf (pg28.map expandKey)) (.leaf (pg60.map expandKey)))))) (.node (.node (.node (.node (.leaf (pg2.map expandKey)) (.leaf (pg34.map expandKey))) (.node (.leaf (pg18.map expandKey)) (.leaf (pg50.map expandKey)))) (.node (.node (.leaf (pg10.map expandKey)) (.leaf (pg42.map expandKey))) (.node (.leaf (pg26.map expandKey)) (.leaf (pg58.map expandKey))))) (.node (.node (.node (.leaf (pg6.map expandKey)) (.leaf (pg38.map expandKey))) (.node (.leaf (pg22.map expandKey)) (.leaf (pg54.map expandKey)))) (.node (.node (.leaf (pg14.map expandKey)) (.leaf (pg46.map expandKey))) (.node (.leaf (pg30.map expandKey)) (.leaf (pg62.map expandKey))))))) (.node (.node (.node (.node (.node (.leaf (pg1.map expandKey)) (.leaf (pg33.map expandKey))) (.node (.leaf (pg17.map expandKey)) (.leaf (pg49.map expandKey)))) (.node (.node (.leaf (pg9.map expandKey)) (.leaf (pg41.map expandKey))) (.node (.leaf (pg25.map expandKey)) (.leaf (pg57.map expandKey))))) (.node (.node (.node (.leaf (pg5.map expandKey)) (.leaf (pg37.map expandKey))) (.node (.leaf (pg21.map expandKey)) (.leaf (pg53.map expandKey)))) (.node (.node (.leaf (pg13.map expandKey)) (.leaf (pg45.map expandKey))) (.node (.leaf (pg29.map expandKey)) (.leaf (pg61.map expandKey)))))) (.node (.node (.node (.node (.leaf (pg3.map expandKey)) (.leaf (pg35.map expandKey))) (.node (.leaf (pg19.map expandKey)) (.leaf (pg51.map expandKey)))) (.node (.node (.leaf (pg11.map expandKey)) (.leaf (pg43.map expandKey))) (.node (.leaf (pg27.map expandKey)) (.leaf (pg59.map expandKey))))) (.node (.node (.node (.leaf (pg7.map expandKey)) (.leaf (pg39.map expandKey))) (.node (.leaf (pg23.map expandKey)) (.leaf (pg55.map expandKey)))) (.node (.node (.leaf (pg15.map expandKey)) (.leaf (pg47.map expandKey))) (.node (.leaf (pg31.map expandKey)) (.leaf (pg63.map expandKey))))))))
+def TreeValid : IndexTree (List Key) → Prop
+  | .leaf a => Items a
+  | .node l r => TreeValid l ∧ TreeValid r
+lemma treeIndex {b : IndexTree (List Key)} (h : TreeValid b) (i : Nat) : Items (indexTree b i) := by
+  induction b generalizing i with
+  | leaf xs => exact h
+  | node l r hl hr =>
+    change TreeValid l ∧ TreeValid r at h
+    simp only [indexTree]
+    split
+    · exact hl h.1 _
+    · exact hr h.2 _
+lemma pageTreeOk : TreeValid pageTree := ⟨⟨⟨⟨⟨⟨pg0Ok,pg32Ok⟩,⟨pg16Ok,pg48Ok⟩⟩,⟨⟨pg8Ok,pg40Ok⟩,⟨pg24Ok,pg56Ok⟩⟩⟩,⟨⟨⟨pg4Ok,pg36Ok⟩,⟨pg20Ok,pg52Ok⟩⟩,⟨⟨pg12Ok,pg44Ok⟩,⟨pg28Ok,pg60Ok⟩⟩⟩⟩,⟨⟨⟨⟨pg2Ok,pg34Ok⟩,⟨pg18Ok,pg50Ok⟩⟩,⟨⟨pg10Ok,pg42Ok⟩,⟨pg26Ok,pg58Ok⟩⟩⟩,⟨⟨⟨pg6Ok,pg38Ok⟩,⟨pg22Ok,pg54Ok⟩⟩,⟨⟨pg14Ok,pg46Ok⟩,⟨pg30Ok,pg62Ok⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨pg1Ok,pg33Ok⟩,⟨pg17Ok,pg49Ok⟩⟩,⟨⟨pg9Ok,pg41Ok⟩,⟨pg25Ok,pg57Ok⟩⟩⟩,⟨⟨⟨pg5Ok,pg37Ok⟩,⟨pg21Ok,pg53Ok⟩⟩,⟨⟨pg13Ok,pg45Ok⟩,⟨pg29Ok,pg61Ok⟩⟩⟩⟩,⟨⟨⟨⟨pg3Ok,pg35Ok⟩,⟨pg19Ok,pg51Ok⟩⟩,⟨⟨pg11Ok,pg43Ok⟩,⟨pg27Ok,pg59Ok⟩⟩⟩,⟨⟨⟨pg7Ok,pg39Ok⟩,⟨pg23Ok,pg55Ok⟩⟩,⟨⟨pg15Ok,pg47Ok⟩,⟨pg31Ok,pg63Ok⟩⟩⟩⟩⟩⟩
+def cachedHit : Oracle := fun l m g K key => l == rl && m == rm0 && g == rg && K == 13 && (indexTree pageTree (memoIndex key)).contains key
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma cachedHit_good : Good cachedHit := by
@@ -6224,7 +6339,7 @@ lemma cachedHit_good : Good cachedHit := by
   simp only [cachedHit,Bool.and_eq_true,beq_iff_eq,List.contains_iff_mem] at hh
   obtain ⟨⟨⟨⟨hl,hm⟩,hg⟩,hk⟩,mem⟩ := hh
   rw [hl,hm,hg,hk]
-  exact pickPage pagesOk (memoIndex key) key mem
+  exact treeIndex pageTreeOk (memoIndex key) key mem
 end PEqualNP.Outside.L_meta_33286.Grade.BinarySearch.Memo.Deep
 namespace PEqualNP.Outside.L_meta_33286.Grade.BinarySearch.Memo
 def rl := lz 4
@@ -6637,11 +6752,21 @@ def pg63 : List Nat := [0x90401408030a008021590eb79,0x904014080e01808022092c37a,
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma pg63Ok : Items (pg63.map expandKey) := certifiedKeys (by decide +kernel)
-def pages : List (List Key) := [(pg0.map expandKey),(pg1.map expandKey),(pg2.map expandKey),(pg3.map expandKey),(pg4.map expandKey),(pg5.map expandKey),(pg6.map expandKey),(pg7.map expandKey),(pg8.map expandKey),(pg9.map expandKey),(pg10.map expandKey),(pg11.map expandKey),(pg12.map expandKey),(pg13.map expandKey),(pg14.map expandKey),(pg15.map expandKey),(pg16.map expandKey),(pg17.map expandKey),(pg18.map expandKey),(pg19.map expandKey),(pg20.map expandKey),(pg21.map expandKey),(pg22.map expandKey),(pg23.map expandKey),(pg24.map expandKey),(pg25.map expandKey),(pg26.map expandKey),(pg27.map expandKey),(pg28.map expandKey),(pg29.map expandKey),(pg30.map expandKey),(pg31.map expandKey),(pg32.map expandKey),(pg33.map expandKey),(pg34.map expandKey),(pg35.map expandKey),(pg36.map expandKey),(pg37.map expandKey),(pg38.map expandKey),(pg39.map expandKey),(pg40.map expandKey),(pg41.map expandKey),(pg42.map expandKey),(pg43.map expandKey),(pg44.map expandKey),(pg45.map expandKey),(pg46.map expandKey),(pg47.map expandKey),(pg48.map expandKey),(pg49.map expandKey),(pg50.map expandKey),(pg51.map expandKey),(pg52.map expandKey),(pg53.map expandKey),(pg54.map expandKey),(pg55.map expandKey),(pg56.map expandKey),(pg57.map expandKey),(pg58.map expandKey),(pg59.map expandKey),(pg60.map expandKey),(pg61.map expandKey),(pg62.map expandKey),(pg63.map expandKey)]
-set_option maxRecDepth 200000 in
-set_option maxHeartbeats 0 in
-lemma pagesOk : Pages pages := pageCons pg0Ok (pageCons pg1Ok (pageCons pg2Ok (pageCons pg3Ok (pageCons pg4Ok (pageCons pg5Ok (pageCons pg6Ok (pageCons pg7Ok (pageCons pg8Ok (pageCons pg9Ok (pageCons pg10Ok (pageCons pg11Ok (pageCons pg12Ok (pageCons pg13Ok (pageCons pg14Ok (pageCons pg15Ok (pageCons pg16Ok (pageCons pg17Ok (pageCons pg18Ok (pageCons pg19Ok (pageCons pg20Ok (pageCons pg21Ok (pageCons pg22Ok (pageCons pg23Ok (pageCons pg24Ok (pageCons pg25Ok (pageCons pg26Ok (pageCons pg27Ok (pageCons pg28Ok (pageCons pg29Ok (pageCons pg30Ok (pageCons pg31Ok (pageCons pg32Ok (pageCons pg33Ok (pageCons pg34Ok (pageCons pg35Ok (pageCons pg36Ok (pageCons pg37Ok (pageCons pg38Ok (pageCons pg39Ok (pageCons pg40Ok (pageCons pg41Ok (pageCons pg42Ok (pageCons pg43Ok (pageCons pg44Ok (pageCons pg45Ok (pageCons pg46Ok (pageCons pg47Ok (pageCons pg48Ok (pageCons pg49Ok (pageCons pg50Ok (pageCons pg51Ok (pageCons pg52Ok (pageCons pg53Ok (pageCons pg54Ok (pageCons pg55Ok (pageCons pg56Ok (pageCons pg57Ok (pageCons pg58Ok (pageCons pg59Ok (pageCons pg60Ok (pageCons pg61Ok (pageCons pg62Ok (pageCons pg63Ok (emptyPages))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
-def cachedHit : Oracle := fun l m g K key => l == rl && m == rm0 && g == rg && K == 13 && (pages.getD (memoIndex key) []).contains key
+def pageTree : IndexTree (List Key) := (.node (.node (.node (.node (.node (.node (.leaf (pg0.map expandKey)) (.leaf (pg32.map expandKey))) (.node (.leaf (pg16.map expandKey)) (.leaf (pg48.map expandKey)))) (.node (.node (.leaf (pg8.map expandKey)) (.leaf (pg40.map expandKey))) (.node (.leaf (pg24.map expandKey)) (.leaf (pg56.map expandKey))))) (.node (.node (.node (.leaf (pg4.map expandKey)) (.leaf (pg36.map expandKey))) (.node (.leaf (pg20.map expandKey)) (.leaf (pg52.map expandKey)))) (.node (.node (.leaf (pg12.map expandKey)) (.leaf (pg44.map expandKey))) (.node (.leaf (pg28.map expandKey)) (.leaf (pg60.map expandKey)))))) (.node (.node (.node (.node (.leaf (pg2.map expandKey)) (.leaf (pg34.map expandKey))) (.node (.leaf (pg18.map expandKey)) (.leaf (pg50.map expandKey)))) (.node (.node (.leaf (pg10.map expandKey)) (.leaf (pg42.map expandKey))) (.node (.leaf (pg26.map expandKey)) (.leaf (pg58.map expandKey))))) (.node (.node (.node (.leaf (pg6.map expandKey)) (.leaf (pg38.map expandKey))) (.node (.leaf (pg22.map expandKey)) (.leaf (pg54.map expandKey)))) (.node (.node (.leaf (pg14.map expandKey)) (.leaf (pg46.map expandKey))) (.node (.leaf (pg30.map expandKey)) (.leaf (pg62.map expandKey))))))) (.node (.node (.node (.node (.node (.leaf (pg1.map expandKey)) (.leaf (pg33.map expandKey))) (.node (.leaf (pg17.map expandKey)) (.leaf (pg49.map expandKey)))) (.node (.node (.leaf (pg9.map expandKey)) (.leaf (pg41.map expandKey))) (.node (.leaf (pg25.map expandKey)) (.leaf (pg57.map expandKey))))) (.node (.node (.node (.leaf (pg5.map expandKey)) (.leaf (pg37.map expandKey))) (.node (.leaf (pg21.map expandKey)) (.leaf (pg53.map expandKey)))) (.node (.node (.leaf (pg13.map expandKey)) (.leaf (pg45.map expandKey))) (.node (.leaf (pg29.map expandKey)) (.leaf (pg61.map expandKey)))))) (.node (.node (.node (.node (.leaf (pg3.map expandKey)) (.leaf (pg35.map expandKey))) (.node (.leaf (pg19.map expandKey)) (.leaf (pg51.map expandKey)))) (.node (.node (.leaf (pg11.map expandKey)) (.leaf (pg43.map expandKey))) (.node (.leaf (pg27.map expandKey)) (.leaf (pg59.map expandKey))))) (.node (.node (.node (.leaf (pg7.map expandKey)) (.leaf (pg39.map expandKey))) (.node (.leaf (pg23.map expandKey)) (.leaf (pg55.map expandKey)))) (.node (.node (.leaf (pg15.map expandKey)) (.leaf (pg47.map expandKey))) (.node (.leaf (pg31.map expandKey)) (.leaf (pg63.map expandKey))))))))
+def TreeValid : IndexTree (List Key) → Prop
+  | .leaf a => Items a
+  | .node l r => TreeValid l ∧ TreeValid r
+lemma treeIndex {b : IndexTree (List Key)} (h : TreeValid b) (i : Nat) : Items (indexTree b i) := by
+  induction b generalizing i with
+  | leaf xs => exact h
+  | node l r hl hr =>
+    change TreeValid l ∧ TreeValid r at h
+    simp only [indexTree]
+    split
+    · exact hl h.1 _
+    · exact hr h.2 _
+lemma pageTreeOk : TreeValid pageTree := ⟨⟨⟨⟨⟨⟨pg0Ok,pg32Ok⟩,⟨pg16Ok,pg48Ok⟩⟩,⟨⟨pg8Ok,pg40Ok⟩,⟨pg24Ok,pg56Ok⟩⟩⟩,⟨⟨⟨pg4Ok,pg36Ok⟩,⟨pg20Ok,pg52Ok⟩⟩,⟨⟨pg12Ok,pg44Ok⟩,⟨pg28Ok,pg60Ok⟩⟩⟩⟩,⟨⟨⟨⟨pg2Ok,pg34Ok⟩,⟨pg18Ok,pg50Ok⟩⟩,⟨⟨pg10Ok,pg42Ok⟩,⟨pg26Ok,pg58Ok⟩⟩⟩,⟨⟨⟨pg6Ok,pg38Ok⟩,⟨pg22Ok,pg54Ok⟩⟩,⟨⟨pg14Ok,pg46Ok⟩,⟨pg30Ok,pg62Ok⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨pg1Ok,pg33Ok⟩,⟨pg17Ok,pg49Ok⟩⟩,⟨⟨pg9Ok,pg41Ok⟩,⟨pg25Ok,pg57Ok⟩⟩⟩,⟨⟨⟨pg5Ok,pg37Ok⟩,⟨pg21Ok,pg53Ok⟩⟩,⟨⟨pg13Ok,pg45Ok⟩,⟨pg29Ok,pg61Ok⟩⟩⟩⟩,⟨⟨⟨⟨pg3Ok,pg35Ok⟩,⟨pg19Ok,pg51Ok⟩⟩,⟨⟨pg11Ok,pg43Ok⟩,⟨pg27Ok,pg59Ok⟩⟩⟩,⟨⟨⟨pg7Ok,pg39Ok⟩,⟨pg23Ok,pg55Ok⟩⟩,⟨⟨pg15Ok,pg47Ok⟩,⟨pg31Ok,pg63Ok⟩⟩⟩⟩⟩⟩
+def cachedHit : Oracle := fun l m g K key => l == rl && m == rm0 && g == rg && K == 13 && (indexTree pageTree (memoIndex key)).contains key
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 lemma cachedHit_good : Good cachedHit := by
@@ -6649,251 +6774,251 @@ lemma cachedHit_good : Good cachedHit := by
   simp only [cachedHit,Bool.and_eq_true,beq_iff_eq,List.contains_iff_mem] at hh
   obtain ⟨⟨⟨⟨hl,hm⟩,hg⟩,hk⟩,mem⟩ := hh
   rw [hl,hm,hg,hk]
-  exact pickPage pagesOk (memoIndex key) key mem
+  exact treeIndex pageTreeOk (memoIndex key) key mem
 end PEqualNP.Outside.L_meta_33286.Grade.BinarySearch.Memo
 namespace PEqualNP.Outside.L_meta_33286.Grade
 lemma passCons {α : Type} {x : α} {xs : List α} {p : α → Bool} (h : p x = true) (t : xs.all p = true) : (x :: xs).all p = true := by
   simp only [List.all_cons,Bool.and_eq_true]
   exact ⟨h,t⟩
-def floorRowRows : List (Nat × Nat × Nat) := [(0,1,0), (0,4,0), (0,0x200,0), (0,0x800,0), (0,0x20000,0), (0,0x80000,0), (0,0x20000000,0), (0,0x100000000,0), (0,0x10000000000,0), (0,0x20000000000,0), (0,0x80000000000,0), (0,0x800000000000,0), (0,0x2000000000000,0), (0,0x10000000000000,0), (0,0x20000000000000,0), (0,0x400000000000000,0), (0,0x1000000000000000,0), (0,0x4000000000000000,0), (0,0x20000000000000000,0), (0,0x100000000000000000,0), (0,0x400000000000000000,0), (0,0x2dabcd74fedff5f5fa,1), (1,1,0), (1,4,0), (1,0x200,0), (1,0x800,0), (1,0x20000,0), (1,0x80000,0), (1,0x20000000,0), (1,0x100000000,0), (1,0x10000000000,0), (1,0x20000000000,0), (1,0x80000000000,0), (1,0x800000000000,0), (1,0x2000000000000,0), (1,0x10000000000000,0), (1,0x20000000000000,0), (1,0x400000000000000,0), (1,0x1000000000000000,0), (1,0x4000000000000000,0), (1,0x20000000000000000,0), (1,0x100000000000000000,0), (1,0x400000000000000000,0), (1,0x2dabcd74fedff5f5fa,1), (2,0x7fffffffffffffffff,1), (3,0x7fffffffffffffffff,1), (4,0x7fffffffffffffffff,1), (5,0x7fffffffffffffffff,1), (6,0x7fffffffffffffffff,1), (7,0x7fffffffffffffffff,1), (8,0x7fffffffffffffffff,1), (9,0x7fffffffffffffffff,1), (10,0x7fffffffffffffffff,1), (11,0x7fffffffffffffffff,1), (12,0x7fffffffffffffffff,1)]
+def floorRowRows : List (Nat × Nat × Nat) := [(0,0x8,0),(0,0x100,0),(0,0x40000,0),(0,0x100000,0),(0,0x400000,0),(0,0x4000000,0),(0,0x10000000,0),(0,0x40000000,0),(0,0x100000000,0),(0,0x400000000,0),(0,0x1000000000,0),(0,0x2000000000,0),(0,0x8000000000,0),(0,0x20000000000,0),(0,0x40000000000,0),(0,0x100000000000,0),(0,0x400000000000,0),(0,0x800000000000,0),(0,0x1000000000000,0),(0,0x20000000000000,0),(0,0x40000000000000,0),(0,0x19e294aababfef7,1),(1,0x8,0),(1,0x100,0),(1,0x40000,0),(1,0x100000,0),(1,0x400000,0),(1,0x4000000,0),(1,0x10000000,0),(1,0x40000000,0),(1,0x100000000,0),(1,0x400000000,0),(1,0x1000000000,0),(1,0x2000000000,0),(1,0x8000000000,0),(1,0x20000000000,0),(1,0x40000000000,0),(1,0x100000000000,0),(1,0x400000000000,0),(1,0x800000000000,0),(1,0x1000000000000,0),(1,0x20000000000000,0),(1,0x40000000000000,0),(1,0x19e294aababfef7,1),(2,0x1ffffffffffffff,1),(3,0x1ffffffffffffff,1),(4,0x1ffffffffffffff,1),(5,0x1ffffffffffffff,1),(6,0x1ffffffffffffff,1),(7,0x1ffffffffffffff,1),(8,0x1ffffffffffffff,1),(9,0x1ffffffffffffff,1),(10,0x1ffffffffffffff,1),(11,0x1ffffffffffffff,1),(12,0x1ffffffffffffff,1)]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow0 : okS PP 4 12 (0,1,0) = true := by decide +kernel
+theorem floorRow0 : okS PP 4 12 (0,0x8,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow1 : okS PP 4 12 (0,4,0) = true := by decide +kernel
+theorem floorRow1 : okS PP 4 12 (0,0x100,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow2 : okS PP 4 12 (0,0x200,0) = true := by decide +kernel
+theorem floorRow2 : okS PP 4 12 (0,0x40000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow3 : okS PP 4 12 (0,0x800,0) = true := by decide +kernel
+theorem floorRow3 : okS PP 4 12 (0,0x100000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow4 : okS PP 4 12 (0,0x20000,0) = true := by decide +kernel
+theorem floorRow4 : okS PP 4 12 (0,0x400000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow5 : okS PP 4 12 (0,0x80000,0) = true := by decide +kernel
+theorem floorRow5 : okS PP 4 12 (0,0x4000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow6 : okS PP 4 12 (0,0x20000000,0) = true := by decide +kernel
+theorem floorRow6 : okS PP 4 12 (0,0x10000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow7 : okS PP 4 12 (0,0x100000000,0) = true := by decide +kernel
+theorem floorRow7 : okS PP 4 12 (0,0x40000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow8 : okS PP 4 12 (0,0x10000000000,0) = true := by decide +kernel
+theorem floorRow8 : okS PP 4 12 (0,0x100000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow9 : okS PP 4 12 (0,0x20000000000,0) = true := by decide +kernel
+theorem floorRow9 : okS PP 4 12 (0,0x400000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow10 : okS PP 4 12 (0,0x80000000000,0) = true := by decide +kernel
+theorem floorRow10 : okS PP 4 12 (0,0x1000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow11 : okS PP 4 12 (0,0x800000000000,0) = true := by decide +kernel
+theorem floorRow11 : okS PP 4 12 (0,0x2000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow12 : okS PP 4 12 (0,0x2000000000000,0) = true := by decide +kernel
+theorem floorRow12 : okS PP 4 12 (0,0x8000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow13 : okS PP 4 12 (0,0x10000000000000,0) = true := by decide +kernel
+theorem floorRow13 : okS PP 4 12 (0,0x20000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow14 : okS PP 4 12 (0,0x20000000000000,0) = true := by decide +kernel
+theorem floorRow14 : okS PP 4 12 (0,0x40000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow15 : okS PP 4 12 (0,0x400000000000000,0) = true := by decide +kernel
+theorem floorRow15 : okS PP 4 12 (0,0x100000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow16 : okS PP 4 12 (0,0x1000000000000000,0) = true := by decide +kernel
+theorem floorRow16 : okS PP 4 12 (0,0x400000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow17 : okS PP 4 12 (0,0x4000000000000000,0) = true := by decide +kernel
+theorem floorRow17 : okS PP 4 12 (0,0x800000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow18 : okS PP 4 12 (0,0x20000000000000000,0) = true := by decide +kernel
+theorem floorRow18 : okS PP 4 12 (0,0x1000000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow19 : okS PP 4 12 (0,0x100000000000000000,0) = true := by decide +kernel
+theorem floorRow19 : okS PP 4 12 (0,0x20000000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow20 : okS PP 4 12 (0,0x400000000000000000,0) = true := by decide +kernel
+theorem floorRow20 : okS PP 4 12 (0,0x40000000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow21 : okS PP 4 12 (0,0x2dabcd74fedff5f5fa,1) = true := by decide +kernel
+theorem floorRow21 : okS PP 4 12 (0,0x19e294aababfef7,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow22 : okS PP 4 12 (1,1,0) = true := by decide +kernel
+theorem floorRow22 : okS PP 4 12 (1,0x8,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow23 : okS PP 4 12 (1,4,0) = true := by decide +kernel
+theorem floorRow23 : okS PP 4 12 (1,0x100,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow24 : okS PP 4 12 (1,0x200,0) = true := by decide +kernel
+theorem floorRow24 : okS PP 4 12 (1,0x40000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow25 : okS PP 4 12 (1,0x800,0) = true := by decide +kernel
+theorem floorRow25 : okS PP 4 12 (1,0x100000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow26 : okS PP 4 12 (1,0x20000,0) = true := by decide +kernel
+theorem floorRow26 : okS PP 4 12 (1,0x400000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow27 : okS PP 4 12 (1,0x80000,0) = true := by decide +kernel
+theorem floorRow27 : okS PP 4 12 (1,0x4000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow28 : okS PP 4 12 (1,0x20000000,0) = true := by decide +kernel
+theorem floorRow28 : okS PP 4 12 (1,0x10000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow29 : okS PP 4 12 (1,0x100000000,0) = true := by decide +kernel
+theorem floorRow29 : okS PP 4 12 (1,0x40000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow30 : okS PP 4 12 (1,0x10000000000,0) = true := by decide +kernel
+theorem floorRow30 : okS PP 4 12 (1,0x100000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow31 : okS PP 4 12 (1,0x20000000000,0) = true := by decide +kernel
+theorem floorRow31 : okS PP 4 12 (1,0x400000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow32 : okS PP 4 12 (1,0x80000000000,0) = true := by decide +kernel
+theorem floorRow32 : okS PP 4 12 (1,0x1000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow33 : okS PP 4 12 (1,0x800000000000,0) = true := by decide +kernel
+theorem floorRow33 : okS PP 4 12 (1,0x2000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow34 : okS PP 4 12 (1,0x2000000000000,0) = true := by decide +kernel
+theorem floorRow34 : okS PP 4 12 (1,0x8000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow35 : okS PP 4 12 (1,0x10000000000000,0) = true := by decide +kernel
+theorem floorRow35 : okS PP 4 12 (1,0x20000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow36 : okS PP 4 12 (1,0x20000000000000,0) = true := by decide +kernel
+theorem floorRow36 : okS PP 4 12 (1,0x40000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow37 : okS PP 4 12 (1,0x400000000000000,0) = true := by decide +kernel
+theorem floorRow37 : okS PP 4 12 (1,0x100000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow38 : okS PP 4 12 (1,0x1000000000000000,0) = true := by decide +kernel
+theorem floorRow38 : okS PP 4 12 (1,0x400000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow39 : okS PP 4 12 (1,0x4000000000000000,0) = true := by decide +kernel
+theorem floorRow39 : okS PP 4 12 (1,0x800000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow40 : okS PP 4 12 (1,0x20000000000000000,0) = true := by decide +kernel
+theorem floorRow40 : okS PP 4 12 (1,0x1000000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow41 : okS PP 4 12 (1,0x100000000000000000,0) = true := by decide +kernel
+theorem floorRow41 : okS PP 4 12 (1,0x20000000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow42 : okS PP 4 12 (1,0x400000000000000000,0) = true := by decide +kernel
+theorem floorRow42 : okS PP 4 12 (1,0x40000000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow43 : okS PP 4 12 (1,0x2dabcd74fedff5f5fa,1) = true := by decide +kernel
+theorem floorRow43 : okS PP 4 12 (1,0x19e294aababfef7,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow44 : okS PP 4 12 (2,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow44 : okS PP 4 12 (2,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow45 : okS PP 4 12 (3,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow45 : okS PP 4 12 (3,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow46 : okS PP 4 12 (4,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow46 : okS PP 4 12 (4,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow47 : okS PP 4 12 (5,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow47 : okS PP 4 12 (5,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow48 : okS PP 4 12 (6,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow48 : okS PP 4 12 (6,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow49 : okS PP 4 12 (7,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow49 : okS PP 4 12 (7,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow50 : okS PP 4 12 (8,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow50 : okS PP 4 12 (8,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow51 : okS PP 4 12 (9,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow51 : okS PP 4 12 (9,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow52 : okS PP 4 12 (10,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow52 : okS PP 4 12 (10,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow53 : okS PP 4 12 (11,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow53 : okS PP 4 12 (11,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem floorRow54 : okS PP 4 12 (12,0x7fffffffffffffffff,1) = true := by decide +kernel
+theorem floorRow54 : okS PP 4 12 (12,0x1ffffffffffffff,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 theorem floorThirteen : Imp [] 4 13 := by
   apply imp_run floorRowRows PPok (by decide +kernel)
   exact passCons floorRow0 (passCons floorRow1 (passCons floorRow2 (passCons floorRow3 (passCons floorRow4 (passCons floorRow5 (passCons floorRow6 (passCons floorRow7 (passCons floorRow8 (passCons floorRow9 (passCons floorRow10 (passCons floorRow11 (passCons floorRow12 (passCons floorRow13 (passCons floorRow14 (passCons floorRow15 (passCons floorRow16 (passCons floorRow17 (passCons floorRow18 (passCons floorRow19 (passCons floorRow20 (passCons floorRow21 (passCons floorRow22 (passCons floorRow23 (passCons floorRow24 (passCons floorRow25 (passCons floorRow26 (passCons floorRow27 (passCons floorRow28 (passCons floorRow29 (passCons floorRow30 (passCons floorRow31 (passCons floorRow32 (passCons floorRow33 (passCons floorRow34 (passCons floorRow35 (passCons floorRow36 (passCons floorRow37 (passCons floorRow38 (passCons floorRow39 (passCons floorRow40 (passCons floorRow41 (passCons floorRow42 (passCons floorRow43 (passCons floorRow44 (passCons floorRow45 (passCons floorRow46 (passCons floorRow47 (passCons floorRow48 (passCons floorRow49 (passCons floorRow50 (passCons floorRow51 (passCons floorRow52 (passCons floorRow53 (passCons floorRow54 (rfl)))))))))))))))))))))))))))))))))))))))))))))))))))))))
 noncomputable def gradeCheck (p : Nat × Nat) : Bool := !BinarySearch.Memo.checkM BinarySearch.Memo.cachedHit [] (pr GG 4) 4 13 1 p.1 p.2
-def gradeRowRows : List (Nat × Nat) := [(1,0), (4,0), (0x200,0), (0x800,0), (0x20000,0), (0x80000,0), (0x20000000,0), (0x100000000,0), (0x10000000000,0), (0x20000000000,0), (0x80000000000,0), (0x800000000000,0), (0x2000000000000,0), (0x10000000000000,0), (0x20000000000000,0), (0x400000000000000,0), (0x1000000000000000,0), (0x4000000000000000,0), (0x20000000000000000,0), (0x100000000000000000,0), (0x400000000000000000,0), (0x2dabcd74fedff5f5fa,1)]
+def gradeRowRows : List (Nat × Nat) := [(0x8,0),(0x100,0),(0x40000,0),(0x100000,0),(0x400000,0),(0x4000000,0),(0x10000000,0),(0x40000000,0),(0x100000000,0),(0x400000000,0),(0x1000000000,0),(0x2000000000,0),(0x8000000000,0),(0x20000000000,0),(0x40000000000,0),(0x100000000000,0),(0x400000000000,0),(0x800000000000,0),(0x1000000000000,0),(0x20000000000000,0),(0x40000000000000,0),(0x19e294aababfef7,1)]
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow0 : gradeCheck (1,0) = true := by decide +kernel
+theorem gradeRow0 : gradeCheck (0x8,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow1 : gradeCheck (4,0) = true := by decide +kernel
+theorem gradeRow1 : gradeCheck (0x100,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow2 : gradeCheck (0x200,0) = true := by decide +kernel
+theorem gradeRow2 : gradeCheck (0x40000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow3 : gradeCheck (0x800,0) = true := by decide +kernel
+theorem gradeRow3 : gradeCheck (0x100000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow4 : gradeCheck (0x20000,0) = true := by decide +kernel
+theorem gradeRow4 : gradeCheck (0x400000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow5 : gradeCheck (0x80000,0) = true := by decide +kernel
+theorem gradeRow5 : gradeCheck (0x4000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow6 : gradeCheck (0x20000000,0) = true := by decide +kernel
+theorem gradeRow6 : gradeCheck (0x10000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow7 : gradeCheck (0x100000000,0) = true := by decide +kernel
+theorem gradeRow7 : gradeCheck (0x40000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow8 : gradeCheck (0x10000000000,0) = true := by decide +kernel
+theorem gradeRow8 : gradeCheck (0x100000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow9 : gradeCheck (0x20000000000,0) = true := by decide +kernel
+theorem gradeRow9 : gradeCheck (0x400000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow10 : gradeCheck (0x80000000000,0) = true := by decide +kernel
+theorem gradeRow10 : gradeCheck (0x1000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow11 : gradeCheck (0x800000000000,0) = true := by decide +kernel
+theorem gradeRow11 : gradeCheck (0x2000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow12 : gradeCheck (0x2000000000000,0) = true := by decide +kernel
+theorem gradeRow12 : gradeCheck (0x8000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow13 : gradeCheck (0x10000000000000,0) = true := by decide +kernel
+theorem gradeRow13 : gradeCheck (0x20000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow14 : gradeCheck (0x20000000000000,0) = true := by decide +kernel
+theorem gradeRow14 : gradeCheck (0x40000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow15 : gradeCheck (0x400000000000000,0) = true := by decide +kernel
+theorem gradeRow15 : gradeCheck (0x100000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow16 : gradeCheck (0x1000000000000000,0) = true := by decide +kernel
+theorem gradeRow16 : gradeCheck (0x400000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow17 : gradeCheck (0x4000000000000000,0) = true := by decide +kernel
+theorem gradeRow17 : gradeCheck (0x800000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow18 : gradeCheck (0x20000000000000000,0) = true := by decide +kernel
+theorem gradeRow18 : gradeCheck (0x1000000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow19 : gradeCheck (0x100000000000000000,0) = true := by decide +kernel
+theorem gradeRow19 : gradeCheck (0x20000000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow20 : gradeCheck (0x400000000000000000,0) = true := by decide +kernel
+theorem gradeRow20 : gradeCheck (0x40000000000000,0) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
-theorem gradeRow21 : gradeCheck (0x2dabcd74fedff5f5fa,1) = true := by decide +kernel
+theorem gradeRow21 : gradeCheck (0x19e294aababfef7,1) = true := by decide +kernel
 set_option maxRecDepth 200000 in
 set_option maxHeartbeats 0 in
 theorem sevenGrade : HasGrade 1 (4,13) := by
