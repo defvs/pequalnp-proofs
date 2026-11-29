@@ -4345,8 +4345,6 @@ lemma allCuts : ∀ e ∈ rootCuts, Imp [] e.1 e.2 := by
   exact (List.all_eq_true.mp (show rootCuts.all (fun x => cuts3.contains x) = true by decide +kernel) e he |> List.contains_iff_mem.mp)
 end PEqualNP.Outside.L_meta_48360
 
-
-
 namespace PEqualNP.Outside.L_meta_48360
 variable {R : ℕ → ℕ}
 inductive Steps (m T : ℕ) : ℕ → ℕ → Set ℕ → Prop
@@ -6284,18 +6282,6 @@ lemma packedEq1 (H ph : ℕ) : BinarySearch.chk [] signedCuts1 0 13 1 H ph = pac
   unfold BinarySearch.chk
   simp only [frc_eq, st_eq]
   rfl
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma packedEq2 (H ph : ℕ) : BinarySearch.chk [] signedCuts2 0 13 2 H ph = packedRoot 2 H ph := by
-  unfold BinarySearch.chk
-  simp only [frc_eq, st_eq]
-  rfl
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma packedEq3 (H ph : ℕ) : BinarySearch.chk [] signedCuts3 0 13 3 H ph = packedRoot 3 H ph := by
-  unfold BinarySearch.chk
-  simp only [frc_eq, st_eq]
-  rfl
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
@@ -6809,123 +6795,6 @@ end PEqualNP.Outside.L_meta_48360
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma bank0Checked2 : bank0.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank1Checked2 : bank1.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank2Checked2 : bank2.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank3Checked2 : bank3.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank4Checked2 : bank4.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank5Checked2 : bank5.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank6Checked2 : bank6.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank7Checked2 : bank7.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank8Checked2 : bank8.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank9Checked2 : bank9.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank10Checked2 : bank10.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank11Checked2 : bank11.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank12Checked2 : bank12.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank13Checked2 : bank13.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank14Checked2 : bank14.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank15Checked2 : bank15.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank16Checked2 : bank16.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank17Checked2 : bank17.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank18Checked2 : bank18.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank19Checked2 : bank19.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank20Checked2 : bank20.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank21Checked2 : bank21.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank22Checked2 : bank22.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank23Checked2 : bank23.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank24Checked2 : bank24.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank25Checked2 : bank25.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank26Checked2 : bank26.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank27Checked2 : bank27.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank28Checked2 : bank28.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank29Checked2 : bank29.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank30Checked2 : bank30.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank31Checked2 : bank31.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank32Checked2 : bank32.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank33Checked2 : bank33.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank34Checked2 : bank34.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank35Checked2 : bank35.all (secondTest 2) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma bank36Checked2 : bank36.all (secondTest 2) = true := by decide +kernel
-lemma bankSafe2 : ∀ c ∈ wholeBank, secondTest 2 c = true := by
-  apply List.all_eq_true.mp
-  simp only [wholeBank, List.all_append, bank0Checked2, bank1Checked2, bank2Checked2, bank3Checked2, bank4Checked2, bank5Checked2, bank6Checked2, bank7Checked2, bank8Checked2, bank9Checked2, bank10Checked2, bank11Checked2, bank12Checked2, bank13Checked2, bank14Checked2, bank15Checked2, bank16Checked2, bank17Checked2, bank18Checked2, bank19Checked2, bank20Checked2, bank21Checked2, bank22Checked2, bank23Checked2, bank24Checked2, bank25Checked2, bank26Checked2, bank27Checked2, bank28Checked2, bank29Checked2, bank30Checked2, bank31Checked2, bank32Checked2, bank33Checked2, bank34Checked2, bank35Checked2, bank36Checked2, Bool.true_and]
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
 lemma b1f0 : firstRunner 12 1 firstGate0.1 firstGate0.2 = false := by
   rw [fromFirstEq 1 firstGate0, ← skipSecondEq 1 row0 (transferBank 1 bankSafe1 row0 (by decide +kernel))]
   decide +kernel
@@ -7149,402 +7018,779 @@ lemma invalidMin1 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, �
 
 end PEqualNP.Outside.L_meta_48360
 
+namespace PEqualNP.Outside.L_meta_48360.Projection
+
+section Live
+
+variable {α : Type} [DecidableEq α]
+
+def build (ops : α → α → Finset α) (goal : α) : ℕ → Finset α → Prop
+  | 0, available => goal ∈ available
+  | k + 1, available => build ops goal k available ∨
+    ∃ a ∈ available, ∃ b ∈ available, a ≠ b ∧
+      ∃ z ∈ ops a b, build ops goal k (insert z available)
+
+def live (ops : α → α → Finset α) (goal : α) : ℕ → Finset α → Prop
+  | 0, s => s = {goal}
+  | k + 1, s => live ops goal k s ∨
+    ∃ a ∈ s, ∃ b ∈ s, a ≠ b ∧ ∃ z ∈ ops a b, z ∉ s ∧
+      ∃ rest : Finset α, s = insert a (insert b rest) ∧ live ops goal k (insert z rest)
+
+theorem compress {ops : α → α → Finset α} {goal : α} {k : ℕ} {available : Finset α}
+    (h : build ops goal k available) : ∃ s ⊆ available, live ops goal k s := by
+  induction k generalizing available with
+  | zero =>
+    exact ⟨{goal}, Finset.singleton_subset_iff.mpr h, rfl⟩
+  | succ k ih =>
+    rcases h with skip | ⟨a, ha, b, hb, hab, z, hz, tail⟩
+    · obtain ⟨s, hs, hrun⟩ := ih skip
+      exact ⟨s, hs, Or.inl hrun⟩
+    · obtain ⟨t, ht, hrun⟩ := ih tail
+      by_cases sub : t ⊆ available
+      · exact ⟨t, sub, Or.inl hrun⟩
+      · have hzmem : z ∈ t := by
+          by_contra hn
+          apply sub
+          intro u hu
+          rcases Finset.mem_insert.mp (ht hu) with rfl | ok
+          · exact False.elim (hn hu)
+          · exact ok
+        have hzout : z ∉ available := by
+          intro hh
+          exact sub ((Finset.insert_eq_of_mem hh) ▸ ht)
+        let rest := t.erase z
+        have hrest : rest ⊆ available := by
+          intro u hu
+          have hu' := Finset.mem_erase.mp hu
+          exact (Finset.mem_insert.mp (ht hu'.2)).resolve_left hu'.1
+        let s := insert a (insert b rest)
+        have hs : s ⊆ available := Finset.insert_subset ha (Finset.insert_subset hb hrest)
+        refine ⟨s, hs, Or.inr ⟨a, by simp [s], b, by simp [s], hab, z, hz,
+          fun h => hzout (hs h), rest, rfl, ?_⟩⟩
+        simpa [rest, Finset.insert_erase hzmem] using hrun
+
+theorem live_card {ops : α → α → Finset α} {goal : α} {k : ℕ} {s : Finset α}
+    (h : live ops goal k s) : s.card ≤ k + 1 := by
+  induction k generalizing s with
+  | zero => change s = {goal} at h; simp [h]
+  | succ k ih =>
+    rcases h with skip | ⟨a, ha, b, hb, hab, z, hz, hout, rest, rfl, tail⟩
+    · exact (ih skip).trans (by omega)
+    · have hzrest : z ∉ rest := fun hm => hout (by simp [hm])
+      have htail := ih tail
+      rw [Finset.card_insert_of_notMem hzrest] at htail
+      have h₁ := Finset.card_insert_le a (insert b rest)
+      have h₂ := Finset.card_insert_le b rest
+      omega
+
+theorem live_separates {ops : α → α → Finset α} {goal : α} (D : α → Prop)
+    (hd : D goal) (hops : ∀ a b, ∀ z ∈ ops a b, D z → D a ∨ D b)
+    {k : ℕ} {s : Finset α} (h : live ops goal k s) : ∃ w ∈ s, D w := by
+  induction k generalizing s with
+  | zero => change s = {goal} at h; exact ⟨goal, by simp [h], hd⟩
+  | succ k ih =>
+    rcases h with skip | ⟨a, ha, b, hb, hab, z, hz, hout, rest, rfl, tail⟩
+    · exact ih skip
+    · obtain ⟨w, hw, hD⟩ := ih tail
+      rcases Finset.mem_insert.mp hw with rfl | hw
+      · rcases hops a b w hz hD with h | h
+        · exact ⟨a, ha, h⟩
+        · exact ⟨b, hb, h⟩
+      · exact ⟨w, by simp [hw], hD⟩
+
+theorem first_live {ops : α → α → Finset α} {goal : α} {k : ℕ} {s : Finset α}
+    (h : live ops goal (k + 1) s) :
+    s = {goal} ∨
+    ∃ a ∈ s, ∃ b ∈ s, a ≠ b ∧ ∃ z ∈ ops a b, z ∉ s ∧
+      ∃ rest : Finset α, s = insert a (insert b rest) ∧ live ops goal k (insert z rest) := by
+  induction k with
+  | zero => exact h
+  | succ k ih =>
+    rcases h with skip | step
+    · rcases ih skip with done | ⟨a, ha, b, hb, hab, z, hz, hn, r, hs, tail⟩
+      · exact .inl done
+      · exact .inr ⟨a, ha, b, hb, hab, z, hz, hn, r, hs, Or.inl tail⟩
+    · exact .inr step
+
+end Live
+
+abbrev W := BitVec 64
+
+def ops (x y : W) : List W := [x &&& y, x ||| y, x &&& ~~~y, y &&& ~~~x]
+def sep (x : W) : BitVec 32 := ((x >>> 32) ^^^ x).setWidth 32
+def cuts (ws : List W) : BitVec 32 := ws.foldr (fun w v => sep w ||| v) 0
+def goal : W := (-1 : BitVec 32) ++ (0 : BitVec 32)
+def singles {α : Type} : List α → List (α × List α)
+  | [] => []
+  | a :: rest => (a, rest) :: (singles rest).map (fun (b, bs) => (b, a :: bs))
+
+def pairs {α : Type} : List α → List (α × α × List α)
+  | [] => []
+  | a :: rest => (singles rest).map (fun (b, bs) => (a, b, bs)) ++
+      (pairs rest).map (fun (b, c, bs) => (b, c, a :: bs))
+
+theorem pick_one {α : Type} {a : α} {ws : List α} (h : a ∈ ws) :
+    ∃ rest, (a, rest) ∈ singles ws ∧ ws.Perm (a :: rest) := by
+  induction ws with
+  | nil => simp at h
+  | cons x xs ih =>
+    rcases List.mem_cons.mp h with e | h
+    · subst x; exact ⟨xs, by simp [singles], .refl _⟩
+    · obtain ⟨rest, hm, hp⟩ := ih h
+      refine ⟨x :: rest, List.mem_cons_of_mem _ (List.mem_map.mpr ⟨(a, rest), hm, rfl⟩), ?_⟩
+      exact (hp.cons x).trans (.swap _ _ _)
+
+theorem pick_two {α : Type} {a b : α} {ws : List α} (ha : a ∈ ws) (hb : b ∈ ws) (hne : a ≠ b) :
+    ∃ rest, ((a, b, rest) ∈ pairs ws ∨ (b, a, rest) ∈ pairs ws) ∧
+      ws.Perm (a :: b :: rest) := by
+  induction ws with
+  | nil => simp at ha
+  | cons x xs ih =>
+    rcases List.mem_cons.mp ha with h | ha
+    · subst x
+      obtain ⟨r, hm, hp⟩ := pick_one ((List.mem_cons.mp hb).resolve_left (Ne.symm hne))
+      exact ⟨r, .inl (List.mem_append_left _ (List.mem_map.mpr ⟨(b, r), hm, rfl⟩)), hp.cons a⟩
+    · rcases List.mem_cons.mp hb with h | hb
+      · subst x
+        obtain ⟨r, hm, hp⟩ := pick_one (ws := xs) (a := a) (by assumption)
+        exact ⟨r, .inr (List.mem_append_left _ (List.mem_map.mpr ⟨(a, r), hm, rfl⟩)),
+          (hp.cons b).trans (.swap _ _ _)⟩
+      · obtain ⟨r, hm, hp⟩ := ih ha hb
+        refine ⟨x :: r, ?_,
+          (hp.cons x).trans ((List.Perm.swap _ _ _).trans ((List.Perm.swap _ _ _).cons a))⟩
+        rcases hm with hm | hm
+        · exact .inl (List.mem_append_right _ (List.mem_map.mpr ⟨(a, b, r), hm, rfl⟩))
+        · exact .inr (List.mem_append_right _ (List.mem_map.mpr ⟨(b, a, r), hm, rfl⟩))
+
+abbrev basicOps (a b : W) : Finset W := (ops a b).toFinset
+
+def differs (i : Fin 32) (w : W) : Prop :=
+  w.getLsbD (32+i.val) ≠ w.getLsbD i.val
+
+theorem ops_differs (i : Fin 32) (a b : W) (z : W) (hz : z ∈ basicOps a b)
+    (hd : differs i z) : differs i a ∨ differs i b := by
+  simp only [basicOps, ops, List.mem_toFinset, List.mem_cons, List.not_mem_nil, or_false] at hz
+  by_contra! fail
+  obtain ⟨ha,hb⟩ := fail
+  apply hd
+  unfold differs at ha hb
+  simp only [not_not] at ha hb
+  have hi : 32+i.val < 64 := by omega
+  have hi' : i.val < 64 := by omega
+  rcases hz with rfl | rfl | rfl | rfl <;>
+    simp only [BitVec.getLsbD_and, BitVec.getLsbD_or, BitVec.getLsbD_not, hi, hi', decide_true,
+      Bool.true_and, ha, hb]
+
+theorem cuts_spec (ws : List W) (i : Fin 32) :
+    (cuts ws).getLsbD i.val = true ↔ ∃ w ∈ ws, differs i w := by
+  induction ws with
+  | nil => simp [cuts]
+  | cons a rest ih =>
+    change (sep a ||| cuts rest).getLsbD i.val = true ↔ _
+    rw [BitVec.getLsbD_or, Bool.or_eq_true, ih]
+    have bx (p q : Bool) : Bool.xor p q = true ↔ p ≠ q := by cases p <;> cases q <;> decide
+    simp [sep, i.isLt, differs, Nat.add_comm, bx]
+
+theorem cuts_full {g : W} (hg : g = goal ∨ g = ~~~goal) {k : ℕ} {ws : List W}
+    (h : live basicOps g k ws.toFinset) : cuts ws = -1 := by
+  have hd : ∀ i, differs i g := by rcases hg with rfl | rfl <;> unfold differs <;> decide +kernel
+  apply BitVec.eq_of_getElem_eq
+  intro j hj
+  have hw := live_separates (differs ⟨j, hj⟩) (hd ⟨j,hj⟩) (ops_differs ⟨j, hj⟩) h
+  have hbit := (cuts_spec ws ⟨j, hj⟩).mpr (by simpa using hw)
+  change (cuts ws)[j] = (BitVec.allOnes 32)[j]
+  rw [BitVec.getElem_allOnes]
+  simpa only [BitVec.getLsbD_eq_getElem hj] using hbit
+
+theorem ops_swap (a b : W) : basicOps a b = basicOps b a := by
+  ext z
+  simp only [basicOps, ops, List.mem_toFinset, List.mem_cons, List.not_mem_nil, or_false]
+  rw [BitVec.and_comm a b, BitVec.or_comm a b]
+  tauto
+
+def keepChoices (a b : W) (r : List W) : List (List W) := [r, a :: r, b :: r, a :: b :: r]
+
+theorem recover_kept {ws r : List W} {a b : W} {needed : Finset W}
+    (hp : ws.Perm (a :: b :: r)) (hn : ws.Nodup)
+    (hs : ws.toFinset = insert a (insert b needed)) :
+    ∃ kept ∈ keepChoices a b r, kept.Nodup ∧ kept.toFinset = needed := by
+  have habr := hp.nodup_iff.mp hn
+  have hbase : ws.toFinset = insert a (insert b r.toFinset) := by
+    ext v
+    simp [hp.mem_iff]
+  have henne : ∀ v, v ∈ r ↔ v ∈ needed ∧ v ≠ a ∧ v ≠ b := by
+    intro v
+    have he : (v ∈ insert a (insert b r.toFinset)) ↔ v ∈ insert a (insert b needed) := by
+      rw [← hbase, ← hs]
+    simp only [Finset.mem_insert, List.mem_toFinset] at he
+    simp only [List.nodup_cons, List.mem_cons, not_or] at habr
+    grind
+  by_cases ha : a ∈ needed <;> by_cases hb : b ∈ needed
+  · refine ⟨a :: b :: r, by simp [keepChoices], habr, ?_⟩
+    ext v; simp [henne]; grind
+  · refine ⟨a :: r, by simp [keepChoices], ?_, ?_⟩
+    · simp_all [List.nodup_cons]
+    · ext v; simp [henne]; grind
+  · refine ⟨b :: r, by simp [keepChoices], (List.nodup_cons.mp habr).2, ?_⟩
+    ext v; simp [henne]; grind
+  · refine ⟨r, by simp [keepChoices], (List.nodup_cons.mp (List.nodup_cons.mp habr).2).2, ?_⟩
+    ext v; simp [henne]; grind
+
+theorem singleton_list {goal : W} {ws : List W} (hn : ws.Nodup) (hs : ws.toFinset = {goal}) : ws = [goal] := by
+  have hc := List.toFinset_card_of_nodup hn
+  rw [hs] at hc
+  cases ws with
+  | nil => simp at hc
+  | cons w ws =>
+    cases ws with
+    | nil => simpa using hs
+    | cons => simp at hc
+
+def dispatch (extra : ℕ) (next : ℕ → List W → Bool) (a b : W) (r : List W) : Bool :=
+  let base := cuts r
+  (ops a b).any fun w =>
+    let v := sep w ||| base
+    ((v == -1) && next extra (w :: r)) ||
+    ((extra != 0) && (((v ||| sep a == -1) && next (extra - 1) (w :: a :: r)) ||
+                       ((v ||| sep b == -1) && next (extra - 1) (w :: b :: r)))) ||
+    ((extra ≥ 2) && (v ||| sep a ||| sep b == -1) && next (extra - 2) (w :: a :: b :: r))
+
+def optimized : ℕ → ℕ → List W → Bool
+  | 0, _, ws => (ws == [goal] || ws == [~~~goal])
+  | k + 1, extra, ws => (ws == [goal] || ws == [~~~goal]) ||
+    (pairs ws).any (fun (a, b, r) => dispatch extra (optimized k) a b r)
+
+theorem dispatch_complete {k extra : ℕ} {a b z : W} {r kept : List W}
+    (next : ℕ → List W → Bool)
+    (hz : z ∈ basicOps a b) (hk : kept ∈ keepChoices a b r)
+    (he : extra + r.length = k) (hn : kept.length ≤ k)
+    (hc : cuts (z :: kept) = -1) (ht : next (k - kept.length) (z :: kept) = true) :
+    dispatch extra next a b r = true := by
+  apply List.any_eq_true.mpr
+  refine ⟨z, List.mem_toFinset.mp hz, ?_⟩
+  simp [keepChoices] at hk
+  rcases hk with rfl | rfl | rfl | rfl <;>
+    simp only [cuts, List.foldr_cons] at hc ⊢ <;>
+    (try simp only [List.length_cons] at *) <;>
+    simp only [Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq, bne_iff_ne]
+  · left; left; exact ⟨hc, by convert ht using 2; omega⟩
+  · left; right; exact ⟨by omega, .inl ⟨by convert hc using 1; ac_rfl, by convert ht using 2; omega⟩⟩
+  · left; right; exact ⟨by omega, .inr ⟨by convert hc using 1; ac_rfl, by convert ht using 2; omega⟩⟩
+  · right; exact ⟨⟨by omega, by convert hc using 1; ac_rfl⟩, by convert ht using 2; omega⟩
+
+theorem optimized_complete {g : W} (hg : g = goal ∨ g = ~~~goal) (n : ℕ) (ws : List W) (extra : ℕ) (hn : ws.Nodup)
+    (room : extra + ws.length = n + 1) (h : live basicOps g n ws.toFinset) :
+    optimized n extra ws = true := by
+  induction n generalizing ws extra with
+  | zero => rcases hg with rfl | rfl <;> simp [optimized, singleton_list hn h]
+  | succ k ih =>
+    rcases first_live h with done | ⟨a, ha, b, hb, hab, z, hz, hout, needed, hs, tail⟩
+    · rcases hg with rfl | rfl <;> simp [optimized, singleton_list hn done]
+    · obtain ⟨r, hm, hp⟩ := pick_two (List.mem_toFinset.mp ha) (List.mem_toFinset.mp hb) hab
+      have go {a b : W} (perm : ws.Perm (a :: b :: r))
+          (hset : ws.toFinset = insert a (insert b needed)) (hop : z ∈ basicOps a b) :
+          dispatch extra (optimized k) a b r = true := by
+        obtain ⟨kept, hk, hnk, hfin⟩ := recover_kept perm hn hset
+        have hznew : z ∉ kept := by
+          intro hu
+          apply hout
+          rw [hset]
+          exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (hfin ▸ (List.mem_toFinset.mpr hu)))
+        have hnd : (z :: kept).Nodup := List.nodup_cons.mpr ⟨hznew, hnk⟩
+        have hl : live basicOps g k (z :: kept).toFinset := by
+          simpa [hfin] using tail
+        have hc := live_card hl
+        rw [List.toFinset_card_of_nodup hnd, List.length_cons] at hc
+        have len := perm.length_eq
+        simp only [List.length_cons] at len
+        apply dispatch_complete (k := k) (extra := extra) (optimized k) hop hk (by omega) (by omega) (cuts_full hg hl)
+        apply ih _ _ hnd _ hl
+        simp; omega
+      simp only [optimized, Bool.or_eq_true, List.any_eq_true]
+      right
+      rcases hm with direct | swap
+      · exact ⟨(a, b, r), direct, go hp hs hz⟩
+      · exact ⟨(b, a, r), swap, go (hp.trans (.swap _ _ _)) (by rw [hs, Finset.insert_comm]) (ops_swap a b ▸ hz)⟩
+
+def search (n : ℕ) (inputs : List W) : Bool :=
+  inputs.sublists.any fun ws =>
+    decide (ws.length ≤ n+1) && (cuts ws == -1) && optimized n (n+1-ws.length) ws
+
+theorem search_complete {g : W} (hg : g = goal ∨ g = ~~~goal) (n : ℕ) (inputs : List W)
+    (hn : inputs.Nodup) (h : build basicOps g n inputs.toFinset) : search n inputs = true := by
+  classical
+  obtain ⟨s,hs,hl⟩ := compress h
+  let ws := inputs.filter (· ∈ s)
+  have eq : ws.toFinset = s := by
+    ext w
+    simp only [ws, List.mem_toFinset, List.mem_filter, decide_eq_true_eq, and_iff_right_iff_imp]
+    exact fun hw => List.mem_toFinset.mp (hs hw)
+  have hnd : ws.Nodup := hn.filter _
+  have hl' : live basicOps g n ws.toFinset := eq.symm ▸ hl
+  have sz := live_card hl'
+  rw [List.toFinset_card_of_nodup hnd] at sz
+  exact List.any_eq_true.mpr ⟨ws,List.mem_sublists.mpr (List.filter_sublist ..),
+    by simp [sz, cuts_full hg hl', optimized_complete hg n ws _ hnd (by omega : n+1-ws.length+ws.length=n+1) hl']⟩
+
+open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
+
+def holds (av : Finset W) (z : W) : Prop :=
+  z = 0 ∨ z = ~~~0 ∨ ∃ a ∈ av, z = a ∨ z = ~~~a
+
+theorem holds_insert {av : Finset W} {z a : W} (h : holds av z) : holds (insert a av) z := by
+  rcases h with h|h|⟨u,hu,he⟩
+  · exact .inl h
+  · exact .inr (.inl h)
+  · exact .inr (.inr ⟨u,Finset.mem_insert_of_mem hu,he⟩)
+
+theorem holds_not {av : Finset W} {z : W} (h : holds av z) : holds av (~~~z) := by
+  rcases h with rfl|rfl|⟨a,ha,he⟩
+  · exact .inr (.inl rfl)
+  · exact .inl BitVec.not_not
+  · rcases he with he|he <;> rw [he]
+    · exact .inr (.inr ⟨a, ha, .inr rfl⟩)
+    · exact .inr (.inr ⟨a, ha, .inl BitVec.not_not⟩)
+
+def reachable (av : Finset W) (z : W) : Prop :=
+  holds av z ∨ ∃ a ∈ av, ∃ b ∈ av, a ≠ b ∧ ∃ w ∈ basicOps a b, holds (insert w av) z
+
+theorem reachable_not {av : Finset W} {z : W} (h : reachable av z) : reachable av (~~~z) := by
+  rcases h with h|⟨a,ha,b,hb,ne,w,hop,hw⟩
+  · exact .inl (holds_not h)
+  · exact .inr ⟨a,ha,b,hb,ne,w,hop,holds_not hw⟩
+
+set_option maxRecDepth 5000 in
+theorem and_reach {av : Finset W} {x y : W} (hx : holds av x) (hy : holds av y) :
+    reachable av (x &&& y) := by
+  have const : holds av (0 : W) := .inl rfl
+  have oldx := hx
+  rcases hx with rfl|rfl|⟨a,ha,ea⟩
+  · rw [show (0 : W) &&& y = 0 from BitVec.zero_and]; exact .inl const
+  · change reachable av (BitVec.allOnes 64 &&& y)
+    rw [BitVec.allOnes_and]; exact .inl hy
+  rcases hy with rfl|rfl|⟨b,hb,eb⟩
+  · rw [show x &&& (0 : W) = 0 from BitVec.and_zero]; exact .inl const
+  · change reachable av (x &&& BitVec.allOnes 64)
+    rw [BitVec.and_allOnes]; exact .inl oldx
+  by_cases h : a = b
+  · subst b
+    rcases ea with ea|ea <;> rcases eb with eb|eb <;> rw [ea,eb] <;>
+      simp only [BitVec.and_self, BitVec.and_not_self, BitVec.not_and_self] <;>
+      first | exact .inl const | exact .inl (.inr (.inr ⟨a,ha,.inl rfl⟩)) |
+        exact .inl (.inr (.inr ⟨a,ha,.inr rfl⟩))
+  have add (w : W) (hw : w ∈ basicOps a b) (z : W) (hz : z = w ∨ z = ~~~w) :
+      reachable av z :=
+    .inr ⟨a,ha,b,hb,h,w,hw,.inr (.inr ⟨w,Finset.mem_insert_self ..,hz⟩)⟩
+  rcases ea with ea|ea <;> rcases eb with eb|eb <;> rw [ea,eb]
+  · exact add _ (by simp [basicOps,ops] : a &&& b ∈ basicOps a b) _ (.inl rfl)
+  · exact add _ (by simp [basicOps,ops] : a &&& ~~~b ∈ basicOps a b) _ (.inl rfl)
+  · exact add _ (by simp [basicOps,ops] : b &&& ~~~a ∈ basicOps a b) _ (.inl (BitVec.and_comm ..))
+  · exact add _ (by simp [basicOps,ops] : a ||| b ∈ basicOps a b) _ (.inr BitVec.not_or.symm)
+
+theorem or_reach {av : Finset W} {x y : W} (hx : holds av x) (hy : holds av y) :
+    reachable av (x ||| y) := by
+  simpa only [BitVec.not_and, BitVec.not_not] using reachable_not (and_reach (holds_not hx) (holds_not hy))
+
+def atRow (code : ℕ) (i : Fin 64) := (code >>> (6*i.val)) % 64
+def Fits (code x : ℕ) (w : W) : Prop := ∀ i : Fin 64, x.testBit (atRow code i) = w[i.val]
+def fitB (c x : ℕ) (w : W) := (List.finRange 64).all (fun i => x.testBit (atRow c i) == w[i.val])
+lemma fitB_sound {c x : ℕ} {w : W} (h : fitB c x w = true) : Fits c x w := by
+  intro i
+  exact beq_iff_eq.mp (List.all_eq_true.mp h i (List.mem_finRange i))
+def Covered (code : ℕ) (bank : Finset W) (x : ℕ) : Prop := ∃ w : W, holds bank w ∧ Fits code x w
+
+lemma binaryTrace {m T q u : ℕ} {S : Set ℕ} (trace : Steps m T q u S)
+    (c : ℕ) (mask : ∀ i : Fin 64, m.testBit (atRow c i) = true)
+    {g : W} (hg : g = goal ∨ g = ~~~goal) (target : Fits c T g) (v : Finset W) (sv : ∀ x ∈ S, Covered c v x) :
+    ∃ w : W, (w = goal ∨ w = ~~~goal) ∧ build basicOps w (q-u) v := by
+  induction trace generalizing v with
+  | done ht =>
+    obtain ⟨w,hw,fit⟩ := sv _ ht
+    have eq : w = g := BitVec.eq_of_getElem_eq fun j hj => (fit ⟨j,hj⟩).symm.trans (target ⟨j,hj⟩)
+    subst w
+    rcases hw with h | h | ⟨b,hb,e | e⟩
+    · rcases hg with rfl | rfl <;> exact False.elim ((by decide : _ ≠ _) h)
+    · rcases hg with rfl | rfl <;> exact False.elim ((by decide : _ ≠ _) h)
+    · exact ⟨b,e ▸ hg,hb⟩
+    · have eb : b = ~~~g := by rw [e, BitVec.not_not]
+      refine ⟨b,?_,hb⟩
+      rw [eb]
+      rcases hg with rfl | rfl
+      · exact Or.inr rfl
+      · exact Or.inl BitVec.not_not
+  | @un q u S a ha h ih =>
+    obtain ⟨w,hw,fit⟩ := sv _ ha
+    rw [Nat.add_sub_add_right]
+    apply ih v
+    rintro x (rfl | hx)
+    · refine ⟨~~~w,holds_not hw,?_⟩
+      intro i
+      simp [Nat.testBit_xor,fit i,mask i]
+    · exact sv _ hx
+  | @bi q u S d a b ha hb h ih =>
+    obtain ⟨v1,h1,f1⟩ := sv _ ha
+    obtain ⟨v2,h2,f2⟩ := sv _ hb
+    let y := bif d then v1 ||| v2 else v1 &&& v2
+    have fy : Fits c (op d a b) y := by
+      intro i
+      cases d <;> simp [y,op,Nat.testBit_and,Nat.testBit_or,f1 i,f2 i]
+    have hr : reachable v y := by cases d <;> first | exact and_reach h1 h2 | exact or_reach h1 h2
+    have hu := h.signCount
+    rw [show q+1-u = (q-u)+1 by omega]
+    rcases hr with old | ⟨p,hp,r,hr,ne,b,hb,held⟩
+    · obtain ⟨w,hw,run⟩ := ih v (by
+        rintro x (rfl | hx)
+        exact ⟨y,old,fy⟩
+        exact sv _ hx)
+      exact ⟨w,hw,Or.inl run⟩
+    · obtain ⟨w,hw,run⟩ := ih (insert b v) (by
+        rintro x (rfl | hx)
+        exact ⟨y,held,fy⟩
+        obtain ⟨w,hv,fw⟩ := sv _ hx
+        exact ⟨w,holds_insert hv,fw⟩)
+      exact ⟨w,hw,Or.inr ⟨p,hp,r,hr,ne,b,hb,run⟩⟩
+
+def present (c x : ℕ) (v : List W) : Bool :=
+  fitB c x 0 || fitB c x (~~~0) || v.any (fun w => fitB c x w || fitB c x (~~~w))
+lemma present_sound {c x : ℕ} {v : List W} (h : present c x v = true) : Covered c v.toFinset x := by
+  simp only [present,Bool.or_eq_true,List.any_eq_true] at h
+  rcases h with (zero | ones) | ⟨w,hw,fit | fit⟩
+  · exact ⟨0,.inl rfl,fitB_sound zero⟩
+  · exact ⟨~~~0,.inr (.inl rfl),fitB_sound ones⟩
+  · exact ⟨w,.inr (.inr ⟨w,List.mem_toFinset.mpr hw,.inl rfl⟩),fitB_sound fit⟩
+  · exact ⟨~~~w,.inr (.inr ⟨w,List.mem_toFinset.mpr hw,.inr rfl⟩),fitB_sound fit⟩
+
+lemma grade {z k c : ℕ} {ws : List W} (mask : ∀ i : Fin 64, (mz z).testBit (atRow c i) = true)
+    {g : W} (hg : g = goal ∨ g = ~~~goal) (bits : fitB c (tz z) g = true) (initial : rawP.all (fun w => present c (w &&& mz z) ws) = true)
+    (nd : ws.Nodup) (no : search k ws = false) (t : ℕ) : HasGrade t (z,k+1) := by
+  intro q u hu hq run
+  change Steps (mz z) (tz z) q u (C (mz z) (WZ [] z)) at run
+  have included : ∀ x ∈ C (mz z) (WZ [] z), Covered c ws.toFinset x := by
+    rintro x (⟨w,hw,rfl⟩ | hc)
+    · exact present_sound (List.all_eq_true.mp initial w (by simpa [rawL] using hw))
+    · rcases hc with eq | eq
+      · change x = 0 at eq
+        subst x
+        exact ⟨0,.inl rfl, fun i => by simp⟩
+      · change x = mz z at eq
+        subst x
+        refine ⟨~~~0,.inr (.inl rfl),fun i => ?_⟩
+        rw [mask]
+        revert i
+        decide +kernel
+  obtain ⟨w,hw,b⟩ := binaryTrace run c mask hg (fitB_sound bits) ws.toFinset included
+  have lt : q-u ≤ k := by change q < (k+1)+u at hq; omega
+  have grow {i j : ℕ} (h : i ≤ j) (g : build basicOps w i ws.toFinset) : build basicOps w j ws.toFinset := by
+    induction h with
+    | refl => exact g
+    | step _ ih => exact Or.inl ih
+  exact Bool.noConfusion (no.symm.trans (search_complete hw k ws nd (grow lt b)))
+
+end PEqualNP.Outside.L_meta_48360.Projection
+
+namespace PEqualNP.Outside.L_meta_48360.Projection
+def nSep (a : Nat) := ((a >>> 32) ^^^ a) % 0x100000000
+lemma nSep_eq (a : W) : nSep a.toNat = (sep a).toNat := by simp only [nSep,sep,BitVec.toNat_setWidth,BitVec.toNat_xor,BitVec.toNat_ushiftRight]
+def nCuts (v : List Nat) := v.foldr (fun a b => nSep a ||| b) 0
+lemma nCuts_eq (v : List W) : nCuts (v.map BitVec.toNat) = (cuts v).toNat := by
+  induction v with
+  | nil => rfl
+  | cons w r ih => simpa only [List.map_cons,nCuts,cuts,List.foldr_cons,BitVec.toNat_or,nSep_eq] using congrArg (fun x => (sep w).toNat ||| x) ih
+def nOps (a b : Nat) : List Nat := [a &&& b,a ||| b,a &&& (0xffffffffffffffff-b),b &&& (0xffffffffffffffff-a)]
+lemma nOps_eq (a b : W) : nOps a.toNat b.toNat = (ops a b).map BitVec.toNat := by simp [nOps,ops]
+lemma natBeq {k} (a b : BitVec k) : (a.toNat == b.toNat) = (a == b) := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [beq_iff_eq, BitVec.toNat_inj]
+def earlyN (v : List Nat) : Bool := match v with
+  | [x] => x == 0xffffffff00000000 || x == 0xffffffff
+  | _ => false
+lemma earlyN_eq (v : List W) : earlyN (v.map BitVec.toNat) = (v == [goal] || v == [~~~goal]) := by
+  match v with
+  | [] => rfl
+  | [x] =>
+    have a : (x.toNat == 0xffffffff00000000) = (x == goal) := by
+      change (x.toNat == goal.toNat) = (x == goal)
+      exact natBeq _ _
+    have b : (x.toNat == 0xffffffff) = (x == ~~~goal) := by
+      change (x.toNat == (~~~goal).toNat) = (x == ~~~goal)
+      exact natBeq _ _
+    simpa only [List.map_cons,List.map_nil,earlyN,List.cons_beq_cons,show (([] : List W) == []) = true from rfl,Bool.and_true] using congrArg₂ (· || ·) a b
+  | _ :: _ :: _ => simp [earlyN]
+
+def nDispatch (e : ℕ) (f : ℕ → List Nat → Bool) (a b : Nat) (r : List Nat) : Bool :=
+  let base := nCuts r
+  (nOps a b).any fun w =>
+    let v := nSep w ||| base
+    ((v == 0xffffffff) && f e (w :: r)) ||
+    ((e != 0) && (((v ||| nSep a == 0xffffffff) && f (e-1) (w :: a :: r)) ||
+                   ((v ||| nSep b == 0xffffffff) && f (e-1) (w :: b :: r)))) ||
+    ((e ≥ 2) && (v ||| nSep a ||| nSep b == 0xffffffff) && f (e-2) (w :: a :: b :: r))
+lemma full32 (x : BitVec 32) : (x.toNat == 0xffffffff) = (x == -1) := by
+  change (x.toNat == (-1 : BitVec 32).toNat) = (x == -1)
+  exact natBeq _ _
+lemma nDispatch_eq (e : ℕ) (f : ℕ → List Nat → Bool) (g : ℕ → List W → Bool)
+    (eq : ∀ l v, f l (v.map BitVec.toNat) = g l v) (a b : W) (r : List W) :
+    nDispatch e f a.toNat b.toNat (r.map BitVec.toNat) = dispatch e g a b r := by
+  unfold nDispatch dispatch
+  rw [nOps_eq,nCuts_eq,List.any_map]
+  congr 1
+  funext w
+  simp only [Function.comp_apply,nSep_eq,← BitVec.toNat_or,full32,← List.map_cons,eq]
+
+def nOpt : Nat → Nat → List Nat → Bool
+  | 0, _, v => earlyN v
+  | k+1, e, v => earlyN v || (pairs v).any fun (a,b,r) => nDispatch e (nOpt k) a b r
+lemma pairNatural {α β : Type} (f : α → β) (v : List α) :
+    pairs (v.map f) = (pairs v).map (fun (a,b,r) => (f a,f b,r.map f)) := by
+  have single (xs : List α) : singles (xs.map f) = (singles xs).map (fun (b,r) => (f b,r.map f)) := by
+    induction xs with
+    | nil => rfl
+    | cons a xs ih => simp [singles,ih,List.map_map,Function.comp_def]
+  induction v with
+  | nil => rfl
+  | cons a v ih => simp [pairs,ih,single,List.map_map,Function.comp_def]
+
+lemma nOpt_eq (k e : Nat) (v : List W) : nOpt k e (v.map BitVec.toNat) = optimized k e v := by
+  induction k generalizing v e with
+  | zero => exact earlyN_eq _
+  | succ k ih =>
+    simp only [nOpt,optimized,earlyN_eq,pairNatural,List.any_map]
+    congr 2
+    funext x
+    rcases x with ⟨a,b,r⟩
+    exact nDispatch_eq e _ _ ih a b r
+
+def quickSearch (n : ℕ) (v : List W) := v.sublists.any fun ws =>
+  decide (ws.length ≤ n+1) && (cuts ws == -1) && nOpt n (n+1-ws.length) (ws.map BitVec.toNat)
+lemma quickSearch_eq (n : ℕ) (v : List W) : quickSearch n v = search n v := by simp only [quickSearch,search,nOpt_eq]
+end PEqualNP.Outside.L_meta_48360.Projection
+
 namespace PEqualNP.Outside.L_meta_48360
+def wireBank0 : List Projection.W := [0xf773f77320912091, 0xbecfbecf81068106, 0xfdbcfdbc10681068]
+lemma bankDistinct0 : wireBank0.Nodup := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f0 : firstRunner 12 2 firstGate0.1 firstGate0.2 = false := by
-  rw [fromFirstEq 2 firstGate0, ← skipSecondEq 2 row0 (transferBank 2 bankSafe2 row0 (by decide +kernel))]
+lemma bankShort0 : Projection.search 3 wireBank0 = false := by
+  rw [← Projection.quickSearch_eq]
   decide +kernel
+def wireBank1 : List Projection.W := [0xe3b24bca60cfcac8, 0xfe4db6f52381c261, 0xb5bb5f1b90303512, 0xffe4a1fc041e319c]
+lemma bankDistinct1 : wireBank1.Nodup := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f1 : firstRunner 12 2 firstGate1.1 firstGate1.2 = false := by
-  rw [fromFirstEq 2 firstGate1, ← skipSecondEq 2 row1 (transferBank 2 bankSafe2 row1 (by decide +kernel))]
+lemma bankShort1 : Projection.search 3 wireBank1 = false := by
+  rw [← Projection.quickSearch_eq]
   decide +kernel
+def wireBank2 : List Projection.W := [0xfbaa533702b17033, 0x87e3ce56204e8644, 0xf5f5acea1081782a, 0xfffc35ada40e8584]
+lemma bankDistinct2 : wireBank2.Nodup := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f2 : firstRunner 12 2 firstGate2.1 firstGate2.2 = false := by
-  rw [fromFirstEq 2 firstGate2, ← skipSecondEq 2 row2 (transferBank 2 bankSafe2 row2 (by decide +kernel))]
+lemma bankShort2 : Projection.search 2 wireBank2 = false := by
+  rw [← Projection.quickSearch_eq]
   decide +kernel
+def wireBank3 : List Projection.W := [0xe7ca603502489534, 0x3ffcb35800000000, 0x59fbfca200000000, 0x86f750c515104ac1]
+lemma bankDistinct3 : wireBank3.Nodup := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f3 : firstRunner 12 2 firstGate3.1 firstGate3.2 = false := by
-  rw [fromFirstEq 2 firstGate3, ← skipSecondEq 2 row3 (transferBank 2 bankSafe2 row3 (by decide +kernel))]
+lemma bankShort3 : Projection.search 2 wireBank3 = false := by
+  rw [← Projection.quickSearch_eq]
   decide +kernel
+def wireBank4 : List Projection.W := [0xef99eb1fb58b0906, 0xf6e77ee348505261, 0xddfe95fc0204a498, 0x31c00acc443ffacc]
+lemma bankDistinct4 : wireBank4.Nodup := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f4 : firstRunner 12 2 firstGate4.1 firstGate4.2 = false := by
-  rw [fromFirstEq 2 firstGate4, ← skipSecondEq 2 row4 (transferBank 2 bankSafe2 row4 (by decide +kernel))]
+lemma bankShort4 : Projection.search 3 wireBank4 = false := by
+  rw [← Projection.quickSearch_eq]
+  decide +kernel
+def wireBank5 : List Projection.W := [0xdf995b961000aa10, 0x5bb4cd0da09e1505, 0xf8c334f4493e14a4, 0x66eea66b0201404a]
+lemma bankDistinct5 : wireBank5.Nodup := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bankShort5 : Projection.search 4 wireBank5 = false := by
+  rw [← Projection.quickSearch_eq]
+  decide +kernel
+def wireBank6 : List Projection.W := [0x67eb9e1700c6a611, 0xfd776bf842001920, 0xb7d8b58f2039408e, 0x5ba440f3a11fe0d3]
+lemma bankDistinct6 : wireBank6.Nodup := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bankShort6 : Projection.search 4 wireBank6 = false := by
+  rw [← Projection.quickSearch_eq]
+  decide +kernel
+def wireBank7 : List Projection.W := [0xffffffff14094f95, 0xf77e3ee7a902f263, 0x9fefe5db5820b9ca, 0xfb9ddb7c0352b47c]
+lemma bankDistinct7 : wireBank7.Nodup := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bankShort7 : Projection.search 4 wireBank7 = false := by
+  rw [← Projection.quickSearch_eq]
+  decide +kernel
+def wireBank8 : List Projection.W := [0x8ddc4e1e10657e12, 0xff77fbe74c0800c4, 0x4acb255ba136a11b, 0x7fa89db80113dd28]
+lemma bankDistinct8 : wireBank8.Nodup := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bankShort8 : Projection.search 5 wireBank8 = false := by
+  rw [← Projection.quickSearch_eq]
+  decide +kernel
+def wireBank9 : List Projection.W := [0xa7d9b5f6c5592596, 0x5aff7ead62af322c, 0x59f6ea8fbdf0c88b, 0xb72ddff21e04dfe2, 0xed1ea97bdb1ea871]
+lemma bankDistinct9 : wireBank9.Nodup := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bankShort9 : Projection.search 6 wireBank9 = false := by
+  rw [← Projection.quickSearch_eq]
+  decide +kernel
+def wireBank10 : List Projection.W := [0xd7ffeea9ceefca20, 0x29a8bbf7a3a0b9f1, 0xfef77d5e12347c1e, 0x6b69d7ff7d4907cf, 0x9497bf82fd93b782]
+lemma bankDistinct10 : wireBank10.Nodup := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bankShort10 : Projection.search 6 wireBank10 = false := by
+  rw [← Projection.quickSearch_eq]
   decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
+def checkedBanks : List (Nat × List Projection.W) := [(3,wireBank0), (3,wireBank1), (2,wireBank2), (2,wireBank3), (3,wireBank4), (4,wireBank5), (4,wireBank6), (4,wireBank7), (5,wireBank8), (6,wireBank9), (6,wireBank10)]
+lemma checkedBankProof : ∀ d ∈ checkedBanks, d.2.Nodup ∧ Projection.search d.1 d.2 = false := by
+  intro d hd
+  simp only [checkedBanks,List.mem_cons,List.not_mem_nil,or_false] at hd
+  rcases hd with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact ⟨bankDistinct0,bankShort0⟩
+  · exact ⟨bankDistinct1,bankShort1⟩
+  · exact ⟨bankDistinct2,bankShort2⟩
+  · exact ⟨bankDistinct3,bankShort3⟩
+  · exact ⟨bankDistinct4,bankShort4⟩
+  · exact ⟨bankDistinct5,bankShort5⟩
+  · exact ⟨bankDistinct6,bankShort6⟩
+  · exact ⟨bankDistinct7,bankShort7⟩
+  · exact ⟨bankDistinct8,bankShort8⟩
+  · exact ⟨bankDistinct9,bankShort9⟩
+  · exact ⟨bankDistinct10,bankShort10⟩
+abbrev GradeSample := ℕ × ℕ × ℕ × Bool
+def getSampleBank (s : GradeSample) := checkedBanks.getD s.2.1 (0,[])
+def sampleOutput (b : Bool) : Projection.W := bif b then ~~~Projection.goal else Projection.goal
+def sampleEntry (s : GradeSample) := (s.1,(getSampleBank s).1+1)
+def goodSample (s : GradeSample) :=
+  decide (s.2.1 < checkedBanks.length) &&
+    (List.finRange 64).all (fun i => (mz s.1).testBit (Projection.atRow s.2.2.1 i)) &&
+    Projection.fitB s.2.2.1 (tz s.1) (sampleOutput s.2.2.2) &&
+    rawP.all (fun w => Projection.present s.2.2.1 (w &&& mz s.1) (getSampleBank s).2)
+lemma transferSample {s : GradeSample} (h : goodSample s = true) (t : ℕ) : HasGrade t (sampleEntry s) := by
+  simp only [goodSample,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨hi,mask⟩,bits⟩,initial⟩ := h
+  have mem : getSampleBank s ∈ checkedBanks := by
+    simp only [getSampleBank,List.getD_eq_getElem?_getD,List.getElem?_eq_getElem hi]
+    exact List.getElem_mem hi
+  obtain ⟨distinct,short⟩ := checkedBankProof _ mem
+  apply Projection.grade (c := s.2.2.1) (g := sampleOutput s.2.2.2) _ _ bits initial distinct short t
+  · exact fun i => List.all_eq_true.mp mask i (List.mem_finRange _)
+  · cases s.2.2.2 <;> simp [sampleOutput]
+def allSamples : List GradeSample := [(100,0,0x6d36db65b2d364b4d36592cb6d36db65b2d364b4d36592cb2410d10410490d14434492432410d10410490d1443449243,false), (104,0,0x5d35d75571d35474d35551c75d35d75571d35474d35551c71410d10410450d14434451431410d10410450d1443445143,false), (168,0,0x5d35d75971d35874d35961c75d35d75971d35874d35961c71820d20820860d24834861831820d20820860d2483486183,false), (176,0,0x3cb3cf38f1cb3872cb38e1c73cb3cf38f1cb3872cb38e1c71820ca0820860ca2832861831820ca0820860ca283286183,false), (296,0,0x5d55d75971d55875555961c75d55d75971d55875555961c7184154104106154505506185184154104106154505506185,false), (1064,0,0x5d55d75974d55935555964d35d55d75974d55935555964d3490454410412454511512491490454410412454511512491,false), (2120,0,0xdf3df7d779f3d67cf3d759e7df3df7d779f3d67cf3d759e79618f18618658f1c63c659639618f18618658f1c63c65963,false), (2180,0,0xef3efbebbaf3eabcf3ebaaebef3efbebbaf3eabcf3ebaaebaa28f28a28aa8f2ca3caaaa3aa28f28a28aa8f2ca3caaaa3,false), (2306,0,0xf75f7df3db75f2dd75f3cb6df75f7df3db75f2dd75f3cb6db2497492492c974d25d2cb25b2497492492c974d25d2cb25,false), (2561,0,0xfbafbef3ebbaf2eebaf3cbaefbafbef3ebbaf2eebaf3cbaeb28ab8a28a2cab8e2ae2cb2ab28ab8a28a2cab8e2ae2cb2a,false), (3073,0,0xfbafbef3edbaf36ebaf3cdb6fbafbef3edbaf36ebaf3cdb6d30cb8c30c34cb8e32e34d32d30cb8c30c34cb8e32e34d32,false), (3074,0,0xf79f7df3dd79f35e79f3cd75f79f7df3dd79f35e79f3cd75d30c78c30c34c78e31e34d31d30c78c30c34c78e31e34d31,false), (3076,0,0xef9efbebbcf9eb3e79ebacf3ef9efbebbcf9eb3e79ebacf3cb0c78c30c32c78e31e32cb1cb0c78c30c32c78e31e32cb1,false), (3080,0,0xdf5df7db7cf5db3d75db6cf3df5df7db7cf5db3d75db6cf3cb0c74c30c32c74d31d32cb1cb0c74c30c32c74d31d32cb1,false), (66,1,0xf6df79a79b75d69d55669559a55a59559775b6da79d6955944535106124934547196594d34dc7115137194d271961449,false), (80,1,0x490453452430cd0e394d8e53633658e58432493450cd8e59eba67bcfb6da6b9c72cb2e9a691c7ae7a472e9b472cf9ed,true), (514,1,0xf6df79a79b7cf29f1c669719a5ca5971977cb6da79f2971960c35822824934c638b2cb0d34de38318378b0d278b28609,false), (528,1,0xbedbeba6bb6eba9b8e2e938ba4ea4b38b3eeb6da6bba938b28c34a22824934c2aab2cb0d34daaa30a36ab0d26ab28289,false), (544,2,0x7dd75d65e6df7de7dc65c2ce38b71939e2d970e74b71b3d960868c21824834a24969a68d68d34d31a29860a34931a349,false), (768,3,0xb5d3de7afbdfffffbe7eef7c7bd7fe71c38ef2e74f3ad72d30c32c32c36c30d32c34c30c36c30db0db0db2c34d30d32c,false), (1536,3,0xe9e6dd77bedfffff7d7f9fbc77e7fd71c659f3979b67a73a6186386386b861a6386986186b861ae1ae1ae3869a61a638,false), (1026,4,0x75dd7c65d579f7c71965c71565555cd5cd59f3c719e79555474451531611454c34c78c71e34e34c58d11e34518e31454,false), (96,5,0x2df64f3d35c77d95474d564b54764b1dd4c72d964b54f4d514914324144914124d34d3510d10cd0cd0c525124344d445,false), (160,5,0x4df59b6c73cb7d638b1ce59338b5932de1cb4d659339b1ce29228348219228249a69a6860c60da0da0ca48648319a18a,false), (288,5,0x39f70f3d65c77dc54759570e54770e1dd58739c70e54f59514c14630450c14430d34d35419418d18d18531430650d505,false), (1056,5,0x65f71b6d55d37dc5935567195937194de55365c71959b55649849161051849061a69a69445445a45a45261461151a512,false), (2049,5,0xb20aa4938c3482acb4e32aaccb4aacd22e34b2aaacca4e32daedbcbbeeaedbeba69a69baf3af26f26f36bbabbcea6eb6,true), (2050,5,0xb20968a34c38825c78d3196cc7896ce21d38b2596cc68d31e6de7cb7dd6de7db69a69a75f35f29f29f39b75b7cd69d79,true), (2052,5,0xaa08e8a32c38823c78cb18eac788eae21cb8aa38eac68cb1e6be7aafbcebe7bae9a69a73eb3ea9ea9eb9af3aface9cf9,true), (2056,5,0x9608e4931c34823cb4c728e5cb48e5d22c749638e5ca4c72da7db59f7ce7db79e69a69b3d73d66d66d769f39f5ce6cf6,true), (68,6,0x66b6f9a5bcfbcdbad94e92cb4e96532d32d9e69a6b653cf3849c410412610c3471c638f18f18c92430c9c61263451c63,false), (132,6,0xa9288a6a20c20e24aa8dacb28daaa3ca3caa29a692aa30c36fa2fbefbe9bcf3acb2d34cb4cb4faeb3cfa2dbe93aeb2d3,true), (136,6,0x5a75f6997cf7cd79d64e61c74e65931d31d6da69a7593cf3886c820821a20c34b2ca38f28f28c61830c6ca21a3492ca3,false), (144,6,0x3a73ee98faefacf9ce2e61c72e638b1cb1ceba69a738baeb886a820821a20c32aaaa38ea8ea8c61830c6aa21a328aaa3,false), (257,6,0x5ae7b699ef3ef1eb9672638e72659c39c396da69ae59cf3c906d041041a430c534d2cb34b34b0618c306d241ac514d2c,false), (258,6,0x94c905364504524325d0db2cd0d974b34b2514d34c97451476d57df7db5df3cd5555c71571572db7cf2d55db5cd7555c,true), (264,6,0x5a75f6997d77d579d65661c75665951d51d6da69a7595d75906d041041a4145534d25974974946185146d241a5514d25,false), (513,6,0xa98a0a6a830832862ab1ae38b1aaace2ce2a29a698aac30c7ba3befbee9ef3cb8e39c70e70e73aebcf3a39ee9cbae39c,true), (1025,6,0xc98c126b0510530632d1ae38d1acb4e34e3249a698cb45147ba5befbee9ef3cd9659c71671673aebcf3a59ee9cdb659c,true), (1028,6,0xc98c126b0450470632c5ae38c5acb1e31e3249a698cb14516fa4fbefbe9be79cd34d965365367aeb9e7a4dbe99cf34d9,true), (36,7,0x6d34db64b6db64b2d36db2d96592d34cb4d92db4d96532cb08808928141201021004048168369a2510c925a491611283,false), (48,7,0x3cb2cf3873cf3871cb3cf1ce38e1cb2c72ce1cf2ce38b1c704404614220900810808024234334d18a0c618d24a30a143,false), (2112,7,0x8659618f18618f1c65861c638e3c65971963c619638e5c71f7bf73e77bedfefeefdffb77a75a69ce7d73ce9b67ae7e75,true), (2176,7,0x8aaaa28f28a28f2caa8a2ca38e3caaab2aa3ca2aa38eacb2fb7fb3dbbbeefefdefeffbbb9ba9a6cebeb3ce6bab9ebdba,true), (2304,7,0x92cb24974924974d2c924d25965d2cb34b25d24b2596cd34fb7fb5dbdbeefefdeff7fbbd9bc9a6d6df35d66bad9eddbc,true), (2560,7,0xa2cb28ab8a28ab8e2ca28e2aaaae2cb38b2ae28b2aaace38f7bf7ae7ebedfefeeffbfb7ea7ca69eaef3aea9b6eaeee7c,true), (272,8,0x1ee9a6be7ba7b4f987b4738e9873a69ed1ee98e9adb473ce30630518612c10536c18db25b2536596516c18690db0634c,false), (516,8,0x2f9a69eebe6be9ba4be8b659a4b669afa2f9a59a7ae8b6d960960a24923820a6b825ae2ae2a6aaaaa2b8249a1ae09698,false), (129,8,0x3b69a6faedaee9e98ee8e59698e5a6bba3b69969bae8e79648648a1860b208a6b219acaacaa6aaaaa2b218689ac86692,false), (16,9,0xa66a4e9a92ed1c73a7aee98bb4e9cbb8b3a93e9ae9987b669631acb0daa51851a58ea883b0c8cab09289368aa1183364,false), (512,9,0x35a36a68db09e38a9830a6ac26a62c2aca8da0d30d6b825a65ce8b2e9399eb9e9970e7bc2eb72e2edbada4f39debca5b,true), (2,10,0xa59729729655b59769569a79d59b7cb79d7cd5c55c65cf15971d38c71374951368449871949b2c378c74d1414c618e14,false), (64,10,0x3658cd8cd97126584dc4d345465243245443463c639630f16554c7555a53675a4fd6d75566d2cba475534f3e6b9e71f3,true)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f5 : firstRunner 12 2 firstGate5.1 firstGate5.2 = false := by
-  rw [fromFirstEq 2 firstGate5, ← skipSecondEq 2 row5 (transferBank 2 bankSafe2 row5 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f6 : firstRunner 12 2 firstGate6.1 firstGate6.2 = false := by
-  rw [fromFirstEq 2 firstGate6, ← skipSecondEq 2 row6 (transferBank 2 bankSafe2 row6 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f7 : firstRunner 12 2 firstGate7.1 firstGate7.2 = false := by
-  rw [fromFirstEq 2 firstGate7, ← skipSecondEq 2 row7 (transferBank 2 bankSafe2 row7 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f8 : firstRunner 12 2 firstGate8.1 firstGate8.2 = false := by
-  rw [fromFirstEq 2 firstGate8, ← skipSecondEq 2 row8 (transferBank 2 bankSafe2 row8 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f9 : firstRunner 12 2 firstGate9.1 firstGate9.2 = false := by
-  rw [fromFirstEq 2 firstGate9, ← skipSecondEq 2 row9 (transferBank 2 bankSafe2 row9 (by decide +kernel))]
-  decide +kernel
+lemma allSamplesOk : allSamples.all goodSample = true := by decide +kernel
+lemma sampleRows (t : ℕ) {e : ℕ × ℕ} (he : e ∈ allSamples.map sampleEntry) : HasGrade t e := by
+  obtain ⟨s,hs,rfl⟩ := List.mem_map.mp he
+  exact transferSample (List.all_eq_true.mp allSamplesOk s hs) t
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
+def cheapFaces : List Nat := [512, 64, 16, 2, 2560, 2304, 2176, 2112, 2056, 2052, 2050, 2049, 1536, 1056, 1028, 1026, 1025, 768, 544, 528, 516, 514, 513, 288, 272, 264, 258, 257, 160, 144, 136, 132, 129, 96, 80, 68, 66, 48, 36, 3080, 3076, 3074, 3073, 2561, 2306, 2180, 2120, 1064, 296, 176, 168, 104, 100]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f10 : firstRunner 12 2 firstGate10.1 firstGate10.2 = false := by
-  rw [fromFirstEq 2 firstGate10, ← skipSecondEq 2 row10 (transferBank 2 bankSafe2 row10 (by decide +kernel))]
+lemma cheaplyCovered : rootCuts.all (fun e => !(cheapFaces.contains e.1) || (allSamples.map sampleEntry).contains e) = true := by decide +kernel
+def mixedRow (t : ℕ) (e : ℕ × ℕ) := if cheapFaces.contains e.1 then e else gradedRow t e
+def mixedCuts (t : ℕ) := rootCuts.map (mixedRow t)
+lemma liftMixed (t : ℕ) (weak : ∀ e ∈ rootCuts.map (gradedRow t), HasGrade t e) :
+    ∀ v ∈ mixedCuts t, HasGrade t v := by
+  intro v hv
+  obtain ⟨e,he,rfl⟩ := List.mem_map.mp hv
+  unfold mixedRow
+  split
+  next hc =>
+    apply sampleRows t
+    have h := List.all_eq_true.mp cheaplyCovered e he
+    apply List.contains_iff_mem.mp
+    change (!(cheapFaces.contains e.1) || (allSamples.map sampleEntry).contains e) = true at h
+    rw [hc] at h
+    exact h
+  next => exact weak _ (List.mem_map.mpr ⟨e,he,rfl⟩)
+def hybridBudget2 : ℕ := 0x5ef7bdef7bdef7bdef6adaf6bdab6b5ad6b5ab6b5eb7c62d7b5b16b5ad6b5ad5a5294a5294a5294
+noncomputable def mixedRunner2 (H ph : ℕ) : Bool := anySub (pos 2) pairMask initialPool 0 (fun v => BinarySearch.startv pairMask initialMask faceGuard hybridBudget2 13 2 0 H ph v)
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma hybridEq2 (H ph : ℕ) : BinarySearch.chk [] (mixedCuts 2) 0 13 2 H ph = mixedRunner2 H ph := by
+  unfold BinarySearch.chk
+  simp only [frc_eq,st_eq]
+  rfl
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma mixedNo2_0 : BinarySearch.chk [] (mixedCuts 2) 0 13 2 15 0 = false := by
+  rw [hybridEq2]
   decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f11 : firstRunner 12 2 firstGate11.1 firstGate11.2 = false := by
-  rw [fromFirstEq 2 firstGate11, ← skipSecondEq 2 row11 (transferBank 2 bankSafe2 row11 (by decide +kernel))]
+lemma mixedNo2_1 : BinarySearch.chk [] (mixedCuts 2) 0 13 2 240 0 = false := by
+  rw [hybridEq2]
   decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f12 : firstRunner 12 2 firstGate12.1 firstGate12.2 = false := by
-  rw [fromFirstEq 2 firstGate12, ← skipSecondEq 2 row12 (transferBank 2 bankSafe2 row12 (by decide +kernel))]
+lemma mixedNo2_2 : BinarySearch.chk [] (mixedCuts 2) 0 13 2 3840 0 = false := by
+  rw [hybridEq2]
   decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f13 : firstRunner 12 2 firstGate13.1 firstGate13.2 = false := by
-  rw [fromFirstEq 2 firstGate13, ← skipSecondEq 2 row13 (transferBank 2 bankSafe2 row13 (by decide +kernel))]
+lemma mixedNo2_3 : BinarySearch.chk [] (mixedCuts 2) 0 13 2 61440 0 = false := by
+  rw [hybridEq2]
   decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f14 : firstRunner 12 2 firstGate14.1 firstGate14.2 = false := by
-  rw [fromFirstEq 2 firstGate14, ← skipSecondEq 2 row14 (transferBank 2 bankSafe2 row14 (by decide +kernel))]
-  decide +kernel
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f15 : firstRunner 12 2 firstGate15.1 firstGate15.2 = false := by
-  rw [fromFirstEq 2 firstGate15, ← skipSecondEq 2 row15 (transferBank 2 bankSafe2 row15 (by decide +kernel))]
+lemma mixedNo2_4 : BinarySearch.chk [] (mixedCuts 2) 0 13 2 983040 0 = false := by
+  rw [hybridEq2]
   decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f16 : firstRunner 12 2 firstGate16.1 firstGate16.2 = false := by
-  rw [fromFirstEq 2 firstGate16, ← skipSecondEq 2 row16 (transferBank 2 bankSafe2 row16 (by decide +kernel))]
+lemma mixedNo2_5 : BinarySearch.chk [] (mixedCuts 2) 0 13 2 15728640 0 = false := by
+  rw [hybridEq2]
   decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f17 : firstRunner 12 2 firstGate17.1 firstGate17.2 = false := by
-  rw [fromFirstEq 2 firstGate17, ← skipSecondEq 2 row17 (transferBank 2 bankSafe2 row17 (by decide +kernel))]
+lemma mixedNo2_6 : BinarySearch.chk [] (mixedCuts 2) 0 13 2 117440512 0 = false := by
+  rw [hybridEq2]
   decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f18 : firstRunner 12 2 firstGate18.1 firstGate18.2 = false := by
-  rw [fromFirstEq 2 firstGate18, ← skipSecondEq 2 row18 (transferBank 2 bankSafe2 row18 (by decide +kernel))]
+lemma mixedNo2_7 : BinarySearch.chk [] (mixedCuts 2) 0 13 2 0 1 = false := by
+  rw [hybridEq2]
   decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f19 : firstRunner 12 2 firstGate19.1 firstGate19.2 = false := by
-  rw [fromFirstEq 2 firstGate19, ← skipSecondEq 2 row19 (transferBank 2 bankSafe2 row19 (by decide +kernel))]
-  decide +kernel
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f20 : firstRunner 12 2 firstGate20.1 firstGate20.2 = false := by
-  rw [fromFirstEq 2 firstGate20, ← skipSecondEq 2 row20 (transferBank 2 bankSafe2 row20 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f21 : firstRunner 12 2 firstGate21.1 firstGate21.2 = false := by
-  rw [fromFirstEq 2 firstGate21, ← skipSecondEq 2 row21 (transferBank 2 bankSafe2 row21 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f22 : firstRunner 12 2 firstGate22.1 firstGate22.2 = false := by
-  rw [fromFirstEq 2 firstGate22, ← skipSecondEq 2 row22 (transferBank 2 bankSafe2 row22 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f23 : firstRunner 12 2 firstGate23.1 firstGate23.2 = false := by
-  rw [fromFirstEq 2 firstGate23, ← skipSecondEq 2 row23 (transferBank 2 bankSafe2 row23 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f24 : firstRunner 12 2 firstGate24.1 firstGate24.2 = false := by
-  rw [fromFirstEq 2 firstGate24, ← skipSecondEq 2 row24 (transferBank 2 bankSafe2 row24 (by decide +kernel))]
-  decide +kernel
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f25 : firstRunner 12 2 firstGate25.1 firstGate25.2 = false := by
-  rw [fromFirstEq 2 firstGate25, ← skipSecondEq 2 row25 (transferBank 2 bankSafe2 row25 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f26 : firstRunner 12 2 firstGate26.1 firstGate26.2 = false := by
-  rw [fromFirstEq 2 firstGate26, ← skipSecondEq 2 row26 (transferBank 2 bankSafe2 row26 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f27 : firstRunner 12 2 firstGate27.1 firstGate27.2 = false := by
-  rw [fromFirstEq 2 firstGate27, ← skipSecondEq 2 row27 (transferBank 2 bankSafe2 row27 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f28 : firstRunner 12 2 firstGate28.1 firstGate28.2 = false := by
-  rw [fromFirstEq 2 firstGate28, ← skipSecondEq 2 row28 (transferBank 2 bankSafe2 row28 (by decide +kernel))]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b2f29 : firstRunner 12 2 firstGate29.1 firstGate29.2 = false := by
-  rw [fromFirstEq 2 firstGate29, ← skipSecondEq 2 row29 (transferBank 2 bankSafe2 row29 (by decide +kernel))]
-  decide +kernel
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-lemma firstGood2 : ∀ b ∈ firstCases, firstRunner 12 2 b.1 b.2 = false := by
-  intro b hb
-  simp only [firstCases, List.mem_cons, List.not_mem_nil, or_false] at hb
-  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact b2f0
-  · exact b2f1
-  · exact b2f2
-  · exact b2f3
-  · exact b2f4
-  · exact b2f5
-  · exact b2f6
-  · exact b2f7
-  · exact b2f8
-  · exact b2f9
-  · exact b2f10
-  · exact b2f11
-  · exact b2f12
-  · exact b2f13
-  · exact b2f14
-  · exact b2f15
-  · exact b2f16
-  · exact b2f17
-  · exact b2f18
-  · exact b2f19
-  · exact b2f20
-  · exact b2f21
-  · exact b2f22
-  · exact b2f23
-  · exact b2f24
-  · exact b2f25
-  · exact b2f26
-  · exact b2f27
-  · exact b2f28
-  · exact b2f29
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma excludeFirst2 : BinarySearch.chk [] signedCuts2 0 13 2 FF 0 = false := by
-  have eq : BinarySearch.rootCached (BinarySearch.look pairMask initialMask faceGuard 13) firstRunner [] signedCuts2 0 13 2 FF 0 = BinarySearch.chk [] signedCuts2 0 13 2 FF 0 := BinarySearch.rootCached_self [] signedCuts2 0 13 2 FF 0
-  rw [← eq, ← skipFirstEq 2 firstCases firstGood2]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma excludeUnaryFirst2 : BinarySearch.chk [] signedCuts2 0 13 2 0 1 = false := by
-  rw [packedEq2]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
 lemma invalidMin2 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 2 S) : False := by
-  apply BinarySearch.rejectMinimum (Q := signedCuts2) (Z := 0) (L := 14) (by decide +kernel) (by decide) hk signedBounds2 sw hl lower [(FF,0),(0,1)] (by decide +kernel)
-  intro p hp
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
-  rcases hp with rfl | rfl
-  · exact excludeFirst2
-  · exact excludeUnaryFirst2
-
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
+  apply BinarySearch.rejectMinimum (Q := mixedCuts 2) (Z := 0) (L := 14) (by decide +kernel) (by decide) hk (liftMixed 2 signedBounds2) sw hl lower [(15,0), (240,0), (3840,0), (61440,0), (983040,0), (15728640,0), (117440512,0), (0,1)] (by decide +kernel)
+  intro a ha
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ha
+  rcases ha with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  · exact mixedNo2_0
+  · exact mixedNo2_1
+  · exact mixedNo2_2
+  · exact mixedNo2_3
+  · exact mixedNo2_4
+  · exact mixedNo2_5
+  · exact mixedNo2_6
+  · exact mixedNo2_7
+def hybridBudget3 : ℕ := 0x5ad6b5ad6b5ad6b5ad5ad6d5b5695ad6b5ad695ada96bdeb6ad6f5ad6b5ad6b5a4e949d274a4e94
+noncomputable def mixedRunner3 (H ph : ℕ) : Bool := anySub (pos 3) pairMask initialPool 0 (fun v => BinarySearch.startv pairMask initialMask faceGuard hybridBudget3 13 3 0 H ph v)
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b3f0 : firstRunner 12 3 firstGate0.1 firstGate0.2 = false := by decide +kernel
+lemma hybridEq3 (H ph : ℕ) : BinarySearch.chk [] (mixedCuts 3) 0 13 3 H ph = mixedRunner3 H ph := by
+  unfold BinarySearch.chk
+  simp only [frc_eq,st_eq]
+  rfl
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b3f1 : firstRunner 12 3 firstGate1.1 firstGate1.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f2 : firstRunner 12 3 firstGate2.1 firstGate2.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f3 : firstRunner 12 3 firstGate3.1 firstGate3.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f4 : firstRunner 12 3 firstGate4.1 firstGate4.2 = false := by decide +kernel
-
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f5 : firstRunner 12 3 firstGate5.1 firstGate5.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f6 : firstRunner 12 3 firstGate6.1 firstGate6.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f7 : firstRunner 12 3 firstGate7.1 firstGate7.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f8 : firstRunner 12 3 firstGate8.1 firstGate8.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f9 : firstRunner 12 3 firstGate9.1 firstGate9.2 = false := by decide +kernel
-
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f10 : firstRunner 12 3 firstGate10.1 firstGate10.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f11 : firstRunner 12 3 firstGate11.1 firstGate11.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f12 : firstRunner 12 3 firstGate12.1 firstGate12.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f13 : firstRunner 12 3 firstGate13.1 firstGate13.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f14 : firstRunner 12 3 firstGate14.1 firstGate14.2 = false := by decide +kernel
-
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f15 : firstRunner 12 3 firstGate15.1 firstGate15.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f16 : firstRunner 12 3 firstGate16.1 firstGate16.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f17 : firstRunner 12 3 firstGate17.1 firstGate17.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f18 : firstRunner 12 3 firstGate18.1 firstGate18.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f19 : firstRunner 12 3 firstGate19.1 firstGate19.2 = false := by decide +kernel
-
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f20 : firstRunner 12 3 firstGate20.1 firstGate20.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f21 : firstRunner 12 3 firstGate21.1 firstGate21.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f22 : firstRunner 12 3 firstGate22.1 firstGate22.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f23 : firstRunner 12 3 firstGate23.1 firstGate23.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f24 : firstRunner 12 3 firstGate24.1 firstGate24.2 = false := by decide +kernel
-
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f25 : firstRunner 12 3 firstGate25.1 firstGate25.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f26 : firstRunner 12 3 firstGate26.1 firstGate26.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f27 : firstRunner 12 3 firstGate27.1 firstGate27.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f28 : firstRunner 12 3 firstGate28.1 firstGate28.2 = false := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma b3f29 : firstRunner 12 3 firstGate29.1 firstGate29.2 = false := by decide +kernel
-
-end PEqualNP.Outside.L_meta_48360
-
-namespace PEqualNP.Outside.L_meta_48360
-lemma firstGood3 : ∀ b ∈ firstCases, firstRunner 12 3 b.1 b.2 = false := by
-  intro b hb
-  simp only [firstCases, List.mem_cons, List.not_mem_nil, or_false] at hb
-  rcases hb with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact b3f0
-  · exact b3f1
-  · exact b3f2
-  · exact b3f3
-  · exact b3f4
-  · exact b3f5
-  · exact b3f6
-  · exact b3f7
-  · exact b3f8
-  · exact b3f9
-  · exact b3f10
-  · exact b3f11
-  · exact b3f12
-  · exact b3f13
-  · exact b3f14
-  · exact b3f15
-  · exact b3f16
-  · exact b3f17
-  · exact b3f18
-  · exact b3f19
-  · exact b3f20
-  · exact b3f21
-  · exact b3f22
-  · exact b3f23
-  · exact b3f24
-  · exact b3f25
-  · exact b3f26
-  · exact b3f27
-  · exact b3f28
-  · exact b3f29
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma excludeFirst3 : BinarySearch.chk [] signedCuts3 0 13 3 FF 0 = false := by
-  have eq : BinarySearch.rootCached (BinarySearch.look pairMask initialMask faceGuard 13) firstRunner [] signedCuts3 0 13 3 FF 0 = BinarySearch.chk [] signedCuts3 0 13 3 FF 0 := BinarySearch.rootCached_self [] signedCuts3 0 13 3 FF 0
-  rw [← eq, ← skipFirstEq 3 firstCases firstGood3]
+lemma mixedNo3_0 : BinarySearch.chk [] (mixedCuts 3) 0 13 3 FF 1 = false := by
+  rw [hybridEq3]
   decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma excludeUnaryFirst3 : BinarySearch.chk [] signedCuts3 0 13 3 0 1 = false := by
-  rw [packedEq3]
-  decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
 lemma invalidMin3 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 3 S) : False := by
-  apply BinarySearch.rejectMinimum (Q := signedCuts3) (Z := 0) (L := 14) (by decide +kernel) (by decide) hk signedBounds3 sw hl lower [(FF,0),(0,1)] (by decide +kernel)
-  intro p hp
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
-  rcases hp with rfl | rfl
-  · exact excludeFirst3
-  · exact excludeUnaryFirst3
-
+  apply BinarySearch.rejectMinimum (Q := mixedCuts 3) (Z := 0) (L := 14) (by decide +kernel) (by decide) hk (liftMixed 3 signedBounds3) sw hl lower [(FF,1)] (by decide +kernel)
+  intro a ha
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ha
+  subst a
+  exact mixedNo3_0
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
