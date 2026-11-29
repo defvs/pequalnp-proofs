@@ -4345,118 +4345,7 @@ lemma allCuts : ∀ e ∈ rootCuts, Imp [] e.1 e.2 := by
   exact (List.all_eq_true.mp (show rootCuts.all (fun x => cuts3.contains x) = true by decide +kernel) e he |> List.contains_iff_mem.mp)
 end PEqualNP.Outside.L_meta_48360
 
-namespace PEqualNP.Outside.L_meta_48360
-def floorParts : List (ℕ × ℕ × ℕ) := [(0, 0xf, 0), (0, 0xf0, 0), (0, 0xf00, 0), (0, 0xf000, 0), (0, 0xf0000, 0), (0, 0xf00000, 0), (0, 0x7000000, 0), (0, 0x0, 1), (1, 0xf, 0), (1, 0xf0, 0), (1, 0xf00, 0), (1, 0xf000, 0), (1, 0xf0000, 0), (1, 0xf00000, 0), (1, 0x7000000, 0), (1, 0x0, 1), (2, 0xf, 0), (2, 0xf0, 0), (2, 0xf00, 0), (2, 0xf000, 0), (2, 0xf0000, 0), (2, 0xf00000, 0), (2, 0x7000000, 0), (2, 0x0, 1), (3, 0x7ffffff, 1), (4, 0x7ffffff, 1), (5, 0x7ffffff, 1), (6, 0x7ffffff, 1), (7, 0x7ffffff, 1), (8, 0x7ffffff, 1), (9, 0x7ffffff, 1), (10, 0x7ffffff, 1), (11, 0x7ffffff, 1), (12, 0x7ffffff, 1)]
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece0 : okS rootCuts 0 12 (0, 0xf, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece1 : okS rootCuts 0 12 (0, 0xf0, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece2 : okS rootCuts 0 12 (0, 0xf00, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece3 : okS rootCuts 0 12 (0, 0xf000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece4 : okS rootCuts 0 12 (0, 0xf0000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece5 : okS rootCuts 0 12 (0, 0xf00000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece6 : okS rootCuts 0 12 (0, 0x7000000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece7 : okS rootCuts 0 12 (0, 0x0, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece8 : okS rootCuts 0 12 (1, 0xf, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece9 : okS rootCuts 0 12 (1, 0xf0, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece10 : okS rootCuts 0 12 (1, 0xf00, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece11 : okS rootCuts 0 12 (1, 0xf000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece12 : okS rootCuts 0 12 (1, 0xf0000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece13 : okS rootCuts 0 12 (1, 0xf00000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece14 : okS rootCuts 0 12 (1, 0x7000000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece15 : okS rootCuts 0 12 (1, 0x0, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece16 : okS rootCuts 0 12 (2, 0xf, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece17 : okS rootCuts 0 12 (2, 0xf0, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece18 : okS rootCuts 0 12 (2, 0xf00, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece19 : okS rootCuts 0 12 (2, 0xf000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece20 : okS rootCuts 0 12 (2, 0xf0000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece21 : okS rootCuts 0 12 (2, 0xf00000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece22 : okS rootCuts 0 12 (2, 0x7000000, 0) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece23 : okS rootCuts 0 12 (2, 0x0, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece24 : okS rootCuts 0 12 (3, 0x7ffffff, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece25 : okS rootCuts 0 12 (4, 0x7ffffff, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece26 : okS rootCuts 0 12 (5, 0x7ffffff, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece27 : okS rootCuts 0 12 (6, 0x7ffffff, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece28 : okS rootCuts 0 12 (7, 0x7ffffff, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece29 : okS rootCuts 0 12 (8, 0x7ffffff, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece30 : okS rootCuts 0 12 (9, 0x7ffffff, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece31 : okS rootCuts 0 12 (10, 0x7ffffff, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece32 : okS rootCuts 0 12 (11, 0x7ffffff, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma checkedFloorPiece33 : okS rootCuts 0 12 (12, 0x7ffffff, 1) = true := by decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-lemma iroot : Imp [] 0 13 := by
-  apply imp_run floorParts allCuts (by decide +kernel)
-  change floorParts.all (okS rootCuts 0 12) = true
-  simp only [floorParts, List.all_cons, List.all_nil, Bool.and_eq_true, and_true]
-  exact ⟨checkedFloorPiece0, checkedFloorPiece1, checkedFloorPiece2, checkedFloorPiece3, checkedFloorPiece4, checkedFloorPiece5, checkedFloorPiece6, checkedFloorPiece7, checkedFloorPiece8, checkedFloorPiece9, checkedFloorPiece10, checkedFloorPiece11, checkedFloorPiece12, checkedFloorPiece13, checkedFloorPiece14, checkedFloorPiece15, checkedFloorPiece16, checkedFloorPiece17, checkedFloorPiece18, checkedFloorPiece19, checkedFloorPiece20, checkedFloorPiece21, checkedFloorPiece22, checkedFloorPiece23, checkedFloorPiece24, checkedFloorPiece25, checkedFloorPiece26, checkedFloorPiece27, checkedFloorPiece28, checkedFloorPiece29, checkedFloorPiece30, checkedFloorPiece31, checkedFloorPiece32, checkedFloorPiece33⟩
-end PEqualNP.Outside.L_meta_48360
+
 
 namespace PEqualNP.Outside.L_meta_48360
 variable {R : ℕ → ℕ}
@@ -6193,95 +6082,6 @@ theorem fanInTwo_of {gates : List Gate} {o : ℕ}
   intro g hg; obtain ⟨ho, hl⟩ := h g hg
   exact ⟨by simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using ho, hl⟩
 
-lemma ex_sol_not {T : ℕ} (m : ℕ) (gs : List Gate) : ∀ (w : List ℕ) (S : Set ℕ),
-    (∀ x ∈ w, x ∈ S) → 0 ∈ S → m ∈ S →
-    (∀ g ∈ gs, g.op ∈ ({GateOp.and, GateOp.or, GateOp.not} : Set GateOp) ∧ g.inputs.length ≤ 2) →
-    (∃ g ∈ gs, g.op = GateOp.not) →
-    (∃ i, (ex m gs w).getD i 0 = T) →
-    Sol Z0 m T (gs.length - 1) S ∨ ∃ t, 1 ≤ t ∧ ∃ S0 : Finset ℕ, (S0 : Set ℕ) ⊆ S ∧ Live Z0 m T gs.length t S0 := by
-  induction gs with
-  | nil => intro _ _ _ _ _ _ hnot; simp at hnot
-  | cons g gs ih =>
-    intro w S hw h0 hm hg hnot hT
-    have hgs := fun x hx => hg x (List.mem_cons_of_mem _ hx)
-    have rd := fun i => getD_mem hw h0 i
-    have hwm_stay : gv m w g ∈ S → ∀ x ∈ w ++ [gv m w g], x ∈ S := fun h x hx => by
-      simp only [List.mem_append, List.mem_singleton] at hx; rcases hx with hx | rfl; exact hw x hx; exact h
-    have hwm_ins : ∀ x ∈ w ++ [gv m w g], x ∈ insert (gv m w g) S := fun x hx => by
-      simp only [List.mem_append, List.mem_singleton] at hx; rcases hx with hx | rfl; exact Or.inr (hw x hx); exact Or.inl rfl
-    obtain ⟨hop, hlen⟩ := hg g List.mem_cons_self
-    obtain ⟨o, l⟩ := g
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hop
-    rcases hop with rfl | rfl | rfl
-    · have hnot' : ∃ g' ∈ gs, g'.op = GateOp.not := by
-        rcases hnot with ⟨g', hg', ho⟩; simp only [List.mem_cons] at hg'; rcases hg' with rfl | hg'; simp at ho; exact ⟨g', hg', ho⟩
-      match l with
-      | [] => exact Or.inl (ex_sol m gs (w ++ [gv m w ⟨.and, []⟩]) S (hwm_stay hm) h0 hm hgs hT)
-      | [i] => exact Or.inl (ex_sol m gs (w ++ [gv m w ⟨.and, [i]⟩]) S (hwm_stay (rd i)) h0 hm hgs hT)
-      | i :: j :: _ =>
-        rcases ih (w ++ [gv m w ⟨.and, i :: j :: _⟩]) (insert (op false (w.getD i 0) (w.getD j 0)) S) hwm_ins (Or.inr h0) (Or.inr hm) hgs hnot' hT with hs | ⟨t, ht, S1, hS1, hl1⟩
-        · exact Or.inl ((Sol.bi (d := false) (rd i) (rd j) (al0 _ _ _) hs).mono (by cases gs <;> simp at hnot' ⊢) subset_rfl)
-        · by_cases hz : op false (w.getD i 0) (w.getD j 0) ∈ S1
-          · by_cases hab : w.getD i 0 = w.getD j 0
-            · have hsub : (S1 : Set ℕ) ⊆ S := fun x hx => (hS1 hx).elim (fun e => by subst e; rw [hab, op_self]; exact rd j) id
-              exact Or.inl (hl1.sol.mono le_rfl hsub)
-            · refine Or.inr ⟨t, ht, insert (w.getD i 0) (insert (w.getD j 0) (S1.erase (op false (w.getD i 0) (w.getD j 0)))), ?_, Live.bi hab (al0 _ _ _) (by rwa [Finset.insert_erase hz])⟩
-              intro x hx; simp at hx; rcases hx with rfl | rfl | ⟨h1, h2⟩; exact rd i; exact rd j; exact (hS1 h1).resolve_left h2
-          · exact Or.inl (hl1.sol.mono le_rfl (fun x hx => (hS1 hx).resolve_left (fun e => hz (e ▸ hx))))
-    · have hnot' : ∃ g' ∈ gs, g'.op = GateOp.not := by
-        rcases hnot with ⟨g', hg', ho⟩; simp only [List.mem_cons] at hg'; rcases hg' with rfl | hg'; simp at ho; exact ⟨g', hg', ho⟩
-      match l with
-      | [] => exact Or.inl (ex_sol m gs (w ++ [gv m w ⟨.or, []⟩]) S (hwm_stay h0) h0 hm hgs hT)
-      | [i] => exact Or.inl (ex_sol m gs (w ++ [gv m w ⟨.or, [i]⟩]) S (hwm_stay (rd i)) h0 hm hgs hT)
-      | i :: j :: _ =>
-        rcases ih (w ++ [gv m w ⟨.or, i :: j :: _⟩]) (insert (op true (w.getD i 0) (w.getD j 0)) S) hwm_ins (Or.inr h0) (Or.inr hm) hgs hnot' hT with hs | ⟨t, ht, S1, hS1, hl1⟩
-        · exact Or.inl ((Sol.bi (d := true) (rd i) (rd j) (al0 _ _ _) hs).mono (by cases gs <;> simp at hnot' ⊢) subset_rfl)
-        · by_cases hz : op true (w.getD i 0) (w.getD j 0) ∈ S1
-          · by_cases hab : w.getD i 0 = w.getD j 0
-            · have hsub : (S1 : Set ℕ) ⊆ S := fun x hx => (hS1 hx).elim (fun e => by subst e; rw [hab, op_self]; exact rd j) id
-              exact Or.inl (hl1.sol.mono le_rfl hsub)
-            · refine Or.inr ⟨t, ht, insert (w.getD i 0) (insert (w.getD j 0) (S1.erase (op true (w.getD i 0) (w.getD j 0)))), ?_, Live.bi hab (al0 _ _ _) (by rwa [Finset.insert_erase hz])⟩
-              intro x hx; simp at hx; rcases hx with rfl | rfl | ⟨h1, h2⟩; exact rd i; exact rd j; exact (hS1 h1).resolve_left h2
-          · exact Or.inl (hl1.sol.mono le_rfl (fun x hx => (hS1 hx).resolve_left (fun e => hz (e ▸ hx))))
-    · match l with
-      | [] => exact Or.inl (ex_sol m gs (w ++ [gv m w ⟨.not, []⟩]) S (hwm_stay hm) h0 hm hgs hT)
-      | i :: _ =>
-        have go := ex_sol m gs (w ++ [gv m w ⟨.not, i :: _⟩]) (insert (w.getD i 0 ^^^ m) S) hwm_ins (Or.inr h0) (Or.inr hm) hgs hT
-        obtain ⟨k, hk, t, S1, hS1, hl1⟩ := go.live
-        by_cases hz : w.getD i 0 ^^^ m ∈ S1
-        · have hsub : ((insert (w.getD i 0) (S1.erase (w.getD i 0 ^^^ m)) : Finset ℕ) : Set ℕ) ⊆ S := by
-            intro x hx; simp at hx; rcases hx with rfl | ⟨h1, h2⟩; exact rd i; exact (hS1 h1).resolve_left h2
-          have hlu : Live Z0 m T (k + 1) (t + 1) (insert (w.getD i 0) (S1.erase (w.getD i 0 ^^^ m))) := Live.un (by rwa [Finset.insert_erase hz])
-          by_cases hkeq : k = gs.length
-          · subst hkeq; exact Or.inr ⟨t + 1, by omega, _, hsub, hlu⟩
-          · exact Or.inl (hlu.sol.mono (by simp; omega) hsub)
-        · exact Or.inl (hl1.sol.mono (by simp; omega) (fun x hx => (hS1 hx).resolve_left (fun e => hz (e ▸ hx))))
-
-theorem bridge_not (gates : List Gate) (o : ℕ) (hD : FanInTwo ⟨gates, o⟩) (hnot : ∃ g ∈ gates, g.op = GateOp.not)
-    (hf : ∀ y : Fin 6 → Bool, Circuit.eval ⟨gates, o⟩ (List.ofFn y) = f y) :
-    Sol Z0 (mz 0) (tz 0) (gates.length - 1) (C (mz 0) (WZ [] 0)) ∨
-    ∃ t, 1 ≤ t ∧ ∃ S0 : Finset ℕ, (S0 : Set ℕ) ⊆ C (mz 0) (WZ [] 0) ∧ Live Z0 (mz 0) (tz 0) gates.length t S0 := by
-  let row : ℕ → Fin 6 → Bool := fun k v => (inputWords.getD v.val 0).testBit k
-  let init : List ℕ := inputWords.map (· &&& mz 0)
-  have hinit_sub : ∀ x ∈ init, x &&& mz 0 = x := by intro x hx; simp only [init, List.mem_map] at hx; obtain ⟨w, _, rfl⟩ := hx; rw [Nat.and_assoc, Nat.and_self]
-  have hinit_mem : ∀ x ∈ init, x ∈ C (mz 0) (WZ [] 0) := by intro x hx; simp only [init, List.mem_map] at hx; obtain ⟨w, hw, rfl⟩ := hx; exact Or.inl ⟨w, by simpa only [rawL, List.map_nil, List.append_nil] using inputWords_mem w hw, rfl⟩
-  have hinit_bits : ∀ k, (mz 0).testBit k = true → init.map (fun x => x.testBit k) = List.ofFn (row k) := by intro k hk; simp only [init, List.map_map, Function.comp_def, Nat.testBit_and, hk, Bool.and_true]; rw [row_list]
-  have hout : (ex (mz 0) gates init).getD o 0 = tz 0 := by
-    rw [← EF_ok]
-    have hsub : ∀ x ∈ ex (mz 0) gates init, x &&& mz 0 = x := ex_sub (mz 0) hinit_sub
-    have hsub' := getD_mem (S := {x | x &&& mz 0 = x}) hsub (by simp) o
-    apply Nat.eq_of_testBit_eq; intro k
-    have e1 := congrArg (fun x => x.testBit k) hsub'
-    simp only [Nat.testBit_and] at e1; rw [← e1, Nat.testBit_and]
-    cases hk : (mz 0).testBit k with
-    | false => simp
-    | true =>
-      simp only [Bool.and_true]; rw [← getD_map, ex_bit (mz 0) hk gates init hD, hinit_bits k hk]
-      have h := hf (row k)
-      change (gates.foldl (fun w g => w ++ [g.op.eval (g.inputs.map fun i => w.getD i false)]) (List.ofFn (row k))).getD o false = f (row k) at h
-      rw [h]; exact (f_bit k).symm
-  exact ex_sol_not (mz 0) gates init (C (mz 0) (WZ [] 0)) hinit_mem (Or.inr (Set.mem_insert _ _)) (Or.inr (Set.mem_insert_of_mem _ rfl)) hD hnot ⟨o, hout⟩
-
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem f_target : ∀ x : Fin 6 → Bool, f x = target x := by decide +kernel
@@ -6641,8 +6441,8 @@ lemma checked4 : ∀ p ∈ gm4, chk [] (pr rootCuts 0) 0 13 4 p.1 p.2 = false :=
   intro p hp
   simp only [gm4, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck4p0
-lemma invalid4 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 4 S) : False := by
-  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm4, gm4covers, checked4⟩)
+lemma invalidMin4 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 4 S) : False := by
+  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm4, gm4covers, checked4⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6655,8 +6455,8 @@ lemma checked5 : ∀ p ∈ gm5, chk [] (pr rootCuts 0) 0 13 5 p.1 p.2 = false :=
   intro p hp
   simp only [gm5, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck5p0
-lemma invalid5 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 5 S) : False := by
-  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm5, gm5covers, checked5⟩)
+lemma invalidMin5 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 5 S) : False := by
+  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm5, gm5covers, checked5⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6669,8 +6469,8 @@ lemma checked6 : ∀ p ∈ gm6, chk [] (pr rootCuts 0) 0 13 6 p.1 p.2 = false :=
   intro p hp
   simp only [gm6, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck6p0
-lemma invalid6 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 6 S) : False := by
-  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm6, gm6covers, checked6⟩)
+lemma invalidMin6 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 6 S) : False := by
+  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm6, gm6covers, checked6⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6683,8 +6483,8 @@ lemma checked7 : ∀ p ∈ gm7, chk [] (pr rootCuts 0) 0 13 7 p.1 p.2 = false :=
   intro p hp
   simp only [gm7, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck7p0
-lemma invalid7 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 7 S) : False := by
-  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm7, gm7covers, checked7⟩)
+lemma invalidMin7 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 7 S) : False := by
+  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm7, gm7covers, checked7⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6697,8 +6497,8 @@ lemma checked8 : ∀ p ∈ gm8, chk [] (pr rootCuts 0) 0 13 8 p.1 p.2 = false :=
   intro p hp
   simp only [gm8, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck8p0
-lemma invalid8 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 8 S) : False := by
-  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm8, gm8covers, checked8⟩)
+lemma invalidMin8 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 8 S) : False := by
+  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm8, gm8covers, checked8⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6711,8 +6511,8 @@ lemma checked9 : ∀ p ∈ gm9, chk [] (pr rootCuts 0) 0 13 9 p.1 p.2 = false :=
   intro p hp
   simp only [gm9, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck9p0
-lemma invalid9 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 9 S) : False := by
-  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm9, gm9covers, checked9⟩)
+lemma invalidMin9 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 9 S) : False := by
+  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm9, gm9covers, checked9⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6725,8 +6525,8 @@ lemma checked10 : ∀ p ∈ gm10, chk [] (pr rootCuts 0) 0 13 10 p.1 p.2 = false
   intro p hp
   simp only [gm10, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck10p0
-lemma invalid10 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 10 S) : False := by
-  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm10, gm10covers, checked10⟩)
+lemma invalidMin10 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 10 S) : False := by
+  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm10, gm10covers, checked10⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6739,8 +6539,8 @@ lemma checked11 : ∀ p ∈ gm11, chk [] (pr rootCuts 0) 0 13 11 p.1 p.2 = false
   intro p hp
   simp only [gm11, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck11p0
-lemma invalid11 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 11 S) : False := by
-  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm11, gm11covers, checked11⟩)
+lemma invalidMin11 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 11 S) : False := by
+  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm11, gm11covers, checked11⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6753,8 +6553,8 @@ lemma checked12 : ∀ p ∈ gm12, chk [] (pr rootCuts 0) 0 13 12 p.1 p.2 = false
   intro p hp
   simp only [gm12, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck12p0
-lemma invalid12 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 12 S) : False := by
-  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm12, gm12covers, checked12⟩)
+lemma invalidMin12 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 12 S) : False := by
+  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm12, gm12covers, checked12⟩)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -6767,122 +6567,528 @@ lemma checked13 : ∀ p ∈ gm13, chk [] (pr rootCuts 0) 0 13 13 p.1 p.2 = false
   intro p hp
   simp only [gm13, List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hp
   subst hp; exact gcheck13p0
-lemma invalid13 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 13 S) : False := by
-  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) (by decide) (fun x hx => Or.inl (sw hx)) hl iroot (Or.inr ⟨gm13, gm13covers, checked13⟩)
+lemma invalidMin13 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 13 S) : False := by
+  exact imp_of_live (Q := (pr rootCuts 0)) (Z := 0) (E := []) (L := 14) (Or.inl rfl) (by decide +kernel) (by decide) (fun e he => allCuts e (List.mem_of_mem_filter he)) hk (fun x hx => Or.inl (sw hx)) hl lower (Or.inr ⟨gm13, gm13covers, checked13⟩)
+end PEqualNP.Outside.L_meta_48360
+
+namespace PEqualNP.Outside.L_meta_48360
+def firstOutputs : List W := [gw6, gw7, gw8, gw9, gw10, gw11, gw12, gw13, gw14, gw15, gw16, gw17, gw18, gw19, gw20, gw21, gw22, gw23, gw24, gw25, gw26, gw27, gw28, gw29, gw30, gw31, gw32, gw33, gw34, gw35]
+def beforeFirst : ℕ := 0x56b5ad6b5ad6b5ad6b59d6d5b5695ad6b5ad695ada96bdeb6ad6f5ad6b5ad6b39d273a4e939d273
+
+def decodeSecond (c : ℕ) : ℕ × List W :=
+  let i := c % 32
+  let j := c / 32 % 32
+  let d := c / 1024
+  let gone := (initialPool.zipIdx.filter (fun e => d.testBit e.2)).map Prod.fst
+  let keep := (initialPool.zipIdx.filter (fun e => !(d.testBit e.2))).map Prod.fst
+  let w0 : W := ⟨0,0,0,0,0⟩
+  ((firstCases.getD i (0,[])).1 + (firstCases.getD j (0,[])).1 - (beforeFirst - sumc gone),
+    addS (firstOutputs.getD i w0) (addS (firstOutputs.getD j w0) keep))
+noncomputable def nextRunner : Runner := BinarySearch.look1 pairMask initialMask faceGuard 13 12
+noncomputable def secondTest (t c : ℕ) : Bool :=
+  !(nextRunner 11 t (decodeSecond c).1 (decodeSecond c).2)
+noncomputable def skipSecond (t : ℕ) (xs : List ℕ) : Runner :=
+  xs.foldr (fun c f => cutAt f 11 t (decodeSecond c).1 (decodeSecond c).2) nextRunner
+lemma skipSecondEq (t : ℕ) (xs : List ℕ) (ok : ∀ c ∈ xs, secondTest t c = true) :
+    skipSecond t xs = nextRunner := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    change cutAt (skipSecond t xs) 11 t (decodeSecond x).1 (decodeSecond x).2 = nextRunner
+    rw [ih (fun c hc => ok c (List.mem_cons_of_mem _ hc))]
+    apply cutAt_eq
+    simpa only [secondTest, Bool.not_eq_true'] using ok x List.mem_cons_self
+noncomputable def fromFirst (q : Runner) (k t z : ℕ) (v : List W) : Bool :=
+  Bool.rec (motive := fun _ => Bool)
+    (tst (pos t) pairMask (Nat.sub (Nat.succ k) t) v (fun y =>
+      Bool.rec (motive := fun _ => Bool)
+        (BinarySearch.mv (BinarySearch.look pairMask initialMask faceGuard 13) pairMask initialMask faceGuard k t z v y) true
+        (nodeO (max0 v) (q (Nat.sub k 1) t) (pos t) pairMask initialMask faceGuard (Nat.sub (Nat.sub k t) y) v.length z v pairsS)))
+    true (Nat.ble v.length 1)
+lemma fromFirstEq (t : ℕ) (b : ℕ × List W) :
+    firstRunner 12 t b.1 b.2 = fromFirst nextRunner 12 t b.1 b.2 := rfl
+end PEqualNP.Outside.L_meta_48360
+
+namespace PEqualNP.Outside.L_meta_48360
+def bank0 : List ℕ := [49184, 32800, 16416, 32, 160, 384, 416, 96, 256, 288]
+def bank1 : List ℕ := [448, 480, 224, 512, 544, 640, 672, 576, 608, 352]
+def bank2 : List ℕ := [704, 736, 832, 864, 768, 800, 896, 928, 129, 161]
+def bank3 : List ℕ := [385, 65, 97, 257, 449, 481, 193, 225, 513, 641]
+def bank4 : List ℕ := [673, 577, 609, 321, 353, 705, 833, 865, 769, 801]
+def bank5 : List ℕ := [897, 929, 162, 386, 418, 36962, 32866, 4194, 98, 290]
+def bank6 : List ℕ := [482, 226, 514, 546, 642, 674, 610, 354, 738, 866]
+def bank7 : List ℕ := [930, 131, 163, 387, 419, 259, 291, 451, 483, 195]
+def bank8 : List ℕ := [227, 515, 547, 643, 675, 579, 611, 323, 355, 707]
+def bank9 : List ℕ := [739, 835, 867, 771, 803, 899, 931, 41124, 32932, 8356]
+def bank10 : List ℕ := [164, 420, 260, 292, 484, 228, 516, 548, 676, 580]
+def bank11 : List ℕ := [612, 356, 708, 740, 868, 772, 804, 900, 932, 389]
+def bank12 : List ℕ := [261, 293, 453, 8677, 197, 229, 517, 549, 645, 581]
+def bank13 : List ℕ := [613, 325, 357, 709, 741, 837, 773, 805, 901, 933]
+def bank14 : List ℕ := [390, 422, 262, 294, 454, 486, 35046, 32998, 2278, 230]
+def bank15 : List ℕ := [518, 550, 646, 678, 582, 614, 358, 710, 742, 838]
+def bank16 : List ℕ := [870, 774, 806, 902, 934, 391, 423, 263, 295, 455]
+def bank17 : List ℕ := [487, 519, 647, 583, 327, 711, 839, 775, 392, 424]
+def bank18 : List ℕ := [20776, 16680, 4392, 296, 488, 520, 552, 648, 680, 616]
+def bank19 : List ℕ := [360, 744, 872, 936, 393, 457, 489, 521, 649, 681]
+def bank20 : List ℕ := [585, 617, 329, 361, 713, 841, 873, 777, 809, 905]
+def bank21 : List ℕ := [937, 394, 426, 490, 522, 554, 650, 682, 618, 34154]
+def bank22 : List ℕ := [33130, 1386, 362, 1738, 746, 874, 938, 395, 427, 459]
+def bank23 : List ℕ := [491, 523, 651, 587, 715, 1771, 843, 1803, 779, 1963]
+def bank24 : List ℕ := [25004, 16812, 8620, 428, 492, 524, 556, 8844, 684, 588]
+def bank25 : List ℕ := [620, 716, 748, 876, 780, 812, 908, 940, 461, 525]
+def bank26 : List ℕ := [653, 589, 621, 717, 845, 781, 813, 909, 941, 12782]
+def bank27 : List ℕ := [8686, 4590, 494, 526, 558, 686, 622, 750, 878, 942]
+def bank28 : List ℕ := [527, 559, 655, 591, 623, 719, 751, 847, 783, 815]
+def bank29 : List ℕ := [911, 943, 18992, 16944, 2608, 560, 656, 688, 592, 624]
+def bank30 : List ℕ := [720, 752, 848, 880, 784, 816, 912, 944, 657, 593]
+def bank31 : List ℕ := [721, 849, 785, 658, 690, 6770, 4722, 2674, 626, 754]
+def bank32 : List ℕ := [882, 946, 659, 723, 851, 787, 10932, 8884, 2740, 692]
+def bank33 : List ℕ := [724, 756, 884, 788, 820, 916, 948, 725, 853, 789]
+def bank34 : List ℕ := [18166, 17142, 1782, 758, 886, 1814, 1974, 950, 855, 791]
+def bank35 : List ℕ := [1880, 888, 5944, 4920, 1848, 1976, 952, 10106, 9082, 1914]
+def bank36 : List ℕ := [890, 954, 1979, 4028, 3004, 1980]
+def wholeBank : List ℕ := bank0 ++ bank1 ++ bank2 ++ bank3 ++ bank4 ++ bank5 ++ bank6 ++ bank7 ++ bank8 ++ bank9 ++ bank10 ++ bank11 ++ bank12 ++ bank13 ++ bank14 ++ bank15 ++ bank16 ++ bank17 ++ bank18 ++ bank19 ++ bank20 ++ bank21 ++ bank22 ++ bank23 ++ bank24 ++ bank25 ++ bank26 ++ bank27 ++ bank28 ++ bank29 ++ bank30 ++ bank31 ++ bank32 ++ bank33 ++ bank34 ++ bank35 ++ bank36
+def row0 : List ℕ := [49184, 32800, 16416, 32, 160, 384, 416, 96, 256, 288, 448, 480, 224, 512, 544, 640, 672, 576, 608, 352, 704, 736, 832, 864, 768, 800, 896, 928]
+def row1 : List ℕ := [49184, 32800, 16416, 32, 129, 161, 385, 65, 97, 257, 449, 481, 193, 225, 513, 641, 673, 577, 609, 321, 353, 705, 833, 865, 769, 801, 897, 929]
+def row2 : List ℕ := [65, 162, 386, 418, 36962, 32866, 4194, 98, 290, 482, 226, 514, 546, 642, 674, 610, 354, 738, 866, 930]
+def row3 : List ℕ := [96, 97, 36962, 32866, 4194, 98, 131, 163, 387, 419, 259, 291, 451, 483, 195, 227, 515, 547, 643, 675, 579, 611, 323, 355, 707, 739, 835, 867, 771, 803, 899, 931]
+def row4 : List ℕ := [129, 131, 41124, 32932, 8356, 164, 420, 260, 292, 484, 228, 516, 548, 676, 580, 612, 356, 708, 740, 868, 772, 804, 900, 932]
+def row5 : List ℕ := [160, 161, 162, 163, 41124, 32932, 8356, 164, 389, 261, 293, 453, 8677, 197, 229, 517, 549, 645, 581, 613, 325, 357, 709, 741, 837, 773, 805, 901, 933]
+def row6 : List ℕ := [193, 195, 197, 390, 422, 262, 294, 454, 486, 35046, 32998, 2278, 230, 518, 550, 646, 678, 582, 614, 358, 710, 742, 838, 870, 774, 806, 902, 934]
+def row7 : List ℕ := [224, 225, 226, 227, 228, 229, 35046, 32998, 2278, 230, 391, 423, 263, 295, 455, 487, 519, 647, 583, 327, 711, 839, 775]
+def row8 : List ℕ := [256, 257, 259, 260, 261, 262, 263, 392, 424, 20776, 16680, 4392, 296, 488, 520, 552, 648, 680, 616, 360, 744, 872, 936]
+def row9 : List ℕ := [288, 290, 291, 292, 293, 294, 295, 20776, 16680, 4392, 296, 393, 457, 489, 521, 649, 681, 585, 617, 329, 361, 713, 841, 873, 777, 809, 905, 937]
+def row10 : List ℕ := [321, 323, 325, 327, 329, 394, 426, 490, 522, 554, 650, 682, 618, 34154, 33130, 1386, 362, 1738, 746, 874, 938]
+def row11 : List ℕ := [352, 353, 354, 355, 356, 357, 358, 360, 361, 34154, 33130, 1386, 362, 395, 427, 459, 491, 523, 651, 587, 715, 1771, 843, 1803, 779, 1963]
+def row12 : List ℕ := [384, 385, 386, 387, 389, 390, 391, 392, 393, 394, 395, 25004, 16812, 8620, 428, 492, 524, 556, 8844, 684, 588, 620, 716, 748, 876, 780, 812, 908, 940]
+def row13 : List ℕ := [416, 418, 419, 420, 422, 423, 424, 426, 427, 25004, 16812, 8620, 428, 461, 525, 653, 589, 621, 717, 845, 781, 813, 909, 941]
+def row14 : List ℕ := [448, 449, 451, 453, 454, 455, 457, 459, 461, 12782, 8686, 4590, 494, 526, 558, 686, 622, 750, 878, 942]
+def row15 : List ℕ := [480, 481, 482, 483, 484, 8677, 486, 487, 488, 489, 490, 491, 492, 12782, 8686, 4590, 494, 527, 559, 655, 591, 623, 719, 751, 847, 783, 815, 911, 943]
+def row16 : List ℕ := [512, 513, 514, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 18992, 16944, 2608, 560, 656, 688, 592, 624, 720, 752, 848, 880, 784, 816, 912, 944]
+def row17 : List ℕ := [544, 546, 547, 548, 549, 550, 552, 554, 556, 558, 559, 18992, 16944, 2608, 560, 657, 593, 721, 849, 785]
+def row18 : List ℕ := [576, 577, 579, 580, 581, 582, 583, 585, 587, 588, 589, 591, 592, 593, 658, 690, 6770, 4722, 2674, 626, 754, 882, 946]
+def row19 : List ℕ := [608, 609, 610, 611, 612, 613, 614, 616, 617, 618, 620, 621, 622, 623, 624, 6770, 4722, 2674, 626, 659, 723, 851, 787]
+def row20 : List ℕ := [640, 641, 642, 643, 645, 646, 647, 648, 649, 650, 651, 8844, 653, 655, 656, 657, 658, 659, 10932, 8884, 2740, 692, 724, 756, 884, 788, 820, 916, 948]
+def row21 : List ℕ := [672, 673, 674, 675, 676, 678, 680, 681, 682, 684, 686, 688, 690, 10932, 8884, 2740, 692, 725, 853, 789]
+def row22 : List ℕ := [704, 705, 707, 708, 709, 710, 711, 713, 1738, 715, 716, 717, 719, 720, 721, 723, 724, 725, 18166, 17142, 1782, 758, 886, 1814, 1974, 950]
+def row23 : List ℕ := [736, 738, 739, 740, 741, 742, 744, 746, 1771, 748, 750, 751, 752, 754, 756, 18166, 17142, 1782, 758, 855, 791]
+def row24 : List ℕ := [768, 769, 771, 772, 773, 774, 775, 777, 1803, 779, 780, 781, 783, 784, 785, 787, 788, 789, 1814, 791, 1880, 888, 5944, 4920, 1848, 1976, 952]
+def row25 : List ℕ := [800, 801, 803, 804, 805, 806, 809, 812, 813, 815, 816, 820, 5944, 4920, 1848]
+def row26 : List ℕ := [832, 833, 835, 837, 838, 839, 841, 843, 845, 847, 848, 849, 851, 853, 855, 1880, 10106, 9082, 1914, 890, 954]
+def row27 : List ℕ := [864, 865, 866, 867, 868, 870, 872, 873, 874, 876, 878, 880, 882, 884, 886, 888, 10106, 9082, 1914, 890, 1979]
+def row28 : List ℕ := [896, 897, 899, 900, 901, 902, 905, 908, 909, 911, 912, 916, 4028, 3004, 1980]
+def row29 : List ℕ := [928, 929, 930, 931, 932, 933, 934, 936, 937, 938, 1963, 940, 941, 942, 943, 944, 946, 948, 1974, 950, 1976, 952, 954, 1979, 4028, 3004, 1980]
+def childRows : List (List ℕ) := [row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12, row13, row14, row15, row16, row17, row18, row19, row20, row21, row22, row23, row24, row25, row26, row27, row28, row29]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma rowsInBank : childRows.all (fun cs => cs.all (fun c => wholeBank.contains c)) = true := by decide +kernel
+lemma transferBank (t : ℕ) (all : ∀ c ∈ wholeBank, secondTest t c = true) (row : List ℕ) (hr : row ∈ childRows) :
+    ∀ c ∈ row, secondTest t c = true := by
+  intro c hc
+  apply all c
+  exact List.contains_iff_mem.mp (List.all_eq_true.mp (List.all_eq_true.mp rowsInBank row hr) c hc)
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f0 : firstRunner 12 1 firstGate0.1 firstGate0.2 = false := by decide +kernel
+lemma bank0Checked1 : bank0.all (secondTest 1) = true := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f1 : firstRunner 12 1 firstGate1.1 firstGate1.2 = false := by decide +kernel
+lemma bank1Checked1 : bank1.all (secondTest 1) = true := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f2 : firstRunner 12 1 firstGate2.1 firstGate2.2 = false := by decide +kernel
+lemma bank2Checked1 : bank2.all (secondTest 1) = true := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f3 : firstRunner 12 1 firstGate3.1 firstGate3.2 = false := by decide +kernel
+lemma bank3Checked1 : bank3.all (secondTest 1) = true := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f4 : firstRunner 12 1 firstGate4.1 firstGate4.2 = false := by decide +kernel
-
+lemma bank4Checked1 : bank4.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank5Checked1 : bank5.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank6Checked1 : bank6.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank7Checked1 : bank7.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank8Checked1 : bank8.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank9Checked1 : bank9.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank10Checked1 : bank10.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank11Checked1 : bank11.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank12Checked1 : bank12.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank13Checked1 : bank13.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank14Checked1 : bank14.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank15Checked1 : bank15.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank16Checked1 : bank16.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank17Checked1 : bank17.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank18Checked1 : bank18.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank19Checked1 : bank19.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank20Checked1 : bank20.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank21Checked1 : bank21.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank22Checked1 : bank22.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank23Checked1 : bank23.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank24Checked1 : bank24.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank25Checked1 : bank25.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank26Checked1 : bank26.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank27Checked1 : bank27.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank28Checked1 : bank28.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank29Checked1 : bank29.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank30Checked1 : bank30.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank31Checked1 : bank31.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank32Checked1 : bank32.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank33Checked1 : bank33.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank34Checked1 : bank34.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank35Checked1 : bank35.all (secondTest 1) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank36Checked1 : bank36.all (secondTest 1) = true := by decide +kernel
+lemma bankSafe1 : ∀ c ∈ wholeBank, secondTest 1 c = true := by
+  apply List.all_eq_true.mp
+  simp only [wholeBank, List.all_append, bank0Checked1, bank1Checked1, bank2Checked1, bank3Checked1, bank4Checked1, bank5Checked1, bank6Checked1, bank7Checked1, bank8Checked1, bank9Checked1, bank10Checked1, bank11Checked1, bank12Checked1, bank13Checked1, bank14Checked1, bank15Checked1, bank16Checked1, bank17Checked1, bank18Checked1, bank19Checked1, bank20Checked1, bank21Checked1, bank22Checked1, bank23Checked1, bank24Checked1, bank25Checked1, bank26Checked1, bank27Checked1, bank28Checked1, bank29Checked1, bank30Checked1, bank31Checked1, bank32Checked1, bank33Checked1, bank34Checked1, bank35Checked1, bank36Checked1, Bool.true_and]
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f5 : firstRunner 12 1 firstGate5.1 firstGate5.2 = false := by decide +kernel
+lemma bank0Checked2 : bank0.all (secondTest 2) = true := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f6 : firstRunner 12 1 firstGate6.1 firstGate6.2 = false := by decide +kernel
+lemma bank1Checked2 : bank1.all (secondTest 2) = true := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f7 : firstRunner 12 1 firstGate7.1 firstGate7.2 = false := by decide +kernel
+lemma bank2Checked2 : bank2.all (secondTest 2) = true := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f8 : firstRunner 12 1 firstGate8.1 firstGate8.2 = false := by decide +kernel
+lemma bank3Checked2 : bank3.all (secondTest 2) = true := by decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f9 : firstRunner 12 1 firstGate9.1 firstGate9.2 = false := by decide +kernel
-
+lemma bank4Checked2 : bank4.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank5Checked2 : bank5.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank6Checked2 : bank6.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank7Checked2 : bank7.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank8Checked2 : bank8.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank9Checked2 : bank9.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank10Checked2 : bank10.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank11Checked2 : bank11.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank12Checked2 : bank12.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank13Checked2 : bank13.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank14Checked2 : bank14.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank15Checked2 : bank15.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank16Checked2 : bank16.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank17Checked2 : bank17.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank18Checked2 : bank18.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank19Checked2 : bank19.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank20Checked2 : bank20.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank21Checked2 : bank21.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank22Checked2 : bank22.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank23Checked2 : bank23.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank24Checked2 : bank24.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank25Checked2 : bank25.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank26Checked2 : bank26.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank27Checked2 : bank27.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank28Checked2 : bank28.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank29Checked2 : bank29.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank30Checked2 : bank30.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank31Checked2 : bank31.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank32Checked2 : bank32.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank33Checked2 : bank33.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank34Checked2 : bank34.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank35Checked2 : bank35.all (secondTest 2) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma bank36Checked2 : bank36.all (secondTest 2) = true := by decide +kernel
+lemma bankSafe2 : ∀ c ∈ wholeBank, secondTest 2 c = true := by
+  apply List.all_eq_true.mp
+  simp only [wholeBank, List.all_append, bank0Checked2, bank1Checked2, bank2Checked2, bank3Checked2, bank4Checked2, bank5Checked2, bank6Checked2, bank7Checked2, bank8Checked2, bank9Checked2, bank10Checked2, bank11Checked2, bank12Checked2, bank13Checked2, bank14Checked2, bank15Checked2, bank16Checked2, bank17Checked2, bank18Checked2, bank19Checked2, bank20Checked2, bank21Checked2, bank22Checked2, bank23Checked2, bank24Checked2, bank25Checked2, bank26Checked2, bank27Checked2, bank28Checked2, bank29Checked2, bank30Checked2, bank31Checked2, bank32Checked2, bank33Checked2, bank34Checked2, bank35Checked2, bank36Checked2, Bool.true_and]
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f10 : firstRunner 12 1 firstGate10.1 firstGate10.2 = false := by decide +kernel
+lemma b1f0 : firstRunner 12 1 firstGate0.1 firstGate0.2 = false := by
+  rw [fromFirstEq 1 firstGate0, ← skipSecondEq 1 row0 (transferBank 1 bankSafe1 row0 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f11 : firstRunner 12 1 firstGate11.1 firstGate11.2 = false := by decide +kernel
+lemma b1f1 : firstRunner 12 1 firstGate1.1 firstGate1.2 = false := by
+  rw [fromFirstEq 1 firstGate1, ← skipSecondEq 1 row1 (transferBank 1 bankSafe1 row1 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f12 : firstRunner 12 1 firstGate12.1 firstGate12.2 = false := by decide +kernel
+lemma b1f2 : firstRunner 12 1 firstGate2.1 firstGate2.2 = false := by
+  rw [fromFirstEq 1 firstGate2, ← skipSecondEq 1 row2 (transferBank 1 bankSafe1 row2 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f13 : firstRunner 12 1 firstGate13.1 firstGate13.2 = false := by decide +kernel
+lemma b1f3 : firstRunner 12 1 firstGate3.1 firstGate3.2 = false := by
+  rw [fromFirstEq 1 firstGate3, ← skipSecondEq 1 row3 (transferBank 1 bankSafe1 row3 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f14 : firstRunner 12 1 firstGate14.1 firstGate14.2 = false := by decide +kernel
-
+lemma b1f4 : firstRunner 12 1 firstGate4.1 firstGate4.2 = false := by
+  rw [fromFirstEq 1 firstGate4, ← skipSecondEq 1 row4 (transferBank 1 bankSafe1 row4 (by decide +kernel))]
+  decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f15 : firstRunner 12 1 firstGate15.1 firstGate15.2 = false := by decide +kernel
+lemma b1f5 : firstRunner 12 1 firstGate5.1 firstGate5.2 = false := by
+  rw [fromFirstEq 1 firstGate5, ← skipSecondEq 1 row5 (transferBank 1 bankSafe1 row5 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f16 : firstRunner 12 1 firstGate16.1 firstGate16.2 = false := by decide +kernel
+lemma b1f6 : firstRunner 12 1 firstGate6.1 firstGate6.2 = false := by
+  rw [fromFirstEq 1 firstGate6, ← skipSecondEq 1 row6 (transferBank 1 bankSafe1 row6 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f17 : firstRunner 12 1 firstGate17.1 firstGate17.2 = false := by decide +kernel
+lemma b1f7 : firstRunner 12 1 firstGate7.1 firstGate7.2 = false := by
+  rw [fromFirstEq 1 firstGate7, ← skipSecondEq 1 row7 (transferBank 1 bankSafe1 row7 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f18 : firstRunner 12 1 firstGate18.1 firstGate18.2 = false := by decide +kernel
+lemma b1f8 : firstRunner 12 1 firstGate8.1 firstGate8.2 = false := by
+  rw [fromFirstEq 1 firstGate8, ← skipSecondEq 1 row8 (transferBank 1 bankSafe1 row8 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f19 : firstRunner 12 1 firstGate19.1 firstGate19.2 = false := by decide +kernel
-
+lemma b1f9 : firstRunner 12 1 firstGate9.1 firstGate9.2 = false := by
+  rw [fromFirstEq 1 firstGate9, ← skipSecondEq 1 row9 (transferBank 1 bankSafe1 row9 (by decide +kernel))]
+  decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f20 : firstRunner 12 1 firstGate20.1 firstGate20.2 = false := by decide +kernel
+lemma b1f10 : firstRunner 12 1 firstGate10.1 firstGate10.2 = false := by
+  rw [fromFirstEq 1 firstGate10, ← skipSecondEq 1 row10 (transferBank 1 bankSafe1 row10 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f21 : firstRunner 12 1 firstGate21.1 firstGate21.2 = false := by decide +kernel
+lemma b1f11 : firstRunner 12 1 firstGate11.1 firstGate11.2 = false := by
+  rw [fromFirstEq 1 firstGate11, ← skipSecondEq 1 row11 (transferBank 1 bankSafe1 row11 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f22 : firstRunner 12 1 firstGate22.1 firstGate22.2 = false := by decide +kernel
+lemma b1f12 : firstRunner 12 1 firstGate12.1 firstGate12.2 = false := by
+  rw [fromFirstEq 1 firstGate12, ← skipSecondEq 1 row12 (transferBank 1 bankSafe1 row12 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f23 : firstRunner 12 1 firstGate23.1 firstGate23.2 = false := by decide +kernel
+lemma b1f13 : firstRunner 12 1 firstGate13.1 firstGate13.2 = false := by
+  rw [fromFirstEq 1 firstGate13, ← skipSecondEq 1 row13 (transferBank 1 bankSafe1 row13 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f24 : firstRunner 12 1 firstGate24.1 firstGate24.2 = false := by decide +kernel
-
+lemma b1f14 : firstRunner 12 1 firstGate14.1 firstGate14.2 = false := by
+  rw [fromFirstEq 1 firstGate14, ← skipSecondEq 1 row14 (transferBank 1 bankSafe1 row14 (by decide +kernel))]
+  decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f25 : firstRunner 12 1 firstGate25.1 firstGate25.2 = false := by decide +kernel
+lemma b1f15 : firstRunner 12 1 firstGate15.1 firstGate15.2 = false := by
+  rw [fromFirstEq 1 firstGate15, ← skipSecondEq 1 row15 (transferBank 1 bankSafe1 row15 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f26 : firstRunner 12 1 firstGate26.1 firstGate26.2 = false := by decide +kernel
+lemma b1f16 : firstRunner 12 1 firstGate16.1 firstGate16.2 = false := by
+  rw [fromFirstEq 1 firstGate16, ← skipSecondEq 1 row16 (transferBank 1 bankSafe1 row16 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f27 : firstRunner 12 1 firstGate27.1 firstGate27.2 = false := by decide +kernel
+lemma b1f17 : firstRunner 12 1 firstGate17.1 firstGate17.2 = false := by
+  rw [fromFirstEq 1 firstGate17, ← skipSecondEq 1 row17 (transferBank 1 bankSafe1 row17 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f28 : firstRunner 12 1 firstGate28.1 firstGate28.2 = false := by decide +kernel
+lemma b1f18 : firstRunner 12 1 firstGate18.1 firstGate18.2 = false := by
+  rw [fromFirstEq 1 firstGate18, ← skipSecondEq 1 row18 (transferBank 1 bankSafe1 row18 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b1f29 : firstRunner 12 1 firstGate29.1 firstGate29.2 = false := by decide +kernel
+lemma b1f19 : firstRunner 12 1 firstGate19.1 firstGate19.2 = false := by
+  rw [fromFirstEq 1 firstGate19, ← skipSecondEq 1 row19 (transferBank 1 bankSafe1 row19 (by decide +kernel))]
+  decide +kernel
+end PEqualNP.Outside.L_meta_48360
 
+namespace PEqualNP.Outside.L_meta_48360
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma b1f20 : firstRunner 12 1 firstGate20.1 firstGate20.2 = false := by
+  rw [fromFirstEq 1 firstGate20, ← skipSecondEq 1 row20 (transferBank 1 bankSafe1 row20 (by decide +kernel))]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma b1f21 : firstRunner 12 1 firstGate21.1 firstGate21.2 = false := by
+  rw [fromFirstEq 1 firstGate21, ← skipSecondEq 1 row21 (transferBank 1 bankSafe1 row21 (by decide +kernel))]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma b1f22 : firstRunner 12 1 firstGate22.1 firstGate22.2 = false := by
+  rw [fromFirstEq 1 firstGate22, ← skipSecondEq 1 row22 (transferBank 1 bankSafe1 row22 (by decide +kernel))]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma b1f23 : firstRunner 12 1 firstGate23.1 firstGate23.2 = false := by
+  rw [fromFirstEq 1 firstGate23, ← skipSecondEq 1 row23 (transferBank 1 bankSafe1 row23 (by decide +kernel))]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma b1f24 : firstRunner 12 1 firstGate24.1 firstGate24.2 = false := by
+  rw [fromFirstEq 1 firstGate24, ← skipSecondEq 1 row24 (transferBank 1 bankSafe1 row24 (by decide +kernel))]
+  decide +kernel
+end PEqualNP.Outside.L_meta_48360
+
+namespace PEqualNP.Outside.L_meta_48360
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma b1f25 : firstRunner 12 1 firstGate25.1 firstGate25.2 = false := by
+  rw [fromFirstEq 1 firstGate25, ← skipSecondEq 1 row25 (transferBank 1 bankSafe1 row25 (by decide +kernel))]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma b1f26 : firstRunner 12 1 firstGate26.1 firstGate26.2 = false := by
+  rw [fromFirstEq 1 firstGate26, ← skipSecondEq 1 row26 (transferBank 1 bankSafe1 row26 (by decide +kernel))]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma b1f27 : firstRunner 12 1 firstGate27.1 firstGate27.2 = false := by
+  rw [fromFirstEq 1 firstGate27, ← skipSecondEq 1 row27 (transferBank 1 bankSafe1 row27 (by decide +kernel))]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma b1f28 : firstRunner 12 1 firstGate28.1 firstGate28.2 = false := by
+  rw [fromFirstEq 1 firstGate28, ← skipSecondEq 1 row28 (transferBank 1 bankSafe1 row28 (by decide +kernel))]
+  decide +kernel
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+lemma b1f29 : firstRunner 12 1 firstGate29.1 firstGate29.2 = false := by
+  rw [fromFirstEq 1 firstGate29, ← skipSecondEq 1 row29 (transferBank 1 bankSafe1 row29 (by decide +kernel))]
+  decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
@@ -6933,8 +7139,8 @@ lemma excludeUnaryFirst1 : BinarySearch.chk [] signedCuts1 0 13 1 0 1 = false :=
   decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma invalid1 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 1 S) : False := by
-  apply BinarySearch.rejectMinimum (Q := signedCuts1) (Z := 0) (L := 14) (by decide +kernel) (by decide) (by decide) signedBounds1 sw hl iroot [(FF,0),(0,1)] (by decide +kernel)
+lemma invalidMin1 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 1 S) : False := by
+  apply BinarySearch.rejectMinimum (Q := signedCuts1) (Z := 0) (L := 14) (by decide +kernel) (by decide) hk signedBounds1 sw hl lower [(FF,0),(0,1)] (by decide +kernel)
   intro p hp
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
@@ -6946,115 +7152,169 @@ end PEqualNP.Outside.L_meta_48360
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f0 : firstRunner 12 2 firstGate0.1 firstGate0.2 = false := by decide +kernel
+lemma b2f0 : firstRunner 12 2 firstGate0.1 firstGate0.2 = false := by
+  rw [fromFirstEq 2 firstGate0, ← skipSecondEq 2 row0 (transferBank 2 bankSafe2 row0 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f1 : firstRunner 12 2 firstGate1.1 firstGate1.2 = false := by decide +kernel
+lemma b2f1 : firstRunner 12 2 firstGate1.1 firstGate1.2 = false := by
+  rw [fromFirstEq 2 firstGate1, ← skipSecondEq 2 row1 (transferBank 2 bankSafe2 row1 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f2 : firstRunner 12 2 firstGate2.1 firstGate2.2 = false := by decide +kernel
+lemma b2f2 : firstRunner 12 2 firstGate2.1 firstGate2.2 = false := by
+  rw [fromFirstEq 2 firstGate2, ← skipSecondEq 2 row2 (transferBank 2 bankSafe2 row2 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f3 : firstRunner 12 2 firstGate3.1 firstGate3.2 = false := by decide +kernel
+lemma b2f3 : firstRunner 12 2 firstGate3.1 firstGate3.2 = false := by
+  rw [fromFirstEq 2 firstGate3, ← skipSecondEq 2 row3 (transferBank 2 bankSafe2 row3 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f4 : firstRunner 12 2 firstGate4.1 firstGate4.2 = false := by decide +kernel
-
+lemma b2f4 : firstRunner 12 2 firstGate4.1 firstGate4.2 = false := by
+  rw [fromFirstEq 2 firstGate4, ← skipSecondEq 2 row4 (transferBank 2 bankSafe2 row4 (by decide +kernel))]
+  decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f5 : firstRunner 12 2 firstGate5.1 firstGate5.2 = false := by decide +kernel
+lemma b2f5 : firstRunner 12 2 firstGate5.1 firstGate5.2 = false := by
+  rw [fromFirstEq 2 firstGate5, ← skipSecondEq 2 row5 (transferBank 2 bankSafe2 row5 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f6 : firstRunner 12 2 firstGate6.1 firstGate6.2 = false := by decide +kernel
+lemma b2f6 : firstRunner 12 2 firstGate6.1 firstGate6.2 = false := by
+  rw [fromFirstEq 2 firstGate6, ← skipSecondEq 2 row6 (transferBank 2 bankSafe2 row6 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f7 : firstRunner 12 2 firstGate7.1 firstGate7.2 = false := by decide +kernel
+lemma b2f7 : firstRunner 12 2 firstGate7.1 firstGate7.2 = false := by
+  rw [fromFirstEq 2 firstGate7, ← skipSecondEq 2 row7 (transferBank 2 bankSafe2 row7 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f8 : firstRunner 12 2 firstGate8.1 firstGate8.2 = false := by decide +kernel
+lemma b2f8 : firstRunner 12 2 firstGate8.1 firstGate8.2 = false := by
+  rw [fromFirstEq 2 firstGate8, ← skipSecondEq 2 row8 (transferBank 2 bankSafe2 row8 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f9 : firstRunner 12 2 firstGate9.1 firstGate9.2 = false := by decide +kernel
-
+lemma b2f9 : firstRunner 12 2 firstGate9.1 firstGate9.2 = false := by
+  rw [fromFirstEq 2 firstGate9, ← skipSecondEq 2 row9 (transferBank 2 bankSafe2 row9 (by decide +kernel))]
+  decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f10 : firstRunner 12 2 firstGate10.1 firstGate10.2 = false := by decide +kernel
+lemma b2f10 : firstRunner 12 2 firstGate10.1 firstGate10.2 = false := by
+  rw [fromFirstEq 2 firstGate10, ← skipSecondEq 2 row10 (transferBank 2 bankSafe2 row10 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f11 : firstRunner 12 2 firstGate11.1 firstGate11.2 = false := by decide +kernel
+lemma b2f11 : firstRunner 12 2 firstGate11.1 firstGate11.2 = false := by
+  rw [fromFirstEq 2 firstGate11, ← skipSecondEq 2 row11 (transferBank 2 bankSafe2 row11 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f12 : firstRunner 12 2 firstGate12.1 firstGate12.2 = false := by decide +kernel
+lemma b2f12 : firstRunner 12 2 firstGate12.1 firstGate12.2 = false := by
+  rw [fromFirstEq 2 firstGate12, ← skipSecondEq 2 row12 (transferBank 2 bankSafe2 row12 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f13 : firstRunner 12 2 firstGate13.1 firstGate13.2 = false := by decide +kernel
+lemma b2f13 : firstRunner 12 2 firstGate13.1 firstGate13.2 = false := by
+  rw [fromFirstEq 2 firstGate13, ← skipSecondEq 2 row13 (transferBank 2 bankSafe2 row13 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f14 : firstRunner 12 2 firstGate14.1 firstGate14.2 = false := by decide +kernel
-
+lemma b2f14 : firstRunner 12 2 firstGate14.1 firstGate14.2 = false := by
+  rw [fromFirstEq 2 firstGate14, ← skipSecondEq 2 row14 (transferBank 2 bankSafe2 row14 (by decide +kernel))]
+  decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f15 : firstRunner 12 2 firstGate15.1 firstGate15.2 = false := by decide +kernel
+lemma b2f15 : firstRunner 12 2 firstGate15.1 firstGate15.2 = false := by
+  rw [fromFirstEq 2 firstGate15, ← skipSecondEq 2 row15 (transferBank 2 bankSafe2 row15 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f16 : firstRunner 12 2 firstGate16.1 firstGate16.2 = false := by decide +kernel
+lemma b2f16 : firstRunner 12 2 firstGate16.1 firstGate16.2 = false := by
+  rw [fromFirstEq 2 firstGate16, ← skipSecondEq 2 row16 (transferBank 2 bankSafe2 row16 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f17 : firstRunner 12 2 firstGate17.1 firstGate17.2 = false := by decide +kernel
+lemma b2f17 : firstRunner 12 2 firstGate17.1 firstGate17.2 = false := by
+  rw [fromFirstEq 2 firstGate17, ← skipSecondEq 2 row17 (transferBank 2 bankSafe2 row17 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f18 : firstRunner 12 2 firstGate18.1 firstGate18.2 = false := by decide +kernel
+lemma b2f18 : firstRunner 12 2 firstGate18.1 firstGate18.2 = false := by
+  rw [fromFirstEq 2 firstGate18, ← skipSecondEq 2 row18 (transferBank 2 bankSafe2 row18 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f19 : firstRunner 12 2 firstGate19.1 firstGate19.2 = false := by decide +kernel
-
+lemma b2f19 : firstRunner 12 2 firstGate19.1 firstGate19.2 = false := by
+  rw [fromFirstEq 2 firstGate19, ← skipSecondEq 2 row19 (transferBank 2 bankSafe2 row19 (by decide +kernel))]
+  decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f20 : firstRunner 12 2 firstGate20.1 firstGate20.2 = false := by decide +kernel
+lemma b2f20 : firstRunner 12 2 firstGate20.1 firstGate20.2 = false := by
+  rw [fromFirstEq 2 firstGate20, ← skipSecondEq 2 row20 (transferBank 2 bankSafe2 row20 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f21 : firstRunner 12 2 firstGate21.1 firstGate21.2 = false := by decide +kernel
+lemma b2f21 : firstRunner 12 2 firstGate21.1 firstGate21.2 = false := by
+  rw [fromFirstEq 2 firstGate21, ← skipSecondEq 2 row21 (transferBank 2 bankSafe2 row21 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f22 : firstRunner 12 2 firstGate22.1 firstGate22.2 = false := by decide +kernel
+lemma b2f22 : firstRunner 12 2 firstGate22.1 firstGate22.2 = false := by
+  rw [fromFirstEq 2 firstGate22, ← skipSecondEq 2 row22 (transferBank 2 bankSafe2 row22 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f23 : firstRunner 12 2 firstGate23.1 firstGate23.2 = false := by decide +kernel
+lemma b2f23 : firstRunner 12 2 firstGate23.1 firstGate23.2 = false := by
+  rw [fromFirstEq 2 firstGate23, ← skipSecondEq 2 row23 (transferBank 2 bankSafe2 row23 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f24 : firstRunner 12 2 firstGate24.1 firstGate24.2 = false := by decide +kernel
-
+lemma b2f24 : firstRunner 12 2 firstGate24.1 firstGate24.2 = false := by
+  rw [fromFirstEq 2 firstGate24, ← skipSecondEq 2 row24 (transferBank 2 bankSafe2 row24 (by decide +kernel))]
+  decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f25 : firstRunner 12 2 firstGate25.1 firstGate25.2 = false := by decide +kernel
+lemma b2f25 : firstRunner 12 2 firstGate25.1 firstGate25.2 = false := by
+  rw [fromFirstEq 2 firstGate25, ← skipSecondEq 2 row25 (transferBank 2 bankSafe2 row25 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f26 : firstRunner 12 2 firstGate26.1 firstGate26.2 = false := by decide +kernel
+lemma b2f26 : firstRunner 12 2 firstGate26.1 firstGate26.2 = false := by
+  rw [fromFirstEq 2 firstGate26, ← skipSecondEq 2 row26 (transferBank 2 bankSafe2 row26 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f27 : firstRunner 12 2 firstGate27.1 firstGate27.2 = false := by decide +kernel
+lemma b2f27 : firstRunner 12 2 firstGate27.1 firstGate27.2 = false := by
+  rw [fromFirstEq 2 firstGate27, ← skipSecondEq 2 row27 (transferBank 2 bankSafe2 row27 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f28 : firstRunner 12 2 firstGate28.1 firstGate28.2 = false := by decide +kernel
+lemma b2f28 : firstRunner 12 2 firstGate28.1 firstGate28.2 = false := by
+  rw [fromFirstEq 2 firstGate28, ← skipSecondEq 2 row28 (transferBank 2 bankSafe2 row28 (by decide +kernel))]
+  decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma b2f29 : firstRunner 12 2 firstGate29.1 firstGate29.2 = false := by decide +kernel
-
+lemma b2f29 : firstRunner 12 2 firstGate29.1 firstGate29.2 = false := by
+  rw [fromFirstEq 2 firstGate29, ← skipSecondEq 2 row29 (transferBank 2 bankSafe2 row29 (by decide +kernel))]
+  decide +kernel
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
@@ -7105,8 +7365,8 @@ lemma excludeUnaryFirst2 : BinarySearch.chk [] signedCuts2 0 13 2 0 1 = false :=
   decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma invalid2 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 2 S) : False := by
-  apply BinarySearch.rejectMinimum (Q := signedCuts2) (Z := 0) (L := 14) (by decide +kernel) (by decide) (by decide) signedBounds2 sw hl iroot [(FF,0),(0,1)] (by decide +kernel)
+lemma invalidMin2 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 2 S) : False := by
+  apply BinarySearch.rejectMinimum (Q := signedCuts2) (Z := 0) (L := 14) (by decide +kernel) (by decide) hk signedBounds2 sw hl lower [(FF,0),(0,1)] (by decide +kernel)
   intro p hp
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
@@ -7277,8 +7537,8 @@ lemma excludeUnaryFirst3 : BinarySearch.chk [] signedCuts3 0 13 3 0 1 = false :=
   decide +kernel
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma invalid3 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) 13 3 S) : False := by
-  apply BinarySearch.rejectMinimum (Q := signedCuts3) (Z := 0) (L := 14) (by decide +kernel) (by decide) (by decide) signedBounds3 sw hl iroot [(FF,0),(0,1)] (by decide +kernel)
+lemma invalidMin3 {k : ℕ} {S : Finset ℕ} (hk : k < 14) (lower : ∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (mz 0) (tz 0) k 3 S) : False := by
+  apply BinarySearch.rejectMinimum (Q := signedCuts3) (Z := 0) (L := 14) (by decide +kernel) (by decide) hk signedBounds3 sw hl lower [(FF,0),(0,1)] (by decide +kernel)
   intro p hp
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl
@@ -7288,71 +7548,112 @@ lemma invalid3 {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0) (hl : Live Z0 (
 end PEqualNP.Outside.L_meta_48360
 
 namespace PEqualNP.Outside.L_meta_48360
-lemma iroot_pos {t : ℕ} {S : Finset ℕ} (ht1 : 1 ≤ t) (hS : (S : Set ℕ) ⊆ C (mz 0) (WZ [] 0))
-    (hl : Live Z0 (mz 0) (tz 0) 13 t S) : False := by
-  have hm : Min Z0 (mz 0) (tz 0) 13 t S := ⟨hl, fun q hq so => iroot q hq (so.mono le_rfl (by rintro x (hx | hx); exact hS hx; exact Or.inr hx))⟩
-  have top : t ≤ 13 := hm.size.2
-  have hbd : ∀ x ∈ S, x &&& mz 0 = x := by
-    intro x hx
-    rcases hS hx with ⟨w,_,rfl⟩ | hc
-    · rw [Nat.and_assoc,Nat.and_self]
-    · rcases hc with eq | eq
-      · change x = 0 at eq
-        rw [eq, Nat.zero_and]
-      · change x = mz 0 at eq
-        rw [eq, Nat.and_self]
-  have hT : tz 0 &&& mz 0 = tz 0 := by simp only [tz,nl,Nat.and_assoc,Nat.and_self]
-  obtain ⟨ha,hb⟩ := hm.proper hT (by decide +kernel) (by decide +kernel) hbd
-  have sw : (S : Set ℕ) ⊆ WZ [] 0 := by
-    intro x hx
-    rcases hS hx with h | hc
-    · exact h
-    · rcases hc with eq | eq
-      · change x = 0 at eq
-        exact (ha (eq ▸ hx)).elim
-      · change x = mz 0 at eq
-        exact (hb (eq ▸ hx)).elim
-  interval_cases t
-  · exact invalid1 sw hl
-  · exact invalid2 sw hl
-  · exact invalid3 sw hl
-  · exact invalid4 sw hl
-  · exact invalid5 sw hl
-  · exact invalid6 sw hl
-  · exact invalid7 sw hl
-  · exact invalid8 sw hl
-  · exact invalid9 sw hl
-  · exact invalid10 sw hl
-  · exact invalid11 sw hl
-  · exact invalid12 sw hl
-  · exact invalid13 sw hl
 open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity
-theorem solve (s : ℕ) (h : HasCircuitSize 6 target s) :
+lemma readExisting {x : ℕ} {ws : List ℕ} (hx : x ∈ ws) : ∃ i, ws.getD i 0 = x := by
+  obtain ⟨i, hi, eq⟩ := List.mem_iff_getElem.mp hx
+  exact ⟨i, by simpa [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi] using eq⟩
+lemma monoEmit {m T k t : ℕ} {S : Finset ℕ} (h : Live Z0 m T k t S) (ht : t = 0)
+    (ws : List ℕ) (hs : ∀ w ∈ S, w ∈ ws) :
+    ∃ gs : List Gate, ∃ o : ℕ, gs.length = k ∧ Monotone2 ⟨gs,o⟩ ∧ (ex m gs ws).getD o 0 = T := by
+  induction h generalizing ws with
+  | stop =>
+    obtain ⟨i, hi⟩ := readExisting (hs T (by simp))
+    exact ⟨[], i, rfl, by simp [Monotone2], hi⟩
+  | un => omega
+  | @bi k t d a b U _ _ _ ih =>
+    obtain ⟨i, hi⟩ := readExisting (hs a (by simp))
+    obtain ⟨j, hj⟩ := readExisting (hs b (by simp))
+    let g : Gate := ⟨bif d then .or else .and, [i,j]⟩
+    have eg : gv m ws g = op d a b := by
+      cases d
+      · change ws.getD i 0 &&& ws.getD j 0 = a &&& b
+        rw [hi,hj]
+      · change ws.getD i 0 ||| ws.getD j 0 = a ||| b
+        rw [hi,hj]
+    have inc : ∀ w ∈ insert (op d a b) U, w ∈ ws ++ [op d a b] := by
+      intro w hw
+      rcases Finset.mem_insert.mp hw with rfl | hw
+      · simp
+      · exact List.mem_append_left _ (hs _ (by simp [hw]))
+    obtain ⟨gs, o, len, hmono, heval⟩ := ih ht (ws ++ [op d a b]) inc
+    refine ⟨g::gs, o, by simp [len], ?_, ?_⟩
+    · intro y hy
+      rcases List.mem_cons.mp hy with rfl | hy
+      · cases d <;> simp [g]
+      · exact hmono y hy
+    · simpa only [ex,List.foldl_cons,eg] using heval
+def physicalRow (x : Fin 6 → Bool) : ℕ := ∑ i : Fin 6, if x i then 2 ^ ([0,2,1,3,4,5] : List ℕ).getD i.val 0 else 0
+def initialWords := inputWords.map (· &&& mz 0)
+set_option maxHeartbeats 0 in
+lemma activeRow : ∀ x : Fin 6 → Bool, (mz 0).testBit (physicalRow x) = true := by decide +kernel
+set_option maxHeartbeats 0 in
+lemma physicalInputs : ∀ x : Fin 6 → Bool, initialWords.map (fun w => w.testBit (physicalRow x)) = List.ofFn x := by decide +kernel
+set_option maxHeartbeats 0 in
+lemma physicalTarget : ∀ x : Fin 6 → Bool, (tz 0).testBit (physicalRow x) = target x := by decide +kernel
+lemma physicalCompile {k : ℕ} {S : Finset ℕ} (sw : (S : Set ℕ) ⊆ WZ [] 0)
+    (hl : Live Z0 (mz 0) (tz 0) k 0 S) :
+    ∃ D : Circuit, Monotone2 D ∧ D.size = k ∧ ∀ x : Fin 6 → Bool, D.eval (List.ofFn x) = target x := by
+  have hs : ∀ w ∈ S, w ∈ initialWords := by
+    intro w hw
+    obtain ⟨v, hv, rfl⟩ := sw hw
+    have hrev : ∀ w ∈ rawP, w ∈ inputWords := by
+      intro z hz
+      simp only [rawP, List.mem_cons, List.not_mem_nil, or_false] at hz
+      rcases hz with rfl | rfl | rfl | rfl | rfl | rfl <;> decide +kernel
+    exact List.mem_map.mpr ⟨v, hrev v (by simpa [rawL] using hv), rfl⟩
+  obtain ⟨gs, o, len, mono, eval⟩ := monoEmit hl rfl initialWords hs
+  refine ⟨⟨gs,o⟩, mono, len, ?_⟩
+  have fan : FanInTwo ⟨gs, o⟩ := by
+    apply fanInTwo_of
+    intro g hg
+    obtain ⟨hop, ar⟩ := mono g hg
+    exact ⟨hop.imp_right Or.inl, ar⟩
+  intro x
+  have e := congrArg (fun w : ℕ => w.testBit (physicalRow x)) eval
+  change ((ex (mz 0) gs initialWords).getD o 0).testBit (physicalRow x) = _ at e
+  rw [← getD_map, ex_bit (mz 0) (activeRow x) gs initialWords fan, physicalInputs, physicalTarget] at e
+  exact e
+def RejectSigned := ∀ {k t : ℕ} {S : Finset ℕ}, k < 14 → 0 < t →
+  (S : Set ℕ) ⊆ WZ [] 0 → Live Z0 (mz 0) (tz 0) k t S →
+  (∀ j < k, ¬ Sol Z0 (mz 0) (tz 0) j (C (mz 0) (WZ [] 0))) → False
+theorem solveMinimum (reject : RejectSigned) (s : ℕ) (h : HasCircuitSize 6 target s) :
     ∃ D : Circuit, Monotone2 D ∧ D.size ≤ s ∧ ∀ x : Fin 6 → Bool, D.eval (List.ofFn x) = target x := by
-  obtain ⟨⟨gates, o⟩, fits, size, computes⟩ := h
-  have hsz : Circuit.size ⟨gates, o⟩ = gates.length := rfl
-  have hws : witness.size = 14 := rfl
-  have hf : ∀ y : Fin 6 → Bool, Circuit.eval ⟨gates, o⟩ (List.ofFn y) = f y := fun y => (computes y).trans (f_target y).symm
-  by_cases hnot : ∃ g ∈ gates, g.op = GateOp.not
-  · have hge : 14 ≤ gates.length := by
-      by_contra hlt
-      by_cases hlt2 : gates.length < 13
-      · exact iroot gates.length hlt2 (bridge ⟨gates, o⟩ fits hf)
-      · have heq : gates.length = 13 := by omega
-        rcases bridge_not gates o fits hnot hf with hsol | ⟨t, ht1, S0, hS0, hl0⟩
-        · exact iroot (gates.length - 1) (by omega) hsol
-        · rw [heq] at hl0; exact iroot_pos ht1 hS0 hl0
-    exact ⟨witness, witness_mono, by omega, witness_eval⟩
-  · refine ⟨⟨gates, o⟩, fun g hg => ?_, size, computes⟩
-    obtain ⟨ho, hl⟩ := fits g hg
-    change g.op = GateOp.and ∨ g.op = GateOp.or ∨ g.op = GateOp.not at ho
-    have hmono : g.op = GateOp.and ∨ g.op = GateOp.or := by
-      rcases ho with h | h | h
-      · exact Or.inl h
-      · exact Or.inr h
-      · exact (hnot ⟨g, hg, h⟩).elim
-    exact ⟨hmono, hl⟩
+  obtain ⟨D, fits, size, computes⟩ := h
+  have hf : ∀ y : Fin 6 → Bool, D.eval (List.ofFn y) = f y := fun y => (computes y).trans (f_target y).symm
+  obtain ⟨k,hk,t,S,sw,hl,lower⟩ := minimumInputLive (by decide +kernel) (by decide +kernel) (bridge D fits hf)
+  by_cases small : k < 14
+  · by_cases zero : t = 0
+    · subst t
+      obtain ⟨E,mono,len,he⟩ := physicalCompile sw hl
+      exact ⟨E,mono, len.le.trans (hk.trans size), he⟩
+    · exact (reject small (by omega) sw hl lower).elim
+  · exact ⟨witness, witness_mono, by rw [witness_size]; omega, witness_eval⟩
+end PEqualNP.Outside.L_meta_48360
 
+namespace PEqualNP.Outside.L_meta_48360
+lemma excludeMinimum : RejectSigned := by
+  intro k t S hk ht sw hl lower
+  have hm : Min Z0 (mz 0) (tz 0) k t S :=
+    ⟨hl, fun j hj h => lower j hj (h.mono le_rfl (C_mono sw))⟩
+  have top : t ≤ 13 := by have := hm.size.2; omega
+  interval_cases t
+  · exact invalidMin1 hk lower sw hl
+  · exact invalidMin2 hk lower sw hl
+  · exact invalidMin3 hk lower sw hl
+  · exact invalidMin4 hk lower sw hl
+  · exact invalidMin5 hk lower sw hl
+  · exact invalidMin6 hk lower sw hl
+  · exact invalidMin7 hk lower sw hl
+  · exact invalidMin8 hk lower sw hl
+  · exact invalidMin9 hk lower sw hl
+  · exact invalidMin10 hk lower sw hl
+  · exact invalidMin11 hk lower sw hl
+  · exact invalidMin12 hk lower sw hl
+  · exact invalidMin13 hk lower sw hl
+
+theorem solve (s : ℕ) (h : PEqualNP.MetaComplexity.HasCircuitSize 6 target s) :
+    ∃ D : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 D ∧ D.size ≤ s ∧
+      ∀ x : Fin 6 → Bool, D.eval (List.ofFn x) = target x := solveMinimum excludeMinimum s h
 end PEqualNP.Outside.L_meta_48360
 
 theorem PEqualNP.Outside.L_meta_48360 : (∀ s : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => Nat.testBit (4276677312 * 2 ^ 32 + 4008239232) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) s → ∃ C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C ∧ C.size ≤ s ∧ ∀ x : Fin 6 → Bool, C.eval (List.ofFn x) = Nat.testBit (4276677312 * 2 ^ 32 + 4008239232) (∑ i : Fin 6, if x i then 2 ^ (i : ℕ) else 0)) := by
